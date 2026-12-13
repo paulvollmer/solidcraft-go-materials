@@ -66,10 +66,16 @@ func Neodymium() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0.95,
+		Roughness:     0.3,
+	}
 	return material.Create{
 		Name:         "Neodymium magnet alloy",
 		DensityGCm3:  7.5,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

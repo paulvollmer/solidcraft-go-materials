@@ -66,10 +66,16 @@ func Cfrp() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.56,
+		Metallic:      0.05,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Carbon-fiber reinforced polymer",
 		DensityGCm3:  1.55,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

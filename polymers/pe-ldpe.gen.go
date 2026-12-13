@@ -66,10 +66,16 @@ func PeLdpe() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.51,
+		Metallic:      0,
+		Roughness:     0.55,
+	}
 	return material.Create{
 		Name:         "Low-density polyethylene",
 		DensityGCm3:  0.92,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

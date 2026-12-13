@@ -66,10 +66,16 @@ func Plywood() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.45,
+		Metallic:      0,
+		Roughness:     0.65,
+	}
 	return material.Create{
 		Name:         "Structural plywood",
 		DensityGCm3:  0.55,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

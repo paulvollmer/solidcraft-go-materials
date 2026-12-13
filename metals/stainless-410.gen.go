@@ -66,10 +66,16 @@ func Stainless410() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Stainless steel 410",
 		DensityGCm3:  7.75,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

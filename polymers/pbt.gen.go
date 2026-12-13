@@ -66,10 +66,16 @@ func Pbt() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.58,
+		Metallic:      0,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Polybutylene terephthalate",
 		DensityGCm3:  1.31,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

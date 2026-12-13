@@ -66,10 +66,16 @@ func HastelloyC276() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.38,
+	}
 	return material.Create{
 		Name:         "Hastelloy C-276",
 		DensityGCm3:  8.89,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

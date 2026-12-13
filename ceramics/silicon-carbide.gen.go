@@ -66,10 +66,16 @@ func SiliconCarbide() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 2.65,
+		Metallic:      0.15,
+		Roughness:     0.35,
+	}
 	return material.Create{
 		Name:         "Silicon carbide",
 		DensityGCm3:  3.21,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

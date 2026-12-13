@@ -66,10 +66,16 @@ func Steel4130() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Chromoly steel 4130",
 		DensityGCm3:  7.85,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

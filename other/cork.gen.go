@@ -66,10 +66,16 @@ func Cork() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.4,
+		Metallic:      0,
+		Roughness:     0.9,
+	}
 	return material.Create{
 		Name:         "Cork",
 		DensityGCm3:  0.24,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

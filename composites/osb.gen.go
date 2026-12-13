@@ -66,10 +66,16 @@ func Osb() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.45,
+		Metallic:      0,
+		Roughness:     0.85,
+	}
 	return material.Create{
 		Name:         "Oriented strand board",
 		DensityGCm3:  0.65,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

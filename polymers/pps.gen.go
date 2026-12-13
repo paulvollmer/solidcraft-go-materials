@@ -66,10 +66,16 @@ func Pps() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.66,
+		Metallic:      0,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Polyphenylene sulfide",
 		DensityGCm3:  1.35,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

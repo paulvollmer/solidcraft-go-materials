@@ -66,10 +66,16 @@ func Zirconia() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 2.15,
+		Metallic:      0,
+		Roughness:     0.22,
+	}
 	return material.Create{
 		Name:         "Zirconia ceramic",
 		DensityGCm3:  6,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

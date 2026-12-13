@@ -66,10 +66,16 @@ func Aluminum5052() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.5,
+	}
 	return material.Create{
 		Name:         "Aluminum 5052-H32",
 		DensityGCm3:  2.68,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

@@ -66,10 +66,16 @@ func MagnesiumAz31() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.5,
+	}
 	return material.Create{
 		Name:         "Magnesium alloy AZ31B",
 		DensityGCm3:  1.78,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

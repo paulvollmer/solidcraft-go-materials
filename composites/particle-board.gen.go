@@ -66,10 +66,16 @@ func ParticleBoard() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.45,
+		Metallic:      0,
+		Roughness:     0.82,
+	}
 	return material.Create{
 		Name:         "Particle board",
 		DensityGCm3:  0.7,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

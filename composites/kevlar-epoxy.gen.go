@@ -66,10 +66,16 @@ func KevlarEpoxy() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.55,
+		Metallic:      0,
+		Roughness:     0.55,
+	}
 	return material.Create{
 		Name:         "Aramid (Kevlar) epoxy composite",
 		DensityGCm3:  1.4,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

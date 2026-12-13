@@ -66,10 +66,16 @@ func Invar36() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Invar 36",
 		DensityGCm3:  8.05,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

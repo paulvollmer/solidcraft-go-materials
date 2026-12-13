@@ -66,10 +66,16 @@ func Molybdenum() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.38,
+	}
 	return material.Create{
 		Name:         "Molybdenum",
 		DensityGCm3:  10.28,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

@@ -66,10 +66,16 @@ func G10Fr4() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.55,
+		Metallic:      0,
+		Roughness:     0.5,
+	}
 	return material.Create{
 		Name:         "G10 / FR-4 epoxy-glass laminate",
 		DensityGCm3:  1.85,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

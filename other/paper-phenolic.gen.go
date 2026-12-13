@@ -66,10 +66,16 @@ func PaperPhenolic() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.55,
+		Metallic:      0,
+		Roughness:     0.55,
+	}
 	return material.Create{
 		Name:         "Paper-phenolic laminate",
 		DensityGCm3:  1.35,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

@@ -66,10 +66,16 @@ func Leather() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0,
+		Roughness:     0.6,
+	}
 	return material.Create{
 		Name:         "Leather",
 		DensityGCm3:  0.9,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

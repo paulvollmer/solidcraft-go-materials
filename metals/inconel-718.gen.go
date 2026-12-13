@@ -66,10 +66,16 @@ func Inconel718() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Inconel 718",
 		DensityGCm3:  8.19,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

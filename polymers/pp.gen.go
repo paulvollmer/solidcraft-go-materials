@@ -66,10 +66,16 @@ func Pp() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.49,
+		Metallic:      0,
+		Roughness:     0.45,
+	}
 	return material.Create{
 		Name:         "Polypropylene",
 		DensityGCm3:  0.9,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

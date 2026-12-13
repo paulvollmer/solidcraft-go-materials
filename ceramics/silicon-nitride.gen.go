@@ -66,10 +66,16 @@ func SiliconNitride() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 2.02,
+		Metallic:      0,
+		Roughness:     0.3,
+	}
 	return material.Create{
 		Name:         "Silicon nitride",
 		DensityGCm3:  3.2,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

@@ -66,10 +66,16 @@ func Silver() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.22,
+	}
 	return material.Create{
 		Name:         "Silver",
 		DensityGCm3:  10.49,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

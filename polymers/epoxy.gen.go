@@ -66,10 +66,16 @@ func Epoxy() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.55,
+		Metallic:      0,
+		Roughness:     0.35,
+	}
 	return material.Create{
 		Name:         "Epoxy resin",
 		DensityGCm3:  1.15,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

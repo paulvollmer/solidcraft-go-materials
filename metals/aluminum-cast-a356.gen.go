@@ -66,10 +66,16 @@ func AluminumCastA356() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0.95,
+		Roughness:     0.7,
+	}
 	return material.Create{
 		Name:         "Cast aluminum A356-T6",
 		DensityGCm3:  2.67,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

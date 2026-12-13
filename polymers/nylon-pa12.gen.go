@@ -66,10 +66,16 @@ func NylonPa12() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.53,
+		Metallic:      0,
+		Roughness:     0.42,
+	}
 	return material.Create{
 		Name:         "Polyamide PA12",
 		DensityGCm3:  1.01,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

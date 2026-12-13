@@ -66,10 +66,16 @@ func SteelSpring() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.38,
+	}
 	return material.Create{
 		Name:         "Spring steel",
 		DensityGCm3:  7.85,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

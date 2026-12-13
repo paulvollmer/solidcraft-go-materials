@@ -66,10 +66,16 @@ func Aluminum2024() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.45,
+	}
 	return material.Create{
 		Name:         "Aluminum 2024-T3",
 		DensityGCm3:  2.78,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

@@ -66,10 +66,16 @@ func Marble() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.56,
+		Metallic:      0,
+		Roughness:     0.22,
+	}
 	return material.Create{
 		Name:         "Marble",
 		DensityGCm3:  2.7,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

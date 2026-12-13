@@ -66,10 +66,16 @@ func Porcelain() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Porcelain / technical ceramic",
 		DensityGCm3:  2.4,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

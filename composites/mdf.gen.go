@@ -66,10 +66,16 @@ func Mdf() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.45,
+		Metallic:      0,
+		Roughness:     0.8,
+	}
 	return material.Create{
 		Name:         "Medium-density fiberboard",
 		DensityGCm3:  0.75,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

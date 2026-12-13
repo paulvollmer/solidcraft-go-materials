@@ -66,10 +66,16 @@ func Steel1045() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.42,
+	}
 	return material.Create{
 		Name:         "Medium-carbon steel 1045",
 		DensityGCm3:  7.85,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

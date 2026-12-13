@@ -66,10 +66,16 @@ func RubberFkm() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.4,
+		Metallic:      0,
+		Roughness:     0.65,
+	}
 	return material.Create{
 		Name:         "Fluoroelastomer FKM",
 		DensityGCm3:  1.8,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

@@ -66,10 +66,16 @@ func WoodSoftwood() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.45,
+		Metallic:      0,
+		Roughness:     0.68,
+	}
 	return material.Create{
 		Name:         "Softwood",
 		DensityGCm3:  0.45,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

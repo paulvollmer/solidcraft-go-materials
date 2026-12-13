@@ -66,10 +66,16 @@ func Zinc() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.55,
+	}
 	return material.Create{
 		Name:         "Zinc",
 		DensityGCm3:  7.14,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

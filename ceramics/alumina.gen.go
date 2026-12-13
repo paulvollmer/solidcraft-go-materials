@@ -66,10 +66,16 @@ func Alumina() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.76,
+		Metallic:      0,
+		Roughness:     0.28,
+	}
 	return material.Create{
 		Name:         "Alumina ceramic",
 		DensityGCm3:  3.9,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

@@ -66,10 +66,16 @@ func Abs() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.52,
+		Metallic:      0,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "ABS thermoplastic",
 		DensityGCm3:  1.05,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

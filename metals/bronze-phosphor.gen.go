@@ -66,10 +66,16 @@ func BronzePhosphor() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Phosphor bronze",
 		DensityGCm3:  8.86,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

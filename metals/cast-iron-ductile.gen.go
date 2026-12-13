@@ -66,10 +66,16 @@ func CastIronDuctile() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0.8,
+		Roughness:     0.7,
+	}
 	return material.Create{
 		Name:         "Ductile (nodular) cast iron",
 		DensityGCm3:  7.1,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

@@ -66,10 +66,16 @@ func CarbonPeek() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.65,
+		Metallic:      0.05,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "Carbon-fiber PEEK composite",
 		DensityGCm3:  1.45,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

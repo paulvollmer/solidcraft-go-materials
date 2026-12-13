@@ -66,10 +66,16 @@ func Nickel200() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.35,
+	}
 	return material.Create{
 		Name:         "Commercially pure nickel 200",
 		DensityGCm3:  8.89,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

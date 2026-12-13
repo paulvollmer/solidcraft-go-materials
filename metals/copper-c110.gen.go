@@ -66,10 +66,16 @@ func CopperC110() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.3,
+	}
 	return material.Create{
 		Name:         "Electrolytic tough pitch copper C110",
 		DensityGCm3:  8.94,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

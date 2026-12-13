@@ -66,10 +66,16 @@ func Pla() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.46,
+		Metallic:      0,
+		Roughness:     0.55,
+	}
 	return material.Create{
 		Name:         "PLA thermoplastic for FDM",
 		DensityGCm3:  1.24,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

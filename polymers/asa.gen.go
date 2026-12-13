@@ -66,10 +66,16 @@ func Asa() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.52,
+		Metallic:      0,
+		Roughness:     0.42,
+	}
 	return material.Create{
 		Name:         "ASA",
 		DensityGCm3:  1.07,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

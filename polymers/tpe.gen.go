@@ -66,10 +66,16 @@ func Tpe() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0,
+		Roughness:     0.6,
+	}
 	return material.Create{
 		Name:         "Thermoplastic elastomer",
 		DensityGCm3:  0.95,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

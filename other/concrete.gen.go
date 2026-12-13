@@ -66,10 +66,16 @@ func Concrete() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0,
+		Roughness:     0.92,
+	}
 	return material.Create{
 		Name:         "Concrete",
 		DensityGCm3:  2.4,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

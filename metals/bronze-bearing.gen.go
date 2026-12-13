@@ -66,10 +66,16 @@ func BronzeBearing() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.45,
+	}
 	return material.Create{
 		Name:         "Bearing bronze",
 		DensityGCm3:  8.91,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

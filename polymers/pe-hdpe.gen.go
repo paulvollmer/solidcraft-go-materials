@@ -66,10 +66,16 @@ func PeHdpe() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.54,
+		Metallic:      0,
+		Roughness:     0.5,
+	}
 	return material.Create{
 		Name:         "High-density polyethylene",
 		DensityGCm3:  0.95,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

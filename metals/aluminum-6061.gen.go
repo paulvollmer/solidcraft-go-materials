@@ -66,10 +66,16 @@ func Aluminum6061() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.45,
+	}
 	return material.Create{
 		Name:         "Aluminum 6061-T6",
 		DensityGCm3:  2.7,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

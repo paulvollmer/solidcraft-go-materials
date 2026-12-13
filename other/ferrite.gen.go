@@ -66,10 +66,16 @@ func Ferrite() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 2.1,
+		Metallic:      0,
+		Roughness:     0.75,
+	}
 	return material.Create{
 		Name:         "Ferrite ceramic magnet material",
 		DensityGCm3:  5,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

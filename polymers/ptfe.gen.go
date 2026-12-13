@@ -66,10 +66,16 @@ func Ptfe() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.35,
+		Metallic:      0,
+		Roughness:     0.4,
+	}
 	return material.Create{
 		Name:         "PTFE",
 		DensityGCm3:  2.2,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

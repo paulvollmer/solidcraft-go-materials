@@ -66,10 +66,16 @@ func RubberNatural() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.52,
+		Metallic:      0,
+		Roughness:     0.75,
+	}
 	return material.Create{
 		Name:         "Natural rubber",
 		DensityGCm3:  0.93,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

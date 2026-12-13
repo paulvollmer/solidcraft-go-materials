@@ -66,10 +66,16 @@ func TungstenCarbide() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0.85,
+		Roughness:     0.25,
+	}
 	return material.Create{
 		Name:         "Tungsten carbide",
 		DensityGCm3:  15.6,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

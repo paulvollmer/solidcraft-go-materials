@@ -66,10 +66,16 @@ func CastIronGray() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0.75,
+		Roughness:     0.82,
+	}
 	return material.Create{
 		Name:         "Gray cast iron",
 		DensityGCm3:  7.2,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

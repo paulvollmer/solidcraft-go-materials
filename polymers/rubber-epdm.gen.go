@@ -66,10 +66,16 @@ func RubberEpdm() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.49,
+		Metallic:      0,
+		Roughness:     0.72,
+	}
 	return material.Create{
 		Name:         "EPDM rubber",
 		DensityGCm3:  0.9,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

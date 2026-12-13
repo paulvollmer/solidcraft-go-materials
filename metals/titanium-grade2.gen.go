@@ -66,10 +66,16 @@ func TitaniumGrade2() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.48,
+	}
 	return material.Create{
 		Name:         "Commercially pure titanium Grade 2",
 		DensityGCm3:  4.51,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

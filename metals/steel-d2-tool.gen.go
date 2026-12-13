@@ -66,10 +66,16 @@ func SteelD2Tool() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.32,
+	}
 	return material.Create{
 		Name:         "D2 tool steel",
 		DensityGCm3:  7.7,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

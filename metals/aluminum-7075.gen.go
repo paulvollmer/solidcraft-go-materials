@@ -66,10 +66,16 @@ func Aluminum7075() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.42,
+	}
 	return material.Create{
 		Name:         "Aluminum 7075-T6",
 		DensityGCm3:  2.81,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

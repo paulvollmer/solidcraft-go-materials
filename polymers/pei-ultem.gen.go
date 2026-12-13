@@ -66,10 +66,16 @@ func PeiUltem() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.66,
+		Metallic:      0,
+		Roughness:     0.35,
+	}
 	return material.Create{
 		Name:         "PEI Ultem",
 		DensityGCm3:  1.27,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

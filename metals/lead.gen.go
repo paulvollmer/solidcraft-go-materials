@@ -66,10 +66,16 @@ func Lead() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0.95,
+		Roughness:     0.65,
+	}
 	return material.Create{
 		Name:         "Lead",
 		DensityGCm3:  11.34,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

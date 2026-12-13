@@ -66,10 +66,16 @@ func CopperBeryllium() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      1,
+		Roughness:     0.35,
+	}
 	return material.Create{
 		Name:         "Beryllium copper",
 		DensityGCm3:  8.25,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }

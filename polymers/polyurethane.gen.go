@@ -66,10 +66,16 @@ func Polyurethane() material.Create {
 			},
 		},
 	}
+	pbr := material.PbrParameters{
+		DielectricIor: 1.5,
+		Metallic:      0,
+		Roughness:     0.5,
+	}
 	return material.Create{
 		Name:         "Polyurethane",
 		DensityGCm3:  1.15,
 		Color:        &color,
+		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
 }
