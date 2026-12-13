@@ -27,3 +27,8 @@ componentElementsProperties:
   flammabilityRating: "non-flammable"
   toxicityLevel: "low"
   elements: ["Fe", "C", "Si", "Mg", "Mn"]
+
+pbrMaterial:
+  dielectricIor: 1.5  # refractive index, 1–3
+  metallic: 0.8  # 0–1
+  roughness: 0.7  # 0.045–1

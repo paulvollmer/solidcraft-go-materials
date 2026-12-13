@@ -26,3 +26,8 @@ componentElementsProperties:
   flammabilityRating: "HB"
   toxicityLevel: "low"
   elements: ["Si", "O", "C", "H"]
+
+pbrMaterial:
+  dielectricIor: 1.55  # refractive index, 1–3
+  metallic: 0  # 0–1
+  roughness: 0.45  # 0.045–1

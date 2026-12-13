@@ -27,3 +27,8 @@ componentElementsProperties:
   flammabilityRating: "V-0"
   toxicityLevel: "moderate"
   elements: ["C", "H", "F"]
+
+pbrMaterial:
+  dielectricIor: 1.4  # refractive index, 1–3
+  metallic: 0  # 0–1
+  roughness: 0.65  # 0.045–1

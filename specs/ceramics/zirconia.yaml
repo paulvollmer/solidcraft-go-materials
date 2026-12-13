@@ -28,3 +28,8 @@ componentElementsProperties:
   flammabilityRating: "non-flammable"
   toxicityLevel: "low"
   elements: ["Zr", "O", "Y"]
+
+pbrMaterial:
+  dielectricIor: 2.15  # refractive index, 1–3
+  metallic: 0  # 0–1
+  roughness: 0.22  # 0.045–1
