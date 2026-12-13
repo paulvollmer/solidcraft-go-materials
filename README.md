@@ -5,7 +5,7 @@ Engineering materials for [`solidcraft-go`](https://github.com/paulvollmer/solid
 Numbers are approximate stock values. Every physical card marks its source `illustrative`.
 
 
-![](./examples/showcase/showcase-screenshot.jpg)
+![](./examples/showcase/showcase-screenshot.png)
 
 ## Use
 
