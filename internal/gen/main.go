@@ -3,8 +3,8 @@
 //
 //	go run ./internal/gen
 //
-// Files land in <category>/<name>.go next to this module, for example
-// metals/aluminum-2024.go.
+// Files land in <category>/<name>.gen.go next to this module, for example
+// metals/aluminum-2024.gen.go.
 package main
 
 import (

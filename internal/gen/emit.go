@@ -90,6 +90,19 @@ func validate(spec specFile) error {
 			return fmt.Errorf("color %s %d is outside 0–255", channel.label, channel.value)
 		}
 	}
+	return validatePbr(spec.PbrMaterial)
+}
+
+func validatePbr(p PbrMaterial) error {
+	if p.DielectricIor < 1 || p.DielectricIor > 3 {
+		return fmt.Errorf("dielectricIor %v is outside 1–3", p.DielectricIor)
+	}
+	if p.Metallic < 0 || p.Metallic > 1 {
+		return fmt.Errorf("metallic %v is outside 0–1", p.Metallic)
+	}
+	if p.Roughness < 0.045 || p.Roughness > 1 {
+		return fmt.Errorf("roughness %v is outside 0.045–1", p.Roughness)
+	}
 	return nil
 }
 
@@ -109,13 +122,25 @@ func emit(spec specFile) ([]byte, error) {
 	fmt.Fprintf(&b, "func %s() material.Create {\n", fn)
 	fmt.Fprintf(&b, "\tcolor := material.Color([]int{%d, %d, %d})\n", c.Red, c.Green, c.Blue)
 	writeCard(&b, spec)
+	// material.create accepts pbr only on an opaque look.
+	opaque := c.Alpha == 255
+	if opaque {
+		p := spec.PbrMaterial
+		fmt.Fprintf(&b, "\tpbr := material.PbrParameters{\n")
+		fmt.Fprintf(&b, "\t\tDielectricIor: %s,\n", goFloat(p.DielectricIor))
+		fmt.Fprintf(&b, "\t\tMetallic:      %s,\n", goFloat(p.Metallic))
+		fmt.Fprintf(&b, "\t\tRoughness:     %s,\n", goFloat(p.Roughness))
+		fmt.Fprintf(&b, "\t}\n")
+	}
 	fmt.Fprintf(&b, "\treturn material.Create{\n")
 	fmt.Fprintf(&b, "\t\tName:        %s,\n", strconv.Quote(displayName(spec.Description)))
 	fmt.Fprintf(&b, "\t\tDensityGCm3: %s,\n", strconv.FormatFloat(spec.PhysicalProperties.Density, 'g', -1, 64))
 	fmt.Fprintf(&b, "\t\tColor:       &color,\n")
-	if c.Alpha != 255 {
+	if !opaque {
 		opacity := float64(c.Alpha) / 255
 		fmt.Fprintf(&b, "\t\tOpacity:     %s,\n", strconv.FormatFloat(opacity, 'g', -1, 64))
+	} else {
+		fmt.Fprintf(&b, "\t\tPbr:         &pbr,\n")
 	}
 	fmt.Fprintf(&b, "\t\tPhysicalCard: &card,\n")
 	fmt.Fprintf(&b, "\t}\n}\n")

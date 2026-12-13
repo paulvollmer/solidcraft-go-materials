@@ -73,6 +73,10 @@ func TestEmitAluminum2024(t *testing.T) {
 		`"kind":  "thermal_expansion"`,
 		`"kind":   "specific_heat"`,
 		`"j_kg_k": 875`,
+		"DielectricIor: 1.5,",
+		"Metallic:      1,",
+		"Roughness:     0.45,",
+		"Pbr:          &pbr,",
 	} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("generated source missing %q:\n%s", want, text)
@@ -104,6 +108,9 @@ func TestEmitPartialOpacity(t *testing.T) {
 	text := string(src)
 	if !strings.Contains(text, "Opacity:") {
 		t.Fatalf("air alpha 40 should set Opacity:\n%s", text)
+	}
+	if strings.Contains(text, "Pbr:") {
+		t.Fatalf("a see-through material cannot carry Pbr:\n%s", text)
 	}
 	if strings.Contains(text, "tensile_strength") || strings.Contains(text, "thermal_expansion") {
 		t.Fatalf("air should omit zero strength and a missing expansion:\n%s", text)
@@ -162,11 +169,11 @@ func TestGenerateWritesCategoryFiles(t *testing.T) {
 		t.Fatalf("generated %d materials, want 101", n)
 	}
 	for _, rel := range []string{
-		"metals/aluminum-2024.go",
-		"polymers/abs.go",
-		"ceramics/alumina.go",
-		"composites/cfrp.go",
-		"other/air.go",
+		"metals/aluminum-2024.gen.go",
+		"polymers/abs.gen.go",
+		"ceramics/alumina.gen.go",
+		"composites/cfrp.gen.go",
+		"other/air.gen.go",
 	} {
 		if _, err := os.Stat(filepath.Join(out, rel)); err != nil {
 			t.Fatal(err)

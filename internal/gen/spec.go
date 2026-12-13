@@ -18,9 +18,19 @@ type specFile struct {
 	PhysicalProperties    PhysicalProperties    `yaml:"physicalProperties"`
 	MechanicalProperties  MechanicalProperties  `yaml:"mechanicalProperties"`
 	ThermalProperties     ThermalProperties     `yaml:"thermalProperties"`
+	PbrMaterial           PbrMaterial           `yaml:"pbrMaterial"`
 
 	category string
 	base     string // file name without extension
+}
+
+// PbrMaterial is the opaque physically based look. SolidCraft accepts it
+// only on a fully opaque material: dielectric IOR 1–3, metallic 0–1,
+// roughness 0.045–1.
+type PbrMaterial struct {
+	DielectricIor float64 `yaml:"dielectricIor"`
+	Metallic      float64 `yaml:"metallic"`
+	Roughness     float64 `yaml:"roughness"`
 }
 
 type Metadata struct {
