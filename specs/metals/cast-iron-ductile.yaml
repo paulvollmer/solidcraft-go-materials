@@ -1,0 +1,29 @@
+metadata:
+  name: cast-iron-ductile
+description: Ductile (nodular) cast iron
+descriptiveProperties:
+  color:
+    red: 65
+    green: 65
+    blue: 70
+    alpha: 255
+physicalProperties:
+  density: 7.1  # g/cm³
+  meltingPoint: 1150  # °C
+  thermalConductivity: 36  # W/(m·K)
+  electricalConductivity: 1.500e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 450  # MPa
+  yieldStrength: 310  # MPa
+  youngsModulus: 169000  # MPa
+  elongationAtBreak: 10  # %
+  harness: 170  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 6.000e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 460  # J/(kg·K)
+  thermalExpansionCoefficient: 1.100e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Si", "Mg", "Mn"]

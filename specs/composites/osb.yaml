@@ -1,0 +1,27 @@
+metadata:
+  name: osb
+description: Oriented strand board (OSB)
+descriptiveProperties:
+  color:
+    red: 170
+    green: 140
+    blue: 90
+    alpha: 255
+physicalProperties:
+  density: 0.65  # g/cm³
+  thermalConductivity: 0.13  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 20  # MPa
+  yieldStrength: 15  # MPa
+  youngsModulus: 4000  # MPa
+  elongationAtBreak: 1  # %
+electricalProperties:
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1600  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "combustible"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

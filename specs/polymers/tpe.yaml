@@ -1,0 +1,30 @@
+metadata:
+  name: tpe
+description: Thermoplastic elastomer (TPE)
+descriptiveProperties:
+  color:
+    red: 210
+    green: 210
+    blue: 215
+    alpha: 255
+physicalProperties:
+  density: 0.95  # g/cm³
+  meltingPoint: 160  # °C
+  thermalConductivity: 0.18  # W/(m·K)
+  electricalConductivity: 1.000e-13  # S/m
+mechanicalProperties:
+  tensileStrength: 15  # MPa
+  yieldStrength: 8  # MPa
+  youngsModulus: 20  # MPa
+  elongationAtBreak: 600  # %
+  harness: 50  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+13  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1800  # J/(kg·K)
+  thermalExpansionCoefficient: 1.800e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

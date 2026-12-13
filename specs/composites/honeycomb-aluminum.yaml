@@ -1,0 +1,28 @@
+metadata:
+  name: honeycomb-aluminum
+description: Aluminum honeycomb core sandwich
+descriptiveProperties:
+  color:
+    red: 196
+    green: 199
+    blue: 204
+    alpha: 255
+physicalProperties:
+  density: 0.05  # g/cm³
+  meltingPoint: 660  # °C
+  thermalConductivity: 5  # W/(m·K)
+  electricalConductivity: 1.000e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 5  # MPa
+  yieldStrength: 3  # MPa
+  youngsModulus: 1000  # MPa
+  elongationAtBreak: 5  # %
+electricalProperties:
+  electricalResistivity: 1.000e-6  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 900  # J/(kg·K)
+  thermalExpansionCoefficient: 2.300e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al"]

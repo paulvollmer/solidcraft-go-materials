@@ -1,0 +1,29 @@
+metadata:
+  name: epoxy
+description: Epoxy resin (cast/adhesive matrix)
+descriptiveProperties:
+  color:
+    red: 180
+    green: 160
+    blue: 100
+    alpha: 255
+physicalProperties:
+  density: 1.15  # g/cm³
+  thermalConductivity: 0.2  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 60  # MPa
+  yieldStrength: 50  # MPa
+  youngsModulus: 3000  # MPa
+  elongationAtBreak: 4  # %
+  harness: 85  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1100  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "O", "N"]

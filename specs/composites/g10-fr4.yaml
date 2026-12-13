@@ -1,0 +1,29 @@
+metadata:
+  name: g10-fr4
+description: G10 / FR-4 epoxy-glass laminate
+descriptiveProperties:
+  color:
+    red: 30
+    green: 90
+    blue: 50
+    alpha: 255
+physicalProperties:
+  density: 1.85  # g/cm³
+  thermalConductivity: 0.3  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 300  # MPa
+  yieldStrength: 250  # MPa
+  youngsModulus: 20000  # MPa
+  elongationAtBreak: 1  # %
+  harness: 100  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1000  # J/(kg·K)
+  thermalExpansionCoefficient: 1.400e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-0"
+  toxicityLevel: "moderate"
+  elements: ["Si", "O", "C", "H", "Br"]

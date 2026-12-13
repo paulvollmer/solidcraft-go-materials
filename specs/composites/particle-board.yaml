@@ -1,0 +1,27 @@
+metadata:
+  name: particle-board
+description: Particle board
+descriptiveProperties:
+  color:
+    red: 190
+    green: 160
+    blue: 110
+    alpha: 255
+physicalProperties:
+  density: 0.7  # g/cm³
+  thermalConductivity: 0.12  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 15  # MPa
+  yieldStrength: 12  # MPa
+  youngsModulus: 2500  # MPa
+  elongationAtBreak: 1  # %
+electricalProperties:
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1700  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "combustible"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "O"]

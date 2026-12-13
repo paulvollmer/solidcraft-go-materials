@@ -1,0 +1,29 @@
+metadata:
+  name: invar-36
+description: Invar 36 (low thermal expansion)
+descriptiveProperties:
+  color:
+    red: 140
+    green: 145
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 8.05  # g/cm³
+  meltingPoint: 1427  # °C
+  thermalConductivity: 10.5  # W/(m·K)
+  electricalConductivity: 1.200e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 450  # MPa
+  yieldStrength: 240  # MPa
+  youngsModulus: 141000  # MPa
+  elongationAtBreak: 35  # %
+  harness: 140  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 8.200e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 515  # J/(kg·K)
+  thermalExpansionCoefficient: 1.200e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "Ni", "Mn", "Si", "C"]

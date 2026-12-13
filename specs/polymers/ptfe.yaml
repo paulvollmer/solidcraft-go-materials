@@ -1,0 +1,30 @@
+metadata:
+  name: ptfe
+description: PTFE (Teflon)
+descriptiveProperties:
+  color:
+    red: 245
+    green: 245
+    blue: 245
+    alpha: 255
+physicalProperties:
+  density: 2.2  # g/cm³
+  meltingPoint: 327  # °C
+  thermalConductivity: 0.25  # W/(m·K)
+  electricalConductivity: 1.000e-16  # S/m
+mechanicalProperties:
+  tensileStrength: 25  # MPa
+  yieldStrength: 15  # MPa
+  youngsModulus: 500  # MPa
+  elongationAtBreak: 300  # %
+  harness: 55  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 6.000e+7  # V/m
+  electricalResistivity: 1.000e+18  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1000  # J/(kg·K)
+  thermalExpansionCoefficient: 1.200e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-0"
+  toxicityLevel: "low"
+  elements: ["C", "F"]

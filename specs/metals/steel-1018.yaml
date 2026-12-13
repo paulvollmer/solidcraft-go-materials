@@ -1,0 +1,29 @@
+metadata:
+  name: steel-1018
+description: Cold-drawn low-carbon steel 1018
+descriptiveProperties:
+  color:
+    red: 140
+    green: 145
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 7.87  # g/cm³
+  meltingPoint: 1480  # °C
+  thermalConductivity: 51.9  # W/(m·K)
+  electricalConductivity: 5.900e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 440  # MPa
+  yieldStrength: 370  # MPa
+  youngsModulus: 205000  # MPa
+  elongationAtBreak: 15  # %
+  harness: 126  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.700e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 486  # J/(kg·K)
+  thermalExpansionCoefficient: 1.150e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Mn", "P", "S"]

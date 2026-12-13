@@ -1,0 +1,29 @@
+metadata:
+  name: steel-1045
+description: Medium-carbon steel 1045
+descriptiveProperties:
+  color:
+    red: 140
+    green: 145
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 7.85  # g/cm³
+  meltingPoint: 1495  # °C
+  thermalConductivity: 49.8  # W/(m·K)
+  electricalConductivity: 5.500e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 585  # MPa
+  yieldStrength: 450  # MPa
+  youngsModulus: 205000  # MPa
+  elongationAtBreak: 12  # %
+  harness: 170  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.800e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 486  # J/(kg·K)
+  thermalExpansionCoefficient: 1.150e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Mn"]

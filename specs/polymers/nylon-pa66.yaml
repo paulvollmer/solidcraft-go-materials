@@ -1,0 +1,30 @@
+metadata:
+  name: nylon-pa66
+description: Polyamide PA66 (nylon 6/6)
+descriptiveProperties:
+  color:
+    red: 230
+    green: 230
+    blue: 220
+    alpha: 255
+physicalProperties:
+  density: 1.14  # g/cm³
+  meltingPoint: 260  # °C
+  thermalConductivity: 0.25  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 85  # MPa
+  yieldStrength: 70  # MPa
+  youngsModulus: 3000  # MPa
+  elongationAtBreak: 40  # %
+  harness: 85  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+13  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1670  # J/(kg·K)
+  thermalExpansionCoefficient: 8.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H", "N", "O"]

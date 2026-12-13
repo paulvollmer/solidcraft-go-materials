@@ -1,0 +1,29 @@
+metadata:
+  name: gold
+description: Gold (contacts, plating reference)
+descriptiveProperties:
+  color:
+    red: 212
+    green: 175
+    blue: 55
+    alpha: 255
+physicalProperties:
+  density: 19.3  # g/cm³
+  meltingPoint: 1064  # °C
+  thermalConductivity: 318  # W/(m·K)
+  electricalConductivity: 4.500e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 120  # MPa
+  yieldStrength: 100  # MPa
+  youngsModulus: 79000  # MPa
+  elongationAtBreak: 30  # %
+  harness: 25  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 2.200e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 129  # J/(kg·K)
+  thermalExpansionCoefficient: 1.400e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Au"]

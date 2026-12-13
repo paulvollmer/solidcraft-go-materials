@@ -1,0 +1,30 @@
+metadata:
+  name: pom-delrin
+description: Acetal POM (Delrin)
+descriptiveProperties:
+  color:
+    red: 240
+    green: 240
+    blue: 235
+    alpha: 255
+physicalProperties:
+  density: 1.41  # g/cm³
+  meltingPoint: 175  # °C
+  thermalConductivity: 0.31  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 70  # MPa
+  yieldStrength: 65  # MPa
+  youngsModulus: 3100  # MPa
+  elongationAtBreak: 40  # %
+  harness: 80  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1500  # J/(kg·K)
+  thermalExpansionCoefficient: 1.100e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "O"]

@@ -1,0 +1,29 @@
+metadata:
+  name: rubber-fkm
+description: Fluoroelastomer FKM (Viton class)
+descriptiveProperties:
+  color:
+    red: 50
+    green: 50
+    blue: 55
+    alpha: 255
+physicalProperties:
+  density: 1.8  # g/cm³
+  thermalConductivity: 0.2  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 15  # MPa
+  yieldStrength: 8  # MPa
+  youngsModulus: 10  # MPa
+  elongationAtBreak: 200  # %
+  harness: 70  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1000  # J/(kg·K)
+  thermalExpansionCoefficient: 1.600e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-0"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "F"]

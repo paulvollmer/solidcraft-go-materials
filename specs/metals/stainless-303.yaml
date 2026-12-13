@@ -1,0 +1,29 @@
+metadata:
+  name: stainless-303
+description: Stainless steel 303 (free-machining)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 205
+    blue: 210
+    alpha: 255
+physicalProperties:
+  density: 8.03  # g/cm³
+  meltingPoint: 1455  # °C
+  thermalConductivity: 16.2  # W/(m·K)
+  electricalConductivity: 1.400e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 620  # MPa
+  yieldStrength: 240  # MPa
+  youngsModulus: 193000  # MPa
+  elongationAtBreak: 50  # %
+  harness: 160  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 7.200e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 500  # J/(kg·K)
+  thermalExpansionCoefficient: 1.700e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "Cr", "Ni", "Mn", "S", "Si"]

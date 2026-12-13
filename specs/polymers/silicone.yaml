@@ -1,0 +1,29 @@
+metadata:
+  name: silicone
+description: Silicone rubber (VMQ)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 200
+    blue: 200
+    alpha: 255
+physicalProperties:
+  density: 1.15  # g/cm³
+  thermalConductivity: 0.2  # W/(m·K)
+  electricalConductivity: 1.000e-13  # S/m
+mechanicalProperties:
+  tensileStrength: 8  # MPa
+  yieldStrength: 4  # MPa
+  youngsModulus: 5  # MPa
+  elongationAtBreak: 400  # %
+  harness: 40  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+13  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1100  # J/(kg·K)
+  thermalExpansionCoefficient: 2.500e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["Si", "O", "C", "H"]

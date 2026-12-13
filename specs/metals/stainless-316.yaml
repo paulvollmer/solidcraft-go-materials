@@ -1,0 +1,29 @@
+metadata:
+  name: stainless-316
+description: Stainless steel 316 / 316L (marine)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 205
+    blue: 210
+    alpha: 255
+physicalProperties:
+  density: 8  # g/cm³
+  meltingPoint: 1400  # °C
+  thermalConductivity: 13.4  # W/(m·K)
+  electricalConductivity: 1.300e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 515  # MPa
+  yieldStrength: 205  # MPa
+  youngsModulus: 193000  # MPa
+  elongationAtBreak: 40  # %
+  harness: 79  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 7.400e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 500  # J/(kg·K)
+  thermalExpansionCoefficient: 1.600e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "Cr", "Ni", "Mo", "Mn", "Si"]

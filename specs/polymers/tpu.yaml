@@ -1,0 +1,30 @@
+metadata:
+  name: tpu
+description: Thermoplastic polyurethane (TPU)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 200
+    blue: 210
+    alpha: 255
+physicalProperties:
+  density: 1.2  # g/cm³
+  meltingPoint: 180  # °C
+  thermalConductivity: 0.2  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 40  # MPa
+  yieldStrength: 15  # MPa
+  youngsModulus: 50  # MPa
+  elongationAtBreak: 500  # %
+  harness: 70  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1600  # J/(kg·K)
+  thermalExpansionCoefficient: 1.500e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H", "N", "O"]

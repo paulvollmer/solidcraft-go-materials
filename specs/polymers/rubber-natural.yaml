@@ -1,0 +1,29 @@
+metadata:
+  name: rubber-natural
+description: Natural rubber (NR)
+descriptiveProperties:
+  color:
+    red: 80
+    green: 70
+    blue: 50
+    alpha: 255
+physicalProperties:
+  density: 0.93  # g/cm³
+  thermalConductivity: 0.13  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 20  # MPa
+  yieldStrength: 10  # MPa
+  youngsModulus: 2  # MPa
+  elongationAtBreak: 700  # %
+  harness: 40  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1900  # J/(kg·K)
+  thermalExpansionCoefficient: 2.000e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H"]

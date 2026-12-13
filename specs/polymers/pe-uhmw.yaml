@@ -1,0 +1,30 @@
+metadata:
+  name: pe-uhmw
+description: UHMW polyethylene
+descriptiveProperties:
+  color:
+    red: 225
+    green: 225
+    blue: 225
+    alpha: 255
+physicalProperties:
+  density: 0.93  # g/cm³
+  meltingPoint: 135  # °C
+  thermalConductivity: 0.41  # W/(m·K)
+  electricalConductivity: 1.000e-16  # S/m
+mechanicalProperties:
+  tensileStrength: 40  # MPa
+  yieldStrength: 20  # MPa
+  youngsModulus: 700  # MPa
+  elongationAtBreak: 300  # %
+  harness: 60  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+16  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1900  # J/(kg·K)
+  thermalExpansionCoefficient: 2.000e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H"]

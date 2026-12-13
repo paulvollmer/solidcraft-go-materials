@@ -1,0 +1,27 @@
+metadata:
+  name: ferrite
+description: Ferrite ceramic magnet material
+descriptiveProperties:
+  color:
+    red: 60
+    green: 40
+    blue: 30
+    alpha: 255
+physicalProperties:
+  density: 5  # g/cm³
+  thermalConductivity: 4  # W/(m·K)
+  electricalConductivity: 0.01  # S/m
+mechanicalProperties:
+  tensileStrength: 50  # MPa
+  yieldStrength: 40  # MPa
+  youngsModulus: 100000  # MPa
+  elongationAtBreak: 0  # %
+electricalProperties:
+  electricalResistivity: 100  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 700  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "O", "Sr", "Ba"]

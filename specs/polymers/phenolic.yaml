@@ -1,0 +1,29 @@
+metadata:
+  name: phenolic
+description: Phenolic resin (Bakelite class)
+descriptiveProperties:
+  color:
+    red: 90
+    green: 60
+    blue: 40
+    alpha: 255
+physicalProperties:
+  density: 1.35  # g/cm³
+  thermalConductivity: 0.25  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 55  # MPa
+  yieldStrength: 50  # MPa
+  youngsModulus: 7000  # MPa
+  elongationAtBreak: 1  # %
+  harness: 100  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.000e+7  # V/m
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1400  # J/(kg·K)
+  thermalExpansionCoefficient: 3.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "O"]

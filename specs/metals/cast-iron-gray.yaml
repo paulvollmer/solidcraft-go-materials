@@ -1,0 +1,29 @@
+metadata:
+  name: cast-iron-gray
+description: Gray cast iron (general machine bases)
+descriptiveProperties:
+  color:
+    red: 70
+    green: 70
+    blue: 75
+    alpha: 255
+physicalProperties:
+  density: 7.2  # g/cm³
+  meltingPoint: 1200  # °C
+  thermalConductivity: 46  # W/(m·K)
+  electricalConductivity: 1.000e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 200  # MPa
+  yieldStrength: 150  # MPa
+  youngsModulus: 100000  # MPa
+  elongationAtBreak: 1  # %
+  harness: 180  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.000e-6  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 460  # J/(kg·K)
+  thermalExpansionCoefficient: 1.100e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Si", "Mn", "P", "S"]

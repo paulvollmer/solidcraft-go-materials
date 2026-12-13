@@ -1,0 +1,26 @@
+metadata:
+  name: air
+description: Air (void / ambient fluid reference)
+descriptiveProperties:
+  color:
+    red: 230
+    green: 240
+    blue: 255
+    alpha: 40
+physicalProperties:
+  density: 0.0012  # g/cm³
+  thermalConductivity: 0.026  # W/(m·K)
+  electricalConductivity: 0  # S/m
+mechanicalProperties:
+  tensileStrength: 0  # MPa
+  yieldStrength: 0  # MPa
+  youngsModulus: 0  # MPa
+  elongationAtBreak: 0  # %
+electricalProperties:
+  electricalResistivity: 1.000e+16  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1005  # J/(kg·K)
+componentElementsProperties:
+  flammabilityRating: "n/a"
+  toxicityLevel: "n/a"
+  elements: ["N", "O", "Ar"]

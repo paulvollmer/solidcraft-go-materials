@@ -1,0 +1,30 @@
+metadata:
+  name: pla
+description: PLA thermoplastic for FDM
+descriptiveProperties:
+  color:
+    red: 255
+    green: 220
+    blue: 80
+    alpha: 255
+physicalProperties:
+  density: 1.24  # g/cm³
+  meltingPoint: 170  # °C
+  thermalConductivity: 0.13  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 60  # MPa
+  yieldStrength: 50  # MPa
+  youngsModulus: 3500  # MPa
+  elongationAtBreak: 6  # %
+  harness: 85  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.500e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1800  # J/(kg·K)
+  thermalExpansionCoefficient: 7.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

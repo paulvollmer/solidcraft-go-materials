@@ -1,0 +1,29 @@
+metadata:
+  name: bronze-phosphor
+description: Phosphor bronze (springs, contacts)
+descriptiveProperties:
+  color:
+    red: 205
+    green: 127
+    blue: 50
+    alpha: 255
+physicalProperties:
+  density: 8.86  # g/cm³
+  meltingPoint: 1050  # °C
+  thermalConductivity: 50  # W/(m·K)
+  electricalConductivity: 7.500e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 455  # MPa
+  yieldStrength: 275  # MPa
+  youngsModulus: 110000  # MPa
+  elongationAtBreak: 30  # %
+  harness: 90  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.300e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 380  # J/(kg·K)
+  thermalExpansionCoefficient: 1.800e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Cu", "Sn", "P"]

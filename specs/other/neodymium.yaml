@@ -1,0 +1,27 @@
+metadata:
+  name: neodymium
+description: Neodymium magnet alloy (NdFeB class)
+descriptiveProperties:
+  color:
+    red: 80
+    green: 80
+    blue: 90
+    alpha: 255
+physicalProperties:
+  density: 7.5  # g/cm³
+  thermalConductivity: 9  # W/(m·K)
+  electricalConductivity: 7.000e+5  # S/m
+mechanicalProperties:
+  tensileStrength: 80  # MPa
+  yieldStrength: 50  # MPa
+  youngsModulus: 150000  # MPa
+  elongationAtBreak: 0  # %
+electricalProperties:
+  electricalResistivity: 1.400e-6  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 450  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "moderate"
+  elements: ["Nd", "Fe", "B", "Dy"]

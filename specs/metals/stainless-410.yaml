@@ -1,0 +1,29 @@
+metadata:
+  name: stainless-410
+description: Stainless steel 410 (martensitic)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 205
+    blue: 210
+    alpha: 255
+physicalProperties:
+  density: 7.75  # g/cm³
+  meltingPoint: 1480  # °C
+  thermalConductivity: 24.9  # W/(m·K)
+  electricalConductivity: 1.700e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 480  # MPa
+  yieldStrength: 275  # MPa
+  youngsModulus: 200000  # MPa
+  elongationAtBreak: 25  # %
+  harness: 80  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 5.700e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 460  # J/(kg·K)
+  thermalExpansionCoefficient: 9.900e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "Cr", "Mn", "Si", "C"]

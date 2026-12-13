@@ -1,0 +1,30 @@
+metadata:
+  name: pbt
+description: Polybutylene terephthalate (PBT)
+descriptiveProperties:
+  color:
+    red: 230
+    green: 225
+    blue: 210
+    alpha: 255
+physicalProperties:
+  density: 1.31  # g/cm³
+  meltingPoint: 225  # °C
+  thermalConductivity: 0.27  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 55  # MPa
+  yieldStrength: 50  # MPa
+  youngsModulus: 2500  # MPa
+  elongationAtBreak: 50  # %
+  harness: 110  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1200  # J/(kg·K)
+  thermalExpansionCoefficient: 8.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

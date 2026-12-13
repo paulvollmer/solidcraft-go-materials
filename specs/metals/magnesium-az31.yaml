@@ -1,0 +1,29 @@
+metadata:
+  name: magnesium-az31
+description: Magnesium alloy AZ31B (sheet)
+descriptiveProperties:
+  color:
+    red: 180
+    green: 185
+    blue: 180
+    alpha: 255
+physicalProperties:
+  density: 1.78  # g/cm³
+  meltingPoint: 605  # °C
+  thermalConductivity: 96  # W/(m·K)
+  electricalConductivity: 6.500e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 260  # MPa
+  yieldStrength: 200  # MPa
+  youngsModulus: 45000  # MPa
+  elongationAtBreak: 15  # %
+  harness: 49  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 9.200e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1040  # J/(kg·K)
+  thermalExpansionCoefficient: 2.600e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "flammable-metal"
+  toxicityLevel: "moderate"
+  elements: ["Mg", "Al", "Zn", "Mn"]

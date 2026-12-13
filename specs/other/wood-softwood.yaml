@@ -1,0 +1,27 @@
+metadata:
+  name: wood-softwood
+description: Softwood (general structural stock)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 170
+    blue: 120
+    alpha: 255
+physicalProperties:
+  density: 0.45  # g/cm³
+  thermalConductivity: 0.12  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 70  # MPa
+  yieldStrength: 40  # MPa
+  youngsModulus: 10000  # MPa
+  elongationAtBreak: 1  # %
+electricalProperties:
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1600  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "combustible"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

@@ -1,0 +1,30 @@
+metadata:
+  name: pvc
+description: Polyvinyl chloride (PVC)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 200
+    blue: 205
+    alpha: 255
+physicalProperties:
+  density: 1.4  # g/cm³
+  meltingPoint: 100  # °C
+  thermalConductivity: 0.19  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 50  # MPa
+  yieldStrength: 40  # MPa
+  youngsModulus: 3000  # MPa
+  elongationAtBreak: 40  # %
+  harness: 80  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 4.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 900  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-0"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "Cl"]

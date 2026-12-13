@@ -1,0 +1,28 @@
+metadata:
+  name: granite
+description: Granite (machine bases, metrology)
+descriptiveProperties:
+  color:
+    red: 100
+    green: 100
+    blue: 105
+    alpha: 255
+physicalProperties:
+  density: 2.7  # g/cm³
+  thermalConductivity: 2.5  # W/(m·K)
+  electricalConductivity: 1.000e-10  # S/m
+mechanicalProperties:
+  tensileStrength: 15  # MPa
+  yieldStrength: 10  # MPa
+  youngsModulus: 50000  # MPa
+  elongationAtBreak: 0  # %
+electricalProperties:
+  dielectricStrength: 1.000e+7  # V/m
+  electricalResistivity: 1.000e+10  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 790  # J/(kg·K)
+  thermalExpansionCoefficient: 8.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Si", "O", "Al", "K", "Na", "Fe"]

@@ -1,0 +1,29 @@
+metadata:
+  name: hastelloy-c276
+description: Hastelloy C-276 (corrosion resistant)
+descriptiveProperties:
+  color:
+    red: 160
+    green: 165
+    blue: 170
+    alpha: 255
+physicalProperties:
+  density: 8.89  # g/cm³
+  meltingPoint: 1370  # °C
+  thermalConductivity: 10.2  # W/(m·K)
+  electricalConductivity: 8.000e+5  # S/m
+mechanicalProperties:
+  tensileStrength: 790  # MPa
+  yieldStrength: 355  # MPa
+  youngsModulus: 205000  # MPa
+  elongationAtBreak: 55  # %
+  harness: 90  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.300e-6  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 427  # J/(kg·K)
+  thermalExpansionCoefficient: 1.100e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Ni", "Mo", "Cr", "Fe", "W", "Co"]

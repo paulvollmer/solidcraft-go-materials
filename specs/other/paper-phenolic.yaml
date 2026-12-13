@@ -1,0 +1,29 @@
+metadata:
+  name: paper-phenolic
+description: Paper-phenolic laminate
+descriptiveProperties:
+  color:
+    red: 180
+    green: 140
+    blue: 80
+    alpha: 255
+physicalProperties:
+  density: 1.35  # g/cm³
+  thermalConductivity: 0.25  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 80  # MPa
+  yieldStrength: 60  # MPa
+  youngsModulus: 8000  # MPa
+  elongationAtBreak: 1  # %
+  harness: 100  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.000e+7  # V/m
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1400  # J/(kg·K)
+  thermalExpansionCoefficient: 2.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "O"]

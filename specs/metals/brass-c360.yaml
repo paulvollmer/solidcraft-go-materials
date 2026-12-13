@@ -1,0 +1,29 @@
+metadata:
+  name: brass-c360
+description: Free-cutting brass C360
+descriptiveProperties:
+  color:
+    red: 181
+    green: 166
+    blue: 66
+    alpha: 255
+physicalProperties:
+  density: 8.5  # g/cm³
+  meltingPoint: 900  # °C
+  thermalConductivity: 115  # W/(m·K)
+  electricalConductivity: 1.500e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 360  # MPa
+  yieldStrength: 140  # MPa
+  youngsModulus: 97000  # MPa
+  elongationAtBreak: 53  # %
+  harness: 78  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 6.600e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 380  # J/(kg·K)
+  thermalExpansionCoefficient: 2.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Cu", "Zn", "Pb"]

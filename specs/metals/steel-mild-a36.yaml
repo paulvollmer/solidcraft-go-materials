@@ -1,0 +1,29 @@
+metadata:
+  name: steel-mild-a36
+description: Mild structural steel ASTM A36
+descriptiveProperties:
+  color:
+    red: 140
+    green: 145
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 7.85  # g/cm³
+  meltingPoint: 1510  # °C
+  thermalConductivity: 50  # W/(m·K)
+  electricalConductivity: 6.300e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 400  # MPa
+  yieldStrength: 250  # MPa
+  youngsModulus: 200000  # MPa
+  elongationAtBreak: 20  # %
+  harness: 120  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.600e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 486  # J/(kg·K)
+  thermalExpansionCoefficient: 1.200e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Mn", "Si", "P", "S"]

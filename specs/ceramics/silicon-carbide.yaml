@@ -1,0 +1,29 @@
+metadata:
+  name: silicon-carbide
+description: Silicon carbide (SiC)
+descriptiveProperties:
+  color:
+    red: 50
+    green: 50
+    blue: 55
+    alpha: 255
+physicalProperties:
+  density: 3.21  # g/cm³
+  meltingPoint: 2730  # °C
+  thermalConductivity: 120  # W/(m·K)
+  electricalConductivity: 100  # S/m
+mechanicalProperties:
+  tensileStrength: 400  # MPa
+  yieldStrength: 350  # MPa
+  youngsModulus: 410000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 2500  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 0.001  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 750  # J/(kg·K)
+  thermalExpansionCoefficient: 4.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Si", "C"]

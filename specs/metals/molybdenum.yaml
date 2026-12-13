@@ -1,0 +1,29 @@
+metadata:
+  name: molybdenum
+description: Molybdenum (high-temp structural)
+descriptiveProperties:
+  color:
+    red: 120
+    green: 120
+    blue: 125
+    alpha: 255
+physicalProperties:
+  density: 10.28  # g/cm³
+  meltingPoint: 2623  # °C
+  thermalConductivity: 138  # W/(m·K)
+  electricalConductivity: 1.900e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 655  # MPa
+  yieldStrength: 415  # MPa
+  youngsModulus: 329000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 230  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 5.300e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 251  # J/(kg·K)
+  thermalExpansionCoefficient: 4.800e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Mo"]

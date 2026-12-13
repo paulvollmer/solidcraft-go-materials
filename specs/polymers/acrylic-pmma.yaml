@@ -1,0 +1,30 @@
+metadata:
+  name: acrylic-pmma
+description: Acrylic PMMA (plexiglass)
+descriptiveProperties:
+  color:
+    red: 220
+    green: 230
+    blue: 240
+    alpha: 80
+physicalProperties:
+  density: 1.18  # g/cm³
+  meltingPoint: 160  # °C
+  thermalConductivity: 0.19  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 70  # MPa
+  yieldStrength: 65  # MPa
+  youngsModulus: 3200  # MPa
+  elongationAtBreak: 4  # %
+  harness: 90  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1470  # J/(kg·K)
+  thermalExpansionCoefficient: 7.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

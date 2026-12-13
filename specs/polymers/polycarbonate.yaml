@@ -1,0 +1,30 @@
+metadata:
+  name: polycarbonate
+description: Polycarbonate (PC)
+descriptiveProperties:
+  color:
+    red: 220
+    green: 230
+    blue: 240
+    alpha: 80
+physicalProperties:
+  density: 1.2  # g/cm³
+  meltingPoint: 155  # °C
+  thermalConductivity: 0.2  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 65  # MPa
+  yieldStrength: 60  # MPa
+  youngsModulus: 2300  # MPa
+  elongationAtBreak: 110  # %
+  harness: 120  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.500e+7  # V/m
+  electricalResistivity: 1.000e+15  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1200  # J/(kg·K)
+  thermalExpansionCoefficient: 6.500e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-2"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

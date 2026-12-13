@@ -1,0 +1,29 @@
+metadata:
+  name: bronze-bearing
+description: Bearing bronze (e.g. C932 / SAE 660)
+descriptiveProperties:
+  color:
+    red: 205
+    green: 127
+    blue: 50
+    alpha: 255
+physicalProperties:
+  density: 8.91  # g/cm³
+  meltingPoint: 977  # °C
+  thermalConductivity: 59  # W/(m·K)
+  electricalConductivity: 7.000e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 240  # MPa
+  yieldStrength: 125  # MPa
+  youngsModulus: 100000  # MPa
+  elongationAtBreak: 20  # %
+  harness: 65  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.400e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 377  # J/(kg·K)
+  thermalExpansionCoefficient: 1.800e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "moderate"
+  elements: ["Cu", "Sn", "Pb", "Zn"]

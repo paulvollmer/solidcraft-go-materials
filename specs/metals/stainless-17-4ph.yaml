@@ -1,0 +1,29 @@
+metadata:
+  name: stainless-17-4ph
+description: Stainless steel 17-4PH (precipitation hardening)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 205
+    blue: 210
+    alpha: 255
+physicalProperties:
+  density: 7.8  # g/cm³
+  meltingPoint: 1440  # °C
+  thermalConductivity: 18.3  # W/(m·K)
+  electricalConductivity: 1.500e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 1103  # MPa
+  yieldStrength: 1000  # MPa
+  youngsModulus: 197000  # MPa
+  elongationAtBreak: 10  # %
+  harness: 35  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 8.000e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 460  # J/(kg·K)
+  thermalExpansionCoefficient: 1.100e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "Cr", "Ni", "Cu", "Nb"]

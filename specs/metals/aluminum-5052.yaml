@@ -1,0 +1,29 @@
+metadata:
+  name: aluminum-5052
+description: Aluminum 5052-H32 (sheet, good formability)
+descriptiveProperties:
+  color:
+    red: 196
+    green: 199
+    blue: 204
+    alpha: 255
+physicalProperties:
+  density: 2.68  # g/cm³
+  meltingPoint: 649  # °C
+  thermalConductivity: 138  # W/(m·K)
+  electricalConductivity: 2.000e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 228  # MPa
+  yieldStrength: 193  # MPa
+  youngsModulus: 70300  # MPa
+  elongationAtBreak: 12  # %
+  harness: 60  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 4.900e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 880  # J/(kg·K)
+  thermalExpansionCoefficient: 2.380e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al", "Mg", "Cr", "Fe", "Si"]

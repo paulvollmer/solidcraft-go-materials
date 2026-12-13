@@ -1,0 +1,29 @@
+metadata:
+  name: tungsten-carbide
+description: Tungsten carbide (WC cermet/tool)
+descriptiveProperties:
+  color:
+    red: 40
+    green: 40
+    blue: 45
+    alpha: 255
+physicalProperties:
+  density: 15.6  # g/cm³
+  meltingPoint: 2870  # °C
+  thermalConductivity: 110  # W/(m·K)
+  electricalConductivity: 5.000e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 2000  # MPa
+  yieldStrength: 1500  # MPa
+  youngsModulus: 550000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 1600  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 2.000e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 200  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["W", "C", "Co"]

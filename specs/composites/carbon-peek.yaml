@@ -1,0 +1,28 @@
+metadata:
+  name: carbon-peek
+description: Carbon-fiber PEEK composite
+descriptiveProperties:
+  color:
+    red: 50
+    green: 50
+    blue: 55
+    alpha: 255
+physicalProperties:
+  density: 1.45  # g/cm³
+  meltingPoint: 343  # °C
+  thermalConductivity: 0.5  # W/(m·K)
+  electricalConductivity: 100  # S/m
+mechanicalProperties:
+  tensileStrength: 200  # MPa
+  yieldStrength: 150  # MPa
+  youngsModulus: 20000  # MPa
+  elongationAtBreak: 2  # %
+electricalProperties:
+  electricalResistivity: 0.01  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1200  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-0"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

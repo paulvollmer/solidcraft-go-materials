@@ -1,0 +1,29 @@
+metadata:
+  name: steel-4130
+description: Chromoly steel 4130 (normalized/HT)
+descriptiveProperties:
+  color:
+    red: 140
+    green: 145
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 7.85  # g/cm³
+  meltingPoint: 1432  # °C
+  thermalConductivity: 42.7  # W/(m·K)
+  electricalConductivity: 4.500e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 670  # MPa
+  yieldStrength: 435  # MPa
+  youngsModulus: 205000  # MPa
+  elongationAtBreak: 25  # %
+  harness: 197  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 2.200e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 477  # J/(kg·K)
+  thermalExpansionCoefficient: 1.200e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Cr", "Mo", "Mn", "Si"]

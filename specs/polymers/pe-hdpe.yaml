@@ -1,0 +1,30 @@
+metadata:
+  name: pe-hdpe
+description: High-density polyethylene (HDPE)
+descriptiveProperties:
+  color:
+    red: 220
+    green: 220
+    blue: 220
+    alpha: 255
+physicalProperties:
+  density: 0.95  # g/cm³
+  meltingPoint: 130  # °C
+  thermalConductivity: 0.45  # W/(m·K)
+  electricalConductivity: 1.000e-16  # S/m
+mechanicalProperties:
+  tensileStrength: 30  # MPa
+  yieldStrength: 25  # MPa
+  youngsModulus: 1000  # MPa
+  elongationAtBreak: 500  # %
+  harness: 60  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+16  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1900  # J/(kg·K)
+  thermalExpansionCoefficient: 1.200e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H"]

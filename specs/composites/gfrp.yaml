@@ -1,0 +1,28 @@
+metadata:
+  name: gfrp
+description: Glass-fiber reinforced polymer (GFRP)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 200
+    blue: 190
+    alpha: 255
+physicalProperties:
+  density: 1.8  # g/cm³
+  thermalConductivity: 0.4  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 500  # MPa
+  yieldStrength: 400  # MPa
+  youngsModulus: 20000  # MPa
+  elongationAtBreak: 2  # %
+electricalProperties:
+  dielectricStrength: 1.000e+7  # V/m
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1000  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["Si", "O", "C", "H"]

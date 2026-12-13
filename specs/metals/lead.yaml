@@ -1,0 +1,29 @@
+metadata:
+  name: lead
+description: Lead (ballast, radiation shielding)
+descriptiveProperties:
+  color:
+    red: 105
+    green: 105
+    blue: 110
+    alpha: 255
+physicalProperties:
+  density: 11.34  # g/cm³
+  meltingPoint: 327  # °C
+  thermalConductivity: 35  # W/(m·K)
+  electricalConductivity: 4.800e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 18  # MPa
+  yieldStrength: 9  # MPa
+  youngsModulus: 16000  # MPa
+  elongationAtBreak: 50  # %
+  harness: 5  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 2.100e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 129  # J/(kg·K)
+  thermalExpansionCoefficient: 2.900e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "high"
+  elements: ["Pb"]

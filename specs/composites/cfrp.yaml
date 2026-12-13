@@ -1,0 +1,27 @@
+metadata:
+  name: cfrp
+description: Carbon-fiber reinforced polymer (CFRP)
+descriptiveProperties:
+  color:
+    red: 25
+    green: 25
+    blue: 28
+    alpha: 255
+physicalProperties:
+  density: 1.55  # g/cm³
+  thermalConductivity: 5  # W/(m·K)
+  electricalConductivity: 1000  # S/m
+mechanicalProperties:
+  tensileStrength: 1500  # MPa
+  yieldStrength: 1200  # MPa
+  youngsModulus: 70000  # MPa
+  elongationAtBreak: 1.5  # %
+electricalProperties:
+  electricalResistivity: 0.001  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1000  # J/(kg·K)
+  thermalExpansionCoefficient: 2.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "epoxy"]

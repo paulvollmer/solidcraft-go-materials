@@ -1,0 +1,29 @@
+metadata:
+  name: copper-c110
+description: Electrolytic tough pitch copper C110
+descriptiveProperties:
+  color:
+    red: 184
+    green: 115
+    blue: 51
+    alpha: 255
+physicalProperties:
+  density: 8.94  # g/cm³
+  meltingPoint: 1083  # °C
+  thermalConductivity: 391  # W/(m·K)
+  electricalConductivity: 5.800e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 220  # MPa
+  yieldStrength: 70  # MPa
+  youngsModulus: 110000  # MPa
+  elongationAtBreak: 45  # %
+  harness: 45  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.700e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 385  # J/(kg·K)
+  thermalExpansionCoefficient: 1.700e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Cu", "O"]

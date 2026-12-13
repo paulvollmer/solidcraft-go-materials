@@ -1,0 +1,30 @@
+metadata:
+  name: pei-ultem
+description: PEI Ultem
+descriptiveProperties:
+  color:
+    red: 200
+    green: 160
+    blue: 80
+    alpha: 255
+physicalProperties:
+  density: 1.27  # g/cm³
+  meltingPoint: 217  # °C
+  thermalConductivity: 0.22  # W/(m·K)
+  electricalConductivity: 1.000e-15  # S/m
+mechanicalProperties:
+  tensileStrength: 105  # MPa
+  yieldStrength: 100  # MPa
+  youngsModulus: 3200  # MPa
+  elongationAtBreak: 60  # %
+  harness: 110  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 3.000e+7  # V/m
+  electricalResistivity: 1.000e+15  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1200  # J/(kg·K)
+  thermalExpansionCoefficient: 5.600e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-0"
+  toxicityLevel: "low"
+  elements: ["C", "H", "N", "O"]

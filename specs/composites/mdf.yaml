@@ -1,0 +1,27 @@
+metadata:
+  name: mdf
+description: Medium-density fiberboard (MDF)
+descriptiveProperties:
+  color:
+    red: 180
+    green: 150
+    blue: 100
+    alpha: 255
+physicalProperties:
+  density: 0.75  # g/cm³
+  thermalConductivity: 0.12  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 25  # MPa
+  yieldStrength: 20  # MPa
+  youngsModulus: 3000  # MPa
+  elongationAtBreak: 1  # %
+electricalProperties:
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1700  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "combustible"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "O"]

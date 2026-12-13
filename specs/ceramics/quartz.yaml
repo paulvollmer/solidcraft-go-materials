@@ -1,0 +1,30 @@
+metadata:
+  name: quartz
+description: Fused quartz / silica glass
+descriptiveProperties:
+  color:
+    red: 240
+    green: 245
+    blue: 250
+    alpha: 120
+physicalProperties:
+  density: 2.2  # g/cm³
+  meltingPoint: 1713  # °C
+  thermalConductivity: 1.4  # W/(m·K)
+  electricalConductivity: 1.000e-16  # S/m
+mechanicalProperties:
+  tensileStrength: 50  # MPa
+  yieldStrength: 40  # MPa
+  youngsModulus: 72000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 600  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.500e+7  # V/m
+  electricalResistivity: 1.000e+16  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 740  # J/(kg·K)
+  thermalExpansionCoefficient: 5.500e-7  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Si", "O"]

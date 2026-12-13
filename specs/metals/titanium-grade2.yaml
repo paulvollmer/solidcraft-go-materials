@@ -1,0 +1,29 @@
+metadata:
+  name: titanium-grade2
+description: Commercially pure titanium Grade 2
+descriptiveProperties:
+  color:
+    red: 170
+    green: 170
+    blue: 180
+    alpha: 255
+physicalProperties:
+  density: 4.51  # g/cm³
+  meltingPoint: 1665  # °C
+  thermalConductivity: 16.4  # W/(m·K)
+  electricalConductivity: 1.800e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 345  # MPa
+  yieldStrength: 275  # MPa
+  youngsModulus: 105000  # MPa
+  elongationAtBreak: 20  # %
+  harness: 80  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 5.200e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 523  # J/(kg·K)
+  thermalExpansionCoefficient: 8.600e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Ti", "Fe", "O", "C", "N"]

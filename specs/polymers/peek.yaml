@@ -1,0 +1,30 @@
+metadata:
+  name: peek
+description: PEEK (high-performance polymer)
+descriptiveProperties:
+  color:
+    red: 180
+    green: 160
+    blue: 100
+    alpha: 255
+physicalProperties:
+  density: 1.3  # g/cm³
+  meltingPoint: 343  # °C
+  thermalConductivity: 0.25  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 100  # MPa
+  yieldStrength: 90  # MPa
+  youngsModulus: 3600  # MPa
+  elongationAtBreak: 40  # %
+  harness: 100  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1400  # J/(kg·K)
+  thermalExpansionCoefficient: 4.700e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-0"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

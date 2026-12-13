@@ -1,0 +1,27 @@
+metadata:
+  name: leather
+description: Leather (straps, seals class)
+descriptiveProperties:
+  color:
+    red: 120
+    green: 70
+    blue: 40
+    alpha: 255
+physicalProperties:
+  density: 0.9  # g/cm³
+  thermalConductivity: 0.15  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 20  # MPa
+  yieldStrength: 10  # MPa
+  youngsModulus: 50  # MPa
+  elongationAtBreak: 40  # %
+electricalProperties:
+  electricalResistivity: 1.000e+10  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1500  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "combustible"
+  toxicityLevel: "low"
+  elements: ["C", "H", "N", "O", "S"]

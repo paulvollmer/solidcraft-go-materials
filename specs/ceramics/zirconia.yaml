@@ -1,0 +1,30 @@
+metadata:
+  name: zirconia
+description: Zirconia ceramic (ZrO2)
+descriptiveProperties:
+  color:
+    red: 250
+    green: 250
+    blue: 255
+    alpha: 255
+physicalProperties:
+  density: 6  # g/cm³
+  meltingPoint: 2715  # °C
+  thermalConductivity: 2.5  # W/(m·K)
+  electricalConductivity: 1.000e-10  # S/m
+mechanicalProperties:
+  tensileStrength: 900  # MPa
+  yieldStrength: 800  # MPa
+  youngsModulus: 200000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 1200  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.000e+7  # V/m
+  electricalResistivity: 1.000e+10  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 450  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Zr", "O", "Y"]

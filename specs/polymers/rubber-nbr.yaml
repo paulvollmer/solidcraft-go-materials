@@ -1,0 +1,29 @@
+metadata:
+  name: rubber-nbr
+description: Nitrile rubber NBR
+descriptiveProperties:
+  color:
+    red: 40
+    green: 40
+    blue: 45
+    alpha: 255
+physicalProperties:
+  density: 1  # g/cm³
+  thermalConductivity: 0.25  # W/(m·K)
+  electricalConductivity: 1.000e-13  # S/m
+mechanicalProperties:
+  tensileStrength: 15  # MPa
+  yieldStrength: 8  # MPa
+  youngsModulus: 5  # MPa
+  elongationAtBreak: 400  # %
+  harness: 60  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+13  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1800  # J/(kg·K)
+  thermalExpansionCoefficient: 2.000e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "N"]

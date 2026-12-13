@@ -1,0 +1,29 @@
+metadata:
+  name: nickel-200
+description: Commercially pure nickel 200
+descriptiveProperties:
+  color:
+    red: 170
+    green: 175
+    blue: 180
+    alpha: 255
+physicalProperties:
+  density: 8.89  # g/cm³
+  meltingPoint: 1455  # °C
+  thermalConductivity: 70  # W/(m·K)
+  electricalConductivity: 1.400e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 462  # MPa
+  yieldStrength: 148  # MPa
+  youngsModulus: 204000  # MPa
+  elongationAtBreak: 47  # %
+  harness: 90  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 6.800e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 456  # J/(kg·K)
+  thermalExpansionCoefficient: 1.300e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Ni", "C", "Mn", "Fe", "Si", "Cu"]

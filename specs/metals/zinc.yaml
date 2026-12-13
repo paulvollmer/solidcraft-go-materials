@@ -1,0 +1,29 @@
+metadata:
+  name: zinc
+description: Zinc (die cast / galvanizing base)
+descriptiveProperties:
+  color:
+    red: 170
+    green: 175
+    blue: 170
+    alpha: 255
+physicalProperties:
+  density: 7.14  # g/cm³
+  meltingPoint: 420  # °C
+  thermalConductivity: 116  # W/(m·K)
+  electricalConductivity: 1.700e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 150  # MPa
+  yieldStrength: 100  # MPa
+  youngsModulus: 83000  # MPa
+  elongationAtBreak: 50  # %
+  harness: 30  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 5.900e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 388  # J/(kg·K)
+  thermalExpansionCoefficient: 3.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "moderate"
+  elements: ["Zn"]

@@ -1,0 +1,28 @@
+metadata:
+  name: kevlar-epoxy
+description: Aramid (Kevlar) epoxy composite
+descriptiveProperties:
+  color:
+    red: 200
+    green: 180
+    blue: 80
+    alpha: 255
+physicalProperties:
+  density: 1.4  # g/cm³
+  thermalConductivity: 0.2  # W/(m·K)
+  electricalConductivity: 1.000e-13  # S/m
+mechanicalProperties:
+  tensileStrength: 1400  # MPa
+  yieldStrength: 1000  # MPa
+  youngsModulus: 70000  # MPa
+  elongationAtBreak: 2  # %
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+13  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1200  # J/(kg·K)
+  thermalExpansionCoefficient: 2.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H", "N", "O"]

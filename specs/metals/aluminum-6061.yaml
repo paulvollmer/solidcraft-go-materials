@@ -1,0 +1,29 @@
+metadata:
+  name: aluminum-6061
+description: Aluminum 6061-T6 (general structural)
+descriptiveProperties:
+  color:
+    red: 196
+    green: 199
+    blue: 204
+    alpha: 255
+physicalProperties:
+  density: 2.7  # g/cm³
+  meltingPoint: 652  # °C
+  thermalConductivity: 167  # W/(m·K)
+  electricalConductivity: 2.500e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 310  # MPa
+  yieldStrength: 276  # MPa
+  youngsModulus: 68900  # MPa
+  elongationAtBreak: 12  # %
+  harness: 95  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 4.000e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 896  # J/(kg·K)
+  thermalExpansionCoefficient: 2.300e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al", "Mg", "Si", "Fe", "Cu", "Cr", "Zn"]

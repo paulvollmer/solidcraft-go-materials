@@ -1,0 +1,29 @@
+metadata:
+  name: steel-spring
+description: Spring steel (e.g. 1075/1095 class)
+descriptiveProperties:
+  color:
+    red: 140
+    green: 145
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 7.85  # g/cm³
+  meltingPoint: 1460  # °C
+  thermalConductivity: 50  # W/(m·K)
+  electricalConductivity: 5.000e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 1200  # MPa
+  yieldStrength: 1000  # MPa
+  youngsModulus: 200000  # MPa
+  elongationAtBreak: 8  # %
+  harness: 45  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 2.000e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 475  # J/(kg·K)
+  thermalExpansionCoefficient: 1.100e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Mn", "Si"]

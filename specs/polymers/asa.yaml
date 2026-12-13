@@ -1,0 +1,30 @@
+metadata:
+  name: asa
+description: ASA (UV-stable ABS alternative)
+descriptiveProperties:
+  color:
+    red: 235
+    green: 235
+    blue: 240
+    alpha: 255
+physicalProperties:
+  density: 1.07  # g/cm³
+  meltingPoint: 105  # °C
+  thermalConductivity: 0.17  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 45  # MPa
+  yieldStrength: 38  # MPa
+  youngsModulus: 2300  # MPa
+  elongationAtBreak: 25  # %
+  harness: 100  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.500e+7  # V/m
+  electricalResistivity: 1.000e+15  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1400  # J/(kg·K)
+  thermalExpansionCoefficient: 9.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "N", "O"]

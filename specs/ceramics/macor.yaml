@@ -1,0 +1,29 @@
+metadata:
+  name: macor
+description: Macor machinable glass-ceramic
+descriptiveProperties:
+  color:
+    red: 245
+    green: 245
+    blue: 245
+    alpha: 255
+physicalProperties:
+  density: 2.52  # g/cm³
+  thermalConductivity: 1.5  # W/(m·K)
+  electricalConductivity: 1.000e-13  # S/m
+mechanicalProperties:
+  tensileStrength: 94  # MPa
+  yieldStrength: 80  # MPa
+  youngsModulus: 67000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 250  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 4.000e+7  # V/m
+  electricalResistivity: 1.000e+13  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 790  # J/(kg·K)
+  thermalExpansionCoefficient: 9.300e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Si", "O", "Mg", "Al", "K", "B", "F"]

@@ -1,0 +1,29 @@
+metadata:
+  name: tin
+description: Tin (solder, coatings)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 200
+    blue: 205
+    alpha: 255
+physicalProperties:
+  density: 7.31  # g/cm³
+  meltingPoint: 232  # °C
+  thermalConductivity: 67  # W/(m·K)
+  electricalConductivity: 8.700e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 14  # MPa
+  yieldStrength: 11  # MPa
+  youngsModulus: 50000  # MPa
+  elongationAtBreak: 50  # %
+  harness: 5  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.100e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 228  # J/(kg·K)
+  thermalExpansionCoefficient: 2.200e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Sn"]

@@ -1,0 +1,29 @@
+metadata:
+  name: steel-a2-tool
+description: A2 tool steel (air-hardening)
+descriptiveProperties:
+  color:
+    red: 60
+    green: 60
+    blue: 65
+    alpha: 255
+physicalProperties:
+  density: 7.86  # g/cm³
+  meltingPoint: 1425  # °C
+  thermalConductivity: 26  # W/(m·K)
+  electricalConductivity: 2.500e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 1860  # MPa
+  yieldStrength: 1500  # MPa
+  youngsModulus: 203000  # MPa
+  elongationAtBreak: 5  # %
+  harness: 60  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 4.000e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 460  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Cr", "Mo", "V", "Mn"]

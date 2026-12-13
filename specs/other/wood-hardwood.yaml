@@ -1,0 +1,27 @@
+metadata:
+  name: wood-hardwood
+description: Hardwood (general structural stock)
+descriptiveProperties:
+  color:
+    red: 160
+    green: 110
+    blue: 60
+    alpha: 255
+physicalProperties:
+  density: 0.7  # g/cm³
+  thermalConductivity: 0.16  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 100  # MPa
+  yieldStrength: 50  # MPa
+  youngsModulus: 12000  # MPa
+  elongationAtBreak: 1  # %
+electricalProperties:
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1700  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "combustible"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

@@ -1,0 +1,29 @@
+metadata:
+  name: inconel-718
+description: Inconel 718 (high-temp nickel alloy)
+descriptiveProperties:
+  color:
+    red: 165
+    green: 170
+    blue: 175
+    alpha: 255
+physicalProperties:
+  density: 8.19  # g/cm³
+  meltingPoint: 1336  # °C
+  thermalConductivity: 11.4  # W/(m·K)
+  electricalConductivity: 8.000e+5  # S/m
+mechanicalProperties:
+  tensileStrength: 1375  # MPa
+  yieldStrength: 1100  # MPa
+  youngsModulus: 200000  # MPa
+  elongationAtBreak: 12  # %
+  harness: 40  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.250e-6  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 435  # J/(kg·K)
+  thermalExpansionCoefficient: 1.300e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Ni", "Cr", "Fe", "Nb", "Mo", "Ti", "Al"]

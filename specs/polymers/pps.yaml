@@ -1,0 +1,30 @@
+metadata:
+  name: pps
+description: Polyphenylene sulfide (PPS)
+descriptiveProperties:
+  color:
+    red: 90
+    green: 90
+    blue: 95
+    alpha: 255
+physicalProperties:
+  density: 1.35  # g/cm³
+  meltingPoint: 280  # °C
+  thermalConductivity: 0.3  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 80  # MPa
+  yieldStrength: 70  # MPa
+  youngsModulus: 3800  # MPa
+  elongationAtBreak: 3  # %
+  harness: 100  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1100  # J/(kg·K)
+  thermalExpansionCoefficient: 5.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "V-0"
+  toxicityLevel: "low"
+  elements: ["C", "H", "S"]

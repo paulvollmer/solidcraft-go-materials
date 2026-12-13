@@ -1,0 +1,29 @@
+metadata:
+  name: aluminum-7075
+description: Aluminum 7075-T6 (high strength aerospace)
+descriptiveProperties:
+  color:
+    red: 196
+    green: 199
+    blue: 204
+    alpha: 255
+physicalProperties:
+  density: 2.81  # g/cm³
+  meltingPoint: 635  # °C
+  thermalConductivity: 130  # W/(m·K)
+  electricalConductivity: 1.900e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 572  # MPa
+  yieldStrength: 503  # MPa
+  youngsModulus: 71700  # MPa
+  elongationAtBreak: 11  # %
+  harness: 150  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 5.200e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 960  # J/(kg·K)
+  thermalExpansionCoefficient: 2.360e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al", "Zn", "Mg", "Cu", "Cr"]

@@ -1,0 +1,29 @@
+metadata:
+  name: polyurethane
+description: Polyurethane (cast / foam base)
+descriptiveProperties:
+  color:
+    red: 220
+    green: 200
+    blue: 100
+    alpha: 255
+physicalProperties:
+  density: 1.15  # g/cm³
+  thermalConductivity: 0.2  # W/(m·K)
+  electricalConductivity: 1.000e-13  # S/m
+mechanicalProperties:
+  tensileStrength: 40  # MPa
+  yieldStrength: 25  # MPa
+  youngsModulus: 1000  # MPa
+  elongationAtBreak: 200  # %
+  harness: 70  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+13  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1600  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "moderate"
+  elements: ["C", "H", "N", "O"]

@@ -1,0 +1,29 @@
+metadata:
+  name: copper-beryllium
+description: Beryllium copper (high strength springs)
+descriptiveProperties:
+  color:
+    red: 200
+    green: 160
+    blue: 90
+    alpha: 255
+physicalProperties:
+  density: 8.25  # g/cm³
+  meltingPoint: 870  # °C
+  thermalConductivity: 105  # W/(m·K)
+  electricalConductivity: 1.500e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 1280  # MPa
+  yieldStrength: 1100  # MPa
+  youngsModulus: 128000  # MPa
+  elongationAtBreak: 2  # %
+  harness: 38  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 6.500e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 420  # J/(kg·K)
+  thermalExpansionCoefficient: 1.700e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "high"
+  elements: ["Cu", "Be", "Co", "Ni"]

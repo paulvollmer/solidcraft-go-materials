@@ -1,0 +1,29 @@
+metadata:
+  name: titanium-grade5
+description: Titanium Ti-6Al-4V Grade 5
+descriptiveProperties:
+  color:
+    red: 170
+    green: 170
+    blue: 180
+    alpha: 255
+physicalProperties:
+  density: 4.43  # g/cm³
+  meltingPoint: 1660  # °C
+  thermalConductivity: 6.7  # W/(m·K)
+  electricalConductivity: 5.600e+5  # S/m
+mechanicalProperties:
+  tensileStrength: 950  # MPa
+  yieldStrength: 880  # MPa
+  youngsModulus: 113800  # MPa
+  elongationAtBreak: 14  # %
+  harness: 36  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 1.800e-6  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 526  # J/(kg·K)
+  thermalExpansionCoefficient: 8.600e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Ti", "Al", "V", "Fe", "O"]

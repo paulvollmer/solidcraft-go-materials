@@ -1,0 +1,27 @@
+metadata:
+  name: concrete
+description: Concrete (structural bulk)
+descriptiveProperties:
+  color:
+    red: 150
+    green: 150
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 2.4  # g/cm³
+  thermalConductivity: 1.4  # W/(m·K)
+  electricalConductivity: 0.001  # S/m
+mechanicalProperties:
+  tensileStrength: 3  # MPa
+  yieldStrength: 2  # MPa
+  youngsModulus: 30000  # MPa
+  elongationAtBreak: 0  # %
+electricalProperties:
+  electricalResistivity: 1000  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 880  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Ca", "Si", "O", "Al", "Fe", "H"]

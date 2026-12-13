@@ -1,0 +1,30 @@
+metadata:
+  name: alumina
+description: Alumina ceramic (Al2O3)
+descriptiveProperties:
+  color:
+    red: 240
+    green: 235
+    blue: 230
+    alpha: 255
+physicalProperties:
+  density: 3.9  # g/cm³
+  meltingPoint: 2072  # °C
+  thermalConductivity: 30  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 300  # MPa
+  yieldStrength: 250  # MPa
+  youngsModulus: 300000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 1500  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.000e+7  # V/m
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 880  # J/(kg·K)
+  thermalExpansionCoefficient: 8.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al", "O"]

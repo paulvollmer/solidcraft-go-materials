@@ -1,0 +1,29 @@
+metadata:
+  name: aluminum-2024
+description: Aluminum 2024-T3 (aircraft structures)
+descriptiveProperties:
+  color:
+    red: 196
+    green: 199
+    blue: 204
+    alpha: 255
+physicalProperties:
+  density: 2.78  # g/cm³
+  meltingPoint: 638  # °C
+  thermalConductivity: 121  # W/(m·K)
+  electricalConductivity: 1.700e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 483  # MPa
+  yieldStrength: 345  # MPa
+  youngsModulus: 73100  # MPa
+  elongationAtBreak: 18  # %
+  harness: 120  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 5.800e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 875  # J/(kg·K)
+  thermalExpansionCoefficient: 2.300e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al", "Cu", "Mg", "Mn"]

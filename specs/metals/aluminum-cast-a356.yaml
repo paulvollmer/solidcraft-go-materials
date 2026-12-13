@@ -1,0 +1,29 @@
+metadata:
+  name: aluminum-cast-a356
+description: Cast aluminum A356-T6
+descriptiveProperties:
+  color:
+    red: 196
+    green: 199
+    blue: 204
+    alpha: 255
+physicalProperties:
+  density: 2.67  # g/cm³
+  meltingPoint: 615  # °C
+  thermalConductivity: 151  # W/(m·K)
+  electricalConductivity: 1.800e+7  # S/m
+mechanicalProperties:
+  tensileStrength: 234  # MPa
+  yieldStrength: 165  # MPa
+  youngsModulus: 72400  # MPa
+  elongationAtBreak: 3.5  # %
+  harness: 80  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 5.500e-8  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 963  # J/(kg·K)
+  thermalExpansionCoefficient: 2.100e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al", "Si", "Mg", "Fe"]

@@ -1,0 +1,29 @@
+metadata:
+  name: steel-d2-tool
+description: D2 tool steel (high wear resistance)
+descriptiveProperties:
+  color:
+    red: 60
+    green: 60
+    blue: 65
+    alpha: 255
+physicalProperties:
+  density: 7.7  # g/cm³
+  meltingPoint: 1421  # °C
+  thermalConductivity: 20  # W/(m·K)
+  electricalConductivity: 1.800e+6  # S/m
+mechanicalProperties:
+  tensileStrength: 2000  # MPa
+  yieldStrength: 1650  # MPa
+  youngsModulus: 210000  # MPa
+  elongationAtBreak: 3  # %
+  harness: 62  # hardness number (HB/HV class)
+electricalProperties:
+  electricalResistivity: 5.500e-7  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 460  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Cr", "Mo", "V"]

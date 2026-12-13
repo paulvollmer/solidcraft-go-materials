@@ -1,0 +1,30 @@
+metadata:
+  name: glass-borosilicate
+description: Borosilicate glass (e.g. Pyrex class)
+descriptiveProperties:
+  color:
+    red: 180
+    green: 210
+    blue: 220
+    alpha: 100
+physicalProperties:
+  density: 2.23  # g/cm³
+  meltingPoint: 820  # °C
+  thermalConductivity: 1.2  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 70  # MPa
+  yieldStrength: 50  # MPa
+  youngsModulus: 64000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 500  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.400e+7  # V/m
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 830  # J/(kg·K)
+  thermalExpansionCoefficient: 3.300e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Si", "O", "B", "Na", "Al"]

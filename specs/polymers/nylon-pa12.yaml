@@ -1,0 +1,30 @@
+metadata:
+  name: nylon-pa12
+description: Polyamide PA12 (nylon 12)
+descriptiveProperties:
+  color:
+    red: 230
+    green: 230
+    blue: 220
+    alpha: 255
+physicalProperties:
+  density: 1.01  # g/cm³
+  meltingPoint: 180  # °C
+  thermalConductivity: 0.23  # W/(m·K)
+  electricalConductivity: 1.000e-13  # S/m
+mechanicalProperties:
+  tensileStrength: 50  # MPa
+  yieldStrength: 40  # MPa
+  youngsModulus: 1600  # MPa
+  elongationAtBreak: 200  # %
+  harness: 75  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 2.000e+7  # V/m
+  electricalResistivity: 1.000e+14  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1200  # J/(kg·K)
+  thermalExpansionCoefficient: 1.100e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "HB"
+  toxicityLevel: "low"
+  elements: ["C", "H", "N", "O"]

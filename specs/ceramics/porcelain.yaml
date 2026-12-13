@@ -1,0 +1,30 @@
+metadata:
+  name: porcelain
+description: Porcelain / technical ceramic
+descriptiveProperties:
+  color:
+    red: 245
+    green: 245
+    blue: 245
+    alpha: 255
+physicalProperties:
+  density: 2.4  # g/cm³
+  meltingPoint: 1400  # °C
+  thermalConductivity: 1.5  # W/(m·K)
+  electricalConductivity: 1.000e-12  # S/m
+mechanicalProperties:
+  tensileStrength: 50  # MPa
+  yieldStrength: 40  # MPa
+  youngsModulus: 70000  # MPa
+  elongationAtBreak: 0  # %
+  harness: 600  # hardness number (HB/HV class)
+electricalProperties:
+  dielectricStrength: 1.000e+7  # V/m
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 1000  # J/(kg·K)
+  thermalExpansionCoefficient: 6.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Si", "O", "Al", "K", "Na"]

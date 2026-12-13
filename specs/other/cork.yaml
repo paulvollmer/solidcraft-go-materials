@@ -1,0 +1,27 @@
+metadata:
+  name: cork
+description: Cork (gaskets, damping)
+descriptiveProperties:
+  color:
+    red: 180
+    green: 120
+    blue: 60
+    alpha: 255
+physicalProperties:
+  density: 0.24  # g/cm³
+  thermalConductivity: 0.04  # W/(m·K)
+  electricalConductivity: 1.000e-14  # S/m
+mechanicalProperties:
+  tensileStrength: 1  # MPa
+  yieldStrength: 0.5  # MPa
+  youngsModulus: 20  # MPa
+  elongationAtBreak: 50  # %
+electricalProperties:
+  electricalResistivity: 1.000e+12  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 2000  # J/(kg·K)
+  thermalExpansionCoefficient: 1.000e-4  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "combustible"
+  toxicityLevel: "low"
+  elements: ["C", "H", "O"]

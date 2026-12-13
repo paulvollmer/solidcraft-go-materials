@@ -1,0 +1,28 @@
+metadata:
+  name: graphite
+description: Graphite (electrodes, dry lube)
+descriptiveProperties:
+  color:
+    red: 40
+    green: 40
+    blue: 45
+    alpha: 255
+physicalProperties:
+  density: 2.2  # g/cm³
+  meltingPoint: 3650  # °C
+  thermalConductivity: 150  # W/(m·K)
+  electricalConductivity: 1.000e+5  # S/m
+mechanicalProperties:
+  tensileStrength: 20  # MPa
+  yieldStrength: 15  # MPa
+  youngsModulus: 10000  # MPa
+  elongationAtBreak: 0  # %
+electricalProperties:
+  electricalResistivity: 1.000e-5  # Ω·m
+thermalProperties:
+  specificHeatCapacity: 710  # J/(kg·K)
+  thermalExpansionCoefficient: 4.000e-6  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "combustible"
+  toxicityLevel: "low"
+  elements: ["C"]
