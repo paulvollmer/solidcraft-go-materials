@@ -6,6 +6,10 @@ build-internal-gen:
 gen: build-internal-gen
 	@ ./internal/gen/gen
 
+.PHONY: showcase
+showcase:
+	@ cd examples/showcase && go run main.go
+
 .PHONY: clear
 clear:
 	@ rm -f internal/gen/gen
