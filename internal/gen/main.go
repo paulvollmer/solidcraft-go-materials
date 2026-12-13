@@ -16,7 +16,7 @@ import (
 
 func main() {
 	specsDir := flag.String("specs", "", "directory of category folders containing material yaml (default: <module>/specs)")
-	outDir := flag.String("out", "", "directory that receives <category>/<name>.go (default: module root)")
+	outDir := flag.String("out", "", "directory that receives <category>/<name>.gen.go (default: module root)")
 	flag.Parse()
 
 	root, err := moduleRoot(".")
@@ -62,7 +62,7 @@ func generate(specsDir, outDir string) (int, error) {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			return 0, err
 		}
-		path := filepath.Join(dir, spec.base+".go")
+		path := filepath.Join(dir, spec.base+".gen.go")
 		if err := os.WriteFile(path, src, 0o644); err != nil {
 			return 0, err
 		}

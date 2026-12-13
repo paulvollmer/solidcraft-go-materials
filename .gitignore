@@ -1,2 +1,6 @@
 .DS_Store
 internal/gen/gen
+examples/showcase/showcase
+
+*.sc
+*.sc.bak
