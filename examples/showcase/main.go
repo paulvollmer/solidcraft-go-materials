@@ -1,6 +1,7 @@
 // Showcase builds one box for every material in this module and assigns
-// that material to the box. Categories sit in separate rows: metals,
-// polymers, ceramics, composites, then other.
+// that material to the box. A note on the top face names the material.
+// Categories sit in separate rows: metals, polymers, ceramics,
+// composites, then other.
 package main
 
 import (
@@ -15,13 +16,14 @@ import (
 	"github.com/paulvollmer/solidcraft-go-materials/other"
 	"github.com/paulvollmer/solidcraft-go-materials/polymers"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
+	"github.com/paulvollmer/solidcraft-go/commands/note"
 	"github.com/paulvollmer/solidcraft-go/commands/solid"
 	"github.com/paulvollmer/solidcraft-go/design"
 )
 
 const (
 	boxSize = 20.0 // mm
-	gap     = 8.0  // mm between boxes, and between category rows
+	gap     = 16.0 // mm between boxes, and between category rows
 	columns = 10
 )
 
@@ -61,12 +63,14 @@ func place(part *design.Design, materials []material.Create, count int, y0 float
 		col := i % columns
 		row := i / columns
 		body := fmt.Sprintf("Box%d", count+i+1)
+		x := float64(col) * pitch
+		y := y0 + float64(row)*pitch
 		part = part.
 			MaterialCreate(m).
 			SolidBox(solid.Box{
 				Name:     body,
 				BodyName: body,
-				Corner:   sc.Pt3MM(float64(col)*pitch, y0+float64(row)*pitch, 0),
+				Corner:   sc.Pt3MM(x, y, 0),
 				Length:   sc.MM(boxSize),
 				Width:    sc.MM(boxSize),
 				Height:   sc.MM(boxSize),
@@ -74,6 +78,10 @@ func place(part *design.Design, materials []material.Create, count int, y0 float
 			MaterialAssign(material.Assign{
 				Bodies:   sc.Names(body),
 				Material: m.Name,
+			}).
+			NoteAdd(note.Add{
+				Text:   m.Name,
+				Anchor: sc.Pt3MM(x+boxSize/2, y+boxSize/2, boxSize),
 			})
 	}
 	rows := (len(materials) + columns - 1) / columns
