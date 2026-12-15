@@ -12,13 +12,15 @@ import (
 // specFile is one material document under specs/<category>/<name>.yaml.
 // category is the directory name, which becomes the Go package.
 type specFile struct {
-	Metadata              Metadata              `yaml:"metadata"`
-	Description           string                `yaml:"description"`
-	DescriptiveProperties DescriptiveProperties `yaml:"descriptiveProperties"`
-	PhysicalProperties    PhysicalProperties    `yaml:"physicalProperties"`
-	MechanicalProperties  MechanicalProperties  `yaml:"mechanicalProperties"`
-	ThermalProperties     ThermalProperties     `yaml:"thermalProperties"`
-	PbrMaterial           PbrMaterial           `yaml:"pbrMaterial"`
+	Metadata                    Metadata                    `yaml:"metadata"`
+	Description                 string                      `yaml:"description"`
+	DescriptiveProperties       DescriptiveProperties       `yaml:"descriptiveProperties"`
+	PhysicalProperties          PhysicalProperties          `yaml:"physicalProperties"`
+	MechanicalProperties        MechanicalProperties        `yaml:"mechanicalProperties"`
+	ElectricalProperties        ElectricalProperties        `yaml:"electricalProperties"`
+	ThermalProperties           ThermalProperties           `yaml:"thermalProperties"`
+	ComponentElementsProperties ComponentElementsProperties `yaml:"componentElementsProperties"`
+	PbrMaterial                 PbrMaterial                 `yaml:"pbrMaterial"`
 
 	category string
 	base     string // file name without extension
@@ -49,19 +51,34 @@ type Color struct {
 }
 
 type PhysicalProperties struct {
-	Density             float64  `yaml:"density"`             // g/cm³
-	ThermalConductivity *float64 `yaml:"thermalConductivity"` // W/(m·K)
+	Density                float64  `yaml:"density"`                // g/cm³
+	MeltingPoint           *float64 `yaml:"meltingPoint"`           // °C
+	ThermalConductivity    *float64 `yaml:"thermalConductivity"`    // W/(m·K)
+	ElectricalConductivity *float64 `yaml:"electricalConductivity"` // S/m
 }
 
 type MechanicalProperties struct {
-	TensileStrength *float64 `yaml:"tensileStrength"` // MPa
-	YieldStrength   *float64 `yaml:"yieldStrength"`   // MPa
-	YoungsModulus   *float64 `yaml:"youngsModulus"`   // MPa; not copied, see card.go
+	TensileStrength   *float64 `yaml:"tensileStrength"`   // MPa
+	YieldStrength     *float64 `yaml:"yieldStrength"`     // MPa
+	YoungsModulus     *float64 `yaml:"youngsModulus"`     // MPa; not copied onto the card, see card.go
+	ElongationAtBreak *float64 `yaml:"elongationAtBreak"` // %
+	Hardness          *float64 `yaml:"harness"`           // YAML key is harness
+}
+
+type ElectricalProperties struct {
+	DielectricStrength    *float64 `yaml:"dielectricStrength"`    // V/m
+	ElectricalResistivity *float64 `yaml:"electricalResistivity"` // Ω·m
 }
 
 type ThermalProperties struct {
 	SpecificHeatCapacity        *float64 `yaml:"specificHeatCapacity"`        // J/(kg·K)
 	ThermalExpansionCoefficient *float64 `yaml:"thermalExpansionCoefficient"` // 1/°C
+}
+
+type ComponentElementsProperties struct {
+	FlammabilityRating string   `yaml:"flammabilityRating"`
+	ToxicityLevel      string   `yaml:"toxicityLevel"`
+	Elements           []string `yaml:"elements"`
 }
 
 func loadSpecs(dir string) ([]specFile, error) {

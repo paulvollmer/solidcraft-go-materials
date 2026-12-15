@@ -6,6 +6,24 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// CarbonPeek returns a material.Create for Carbon-fiber PEEK composite.
+//
+// Properties:
+//
+//	Density: 1.45 g/cm³
+//	Melting point: 343 °C
+//	Thermal conductivity: 0.5 W/(m·K)
+//	Electrical conductivity: 100 S/m
+//	Tensile strength: 200 MPa
+//	Yield strength: 150 MPa
+//	Young's modulus: 20000 MPa
+//	Elongation at break: 2 %
+//	Electrical resistivity: 0.01 Ω·m
+//	Specific heat capacity: 1200 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: V-0
+//	Toxicity: low
+//	Elements: C, H, O
 func CarbonPeek() material.Create {
 	color := material.Color([]int{50, 50, 55})
 	card := map[string]any{

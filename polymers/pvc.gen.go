@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Pvc returns a material.Create for Polyvinyl chloride (PVC).
+//
+// Properties:
+//
+//	Density: 1.4 g/cm³
+//	Melting point: 100 °C
+//	Thermal conductivity: 0.19 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 50 MPa
+//	Yield strength: 40 MPa
+//	Young's modulus: 3000 MPa
+//	Elongation at break: 40 %
+//	Hardness: 80
+//	Dielectric strength: 4e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 900 J/(kg·K)
+//	Thermal expansion: 5e-05 1/°C
+//	Flammability: V-0
+//	Toxicity: moderate
+//	Elements: C, H, Cl
 func Pvc() material.Create {
 	color := material.Color([]int{200, 200, 205})
 	card := map[string]any{

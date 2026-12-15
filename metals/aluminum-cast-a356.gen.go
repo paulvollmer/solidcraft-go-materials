@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// AluminumCastA356 returns a material.Create for Cast aluminum A356-T6.
+//
+// Properties:
+//
+//	Density: 2.67 g/cm³
+//	Melting point: 615 °C
+//	Thermal conductivity: 151 W/(m·K)
+//	Electrical conductivity: 1.8e+07 S/m
+//	Tensile strength: 234 MPa
+//	Yield strength: 165 MPa
+//	Young's modulus: 72400 MPa
+//	Elongation at break: 3.5 %
+//	Hardness: 80
+//	Electrical resistivity: 5.5e-08 Ω·m
+//	Specific heat capacity: 963 J/(kg·K)
+//	Thermal expansion: 2.1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Al, Si, Mg, Fe
 func AluminumCastA356() material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{

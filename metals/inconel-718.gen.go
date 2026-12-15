@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Inconel718 returns a material.Create for Inconel 718 (high-temp nickel alloy).
+//
+// Properties:
+//
+//	Density: 8.19 g/cm³
+//	Melting point: 1336 °C
+//	Thermal conductivity: 11.4 W/(m·K)
+//	Electrical conductivity: 800000 S/m
+//	Tensile strength: 1375 MPa
+//	Yield strength: 1100 MPa
+//	Young's modulus: 200000 MPa
+//	Elongation at break: 12 %
+//	Hardness: 40
+//	Electrical resistivity: 1.25e-06 Ω·m
+//	Specific heat capacity: 435 J/(kg·K)
+//	Thermal expansion: 1.3e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Ni, Cr, Fe, Nb, Mo, Ti, Al
 func Inconel718() material.Create {
 	color := material.Color([]int{165, 170, 175})
 	card := map[string]any{

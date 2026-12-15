@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Aluminum7075 returns a material.Create for Aluminum 7075-T6 (high strength aerospace).
+//
+// Properties:
+//
+//	Density: 2.81 g/cm³
+//	Melting point: 635 °C
+//	Thermal conductivity: 130 W/(m·K)
+//	Electrical conductivity: 1.9e+07 S/m
+//	Tensile strength: 572 MPa
+//	Yield strength: 503 MPa
+//	Young's modulus: 71700 MPa
+//	Elongation at break: 11 %
+//	Hardness: 150
+//	Electrical resistivity: 5.2e-08 Ω·m
+//	Specific heat capacity: 960 J/(kg·K)
+//	Thermal expansion: 2.36e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Al, Zn, Mg, Cu, Cr
 func Aluminum7075() material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{

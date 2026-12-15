@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Stainless303 returns a material.Create for Stainless steel 303 (free-machining).
+//
+// Properties:
+//
+//	Density: 8.03 g/cm³
+//	Melting point: 1455 °C
+//	Thermal conductivity: 16.2 W/(m·K)
+//	Electrical conductivity: 1.4e+06 S/m
+//	Tensile strength: 620 MPa
+//	Yield strength: 240 MPa
+//	Young's modulus: 193000 MPa
+//	Elongation at break: 50 %
+//	Hardness: 160
+//	Electrical resistivity: 7.2e-07 Ω·m
+//	Specific heat capacity: 500 J/(kg·K)
+//	Thermal expansion: 1.7e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, Cr, Ni, Mn, S, Si
 func Stainless303() material.Create {
 	color := material.Color([]int{200, 205, 210})
 	card := map[string]any{

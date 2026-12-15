@@ -6,6 +6,22 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Air returns a material.Create for Air (void / ambient fluid reference).
+//
+// Properties:
+//
+//	Density: 0.0012 g/cm³
+//	Thermal conductivity: 0.026 W/(m·K)
+//	Electrical conductivity: 0 S/m
+//	Tensile strength: 0 MPa
+//	Yield strength: 0 MPa
+//	Young's modulus: 0 MPa
+//	Elongation at break: 0 %
+//	Electrical resistivity: 1e+16 Ω·m
+//	Specific heat capacity: 1005 J/(kg·K)
+//	Flammability: n/a
+//	Toxicity: n/a
+//	Elements: N, O, Ar
 func Air() material.Create {
 	color := material.Color([]int{230, 240, 255})
 	card := map[string]any{

@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Phenolic returns a material.Create for Phenolic resin (Bakelite class).
+//
+// Properties:
+//
+//	Density: 1.35 g/cm³
+//	Thermal conductivity: 0.25 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 55 MPa
+//	Yield strength: 50 MPa
+//	Young's modulus: 7000 MPa
+//	Elongation at break: 1 %
+//	Hardness: 100
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1400 J/(kg·K)
+//	Thermal expansion: 3e-05 1/°C
+//	Flammability: HB
+//	Toxicity: moderate
+//	Elements: C, H, O
 func Phenolic() material.Create {
 	color := material.Color([]int{90, 60, 40})
 	card := map[string]any{

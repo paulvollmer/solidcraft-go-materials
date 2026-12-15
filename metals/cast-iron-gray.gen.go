@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// CastIronGray returns a material.Create for Gray cast iron (general machine bases).
+//
+// Properties:
+//
+//	Density: 7.2 g/cm³
+//	Melting point: 1200 °C
+//	Thermal conductivity: 46 W/(m·K)
+//	Electrical conductivity: 1e+06 S/m
+//	Tensile strength: 200 MPa
+//	Yield strength: 150 MPa
+//	Young's modulus: 100000 MPa
+//	Elongation at break: 1 %
+//	Hardness: 180
+//	Electrical resistivity: 1e-06 Ω·m
+//	Specific heat capacity: 460 J/(kg·K)
+//	Thermal expansion: 1.1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Si, Mn, P, S
 func CastIronGray() material.Create {
 	color := material.Color([]int{70, 70, 75})
 	card := map[string]any{

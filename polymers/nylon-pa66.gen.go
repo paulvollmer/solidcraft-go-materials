@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// NylonPa66 returns a material.Create for Polyamide PA66 (nylon 6/6).
+//
+// Properties:
+//
+//	Density: 1.14 g/cm³
+//	Melting point: 260 °C
+//	Thermal conductivity: 0.25 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 85 MPa
+//	Yield strength: 70 MPa
+//	Young's modulus: 3000 MPa
+//	Elongation at break: 40 %
+//	Hardness: 85
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+13 Ω·m
+//	Specific heat capacity: 1670 J/(kg·K)
+//	Thermal expansion: 8e-05 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, N, O
 func NylonPa66() material.Create {
 	color := material.Color([]int{230, 230, 220})
 	card := map[string]any{

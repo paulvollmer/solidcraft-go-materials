@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// TitaniumGrade5 returns a material.Create for Titanium Ti-6Al-4V Grade 5.
+//
+// Properties:
+//
+//	Density: 4.43 g/cm³
+//	Melting point: 1660 °C
+//	Thermal conductivity: 6.7 W/(m·K)
+//	Electrical conductivity: 560000 S/m
+//	Tensile strength: 950 MPa
+//	Yield strength: 880 MPa
+//	Young's modulus: 113800 MPa
+//	Elongation at break: 14 %
+//	Hardness: 36
+//	Electrical resistivity: 1.8e-06 Ω·m
+//	Specific heat capacity: 526 J/(kg·K)
+//	Thermal expansion: 8.6e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Ti, Al, V, Fe, O
 func TitaniumGrade5() material.Create {
 	color := material.Color([]int{170, 170, 180})
 	card := map[string]any{

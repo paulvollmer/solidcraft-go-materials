@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// RubberNatural returns a material.Create for Natural rubber (NR).
+//
+// Properties:
+//
+//	Density: 0.93 g/cm³
+//	Thermal conductivity: 0.13 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 20 MPa
+//	Yield strength: 10 MPa
+//	Young's modulus: 2 MPa
+//	Elongation at break: 700 %
+//	Hardness: 40
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1900 J/(kg·K)
+//	Thermal expansion: 0.0002 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H
 func RubberNatural() material.Create {
 	color := material.Color([]int{80, 70, 50})
 	card := map[string]any{

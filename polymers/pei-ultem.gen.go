@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// PeiUltem returns a material.Create for PEI Ultem.
+//
+// Properties:
+//
+//	Density: 1.27 g/cm³
+//	Melting point: 217 °C
+//	Thermal conductivity: 0.22 W/(m·K)
+//	Electrical conductivity: 1e-15 S/m
+//	Tensile strength: 105 MPa
+//	Yield strength: 100 MPa
+//	Young's modulus: 3200 MPa
+//	Elongation at break: 60 %
+//	Hardness: 110
+//	Dielectric strength: 3e+07 V/m
+//	Electrical resistivity: 1e+15 Ω·m
+//	Specific heat capacity: 1200 J/(kg·K)
+//	Thermal expansion: 5.6e-05 1/°C
+//	Flammability: V-0
+//	Toxicity: low
+//	Elements: C, H, N, O
 func PeiUltem() material.Create {
 	color := material.Color([]int{200, 160, 80})
 	card := map[string]any{

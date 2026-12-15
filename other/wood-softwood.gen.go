@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// WoodSoftwood returns a material.Create for Softwood (general structural stock).
+//
+// Properties:
+//
+//	Density: 0.45 g/cm³
+//	Thermal conductivity: 0.12 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 70 MPa
+//	Yield strength: 40 MPa
+//	Young's modulus: 10000 MPa
+//	Elongation at break: 1 %
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1600 J/(kg·K)
+//	Thermal expansion: 5e-06 1/°C
+//	Flammability: combustible
+//	Toxicity: low
+//	Elements: C, H, O
 func WoodSoftwood() material.Create {
 	color := material.Color([]int{200, 170, 120})
 	card := map[string]any{

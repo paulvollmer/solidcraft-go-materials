@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Tin returns a material.Create for Tin (solder, coatings).
+//
+// Properties:
+//
+//	Density: 7.31 g/cm³
+//	Melting point: 232 °C
+//	Thermal conductivity: 67 W/(m·K)
+//	Electrical conductivity: 8.7e+06 S/m
+//	Tensile strength: 14 MPa
+//	Yield strength: 11 MPa
+//	Young's modulus: 50000 MPa
+//	Elongation at break: 50 %
+//	Hardness: 5
+//	Electrical resistivity: 1.1e-07 Ω·m
+//	Specific heat capacity: 228 J/(kg·K)
+//	Thermal expansion: 2.2e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Sn
 func Tin() material.Create {
 	color := material.Color([]int{200, 200, 205})
 	card := map[string]any{

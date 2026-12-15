@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Aluminum6061 returns a material.Create for Aluminum 6061-T6 (general structural).
+//
+// Properties:
+//
+//	Density: 2.7 g/cm³
+//	Melting point: 652 °C
+//	Thermal conductivity: 167 W/(m·K)
+//	Electrical conductivity: 2.5e+07 S/m
+//	Tensile strength: 310 MPa
+//	Yield strength: 276 MPa
+//	Young's modulus: 68900 MPa
+//	Elongation at break: 12 %
+//	Hardness: 95
+//	Electrical resistivity: 4e-08 Ω·m
+//	Specific heat capacity: 896 J/(kg·K)
+//	Thermal expansion: 2.3e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Al, Mg, Si, Fe, Cu, Cr, Zn
 func Aluminum6061() material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{

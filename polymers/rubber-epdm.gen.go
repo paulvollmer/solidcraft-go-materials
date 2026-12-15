@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// RubberEpdm returns a material.Create for EPDM rubber.
+//
+// Properties:
+//
+//	Density: 0.9 g/cm³
+//	Thermal conductivity: 0.25 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 12 MPa
+//	Yield strength: 6 MPa
+//	Young's modulus: 5 MPa
+//	Elongation at break: 400 %
+//	Hardness: 55
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 2000 J/(kg·K)
+//	Thermal expansion: 0.00016 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H
 func RubberEpdm() material.Create {
 	color := material.Color([]int{35, 35, 40})
 	card := map[string]any{

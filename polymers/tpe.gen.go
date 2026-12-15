@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Tpe returns a material.Create for Thermoplastic elastomer (TPE).
+//
+// Properties:
+//
+//	Density: 0.95 g/cm³
+//	Melting point: 160 °C
+//	Thermal conductivity: 0.18 W/(m·K)
+//	Electrical conductivity: 1e-13 S/m
+//	Tensile strength: 15 MPa
+//	Yield strength: 8 MPa
+//	Young's modulus: 20 MPa
+//	Elongation at break: 600 %
+//	Hardness: 50
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+13 Ω·m
+//	Specific heat capacity: 1800 J/(kg·K)
+//	Thermal expansion: 0.00018 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, O
 func Tpe() material.Create {
 	color := material.Color([]int{210, 210, 215})
 	card := map[string]any{

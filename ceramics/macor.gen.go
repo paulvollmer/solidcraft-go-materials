@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Macor returns a material.Create for Macor machinable glass-ceramic.
+//
+// Properties:
+//
+//	Density: 2.52 g/cm³
+//	Thermal conductivity: 1.5 W/(m·K)
+//	Electrical conductivity: 1e-13 S/m
+//	Tensile strength: 94 MPa
+//	Yield strength: 80 MPa
+//	Young's modulus: 67000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 250
+//	Dielectric strength: 4e+07 V/m
+//	Electrical resistivity: 1e+13 Ω·m
+//	Specific heat capacity: 790 J/(kg·K)
+//	Thermal expansion: 9.3e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Si, O, Mg, Al, K, B, F
 func Macor() material.Create {
 	color := material.Color([]int{245, 245, 245})
 	card := map[string]any{

@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Ferrite returns a material.Create for Ferrite ceramic magnet material.
+//
+// Properties:
+//
+//	Density: 5 g/cm³
+//	Thermal conductivity: 4 W/(m·K)
+//	Electrical conductivity: 0.01 S/m
+//	Tensile strength: 50 MPa
+//	Yield strength: 40 MPa
+//	Young's modulus: 100000 MPa
+//	Elongation at break: 0 %
+//	Electrical resistivity: 100 Ω·m
+//	Specific heat capacity: 700 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, O, Sr, Ba
 func Ferrite() material.Create {
 	color := material.Color([]int{60, 40, 30})
 	card := map[string]any{

@@ -6,6 +6,24 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// HoneycombAluminum returns a material.Create for Aluminum honeycomb core sandwich.
+//
+// Properties:
+//
+//	Density: 0.05 g/cm³
+//	Melting point: 660 °C
+//	Thermal conductivity: 5 W/(m·K)
+//	Electrical conductivity: 1e+06 S/m
+//	Tensile strength: 5 MPa
+//	Yield strength: 3 MPa
+//	Young's modulus: 1000 MPa
+//	Elongation at break: 5 %
+//	Electrical resistivity: 1e-06 Ω·m
+//	Specific heat capacity: 900 J/(kg·K)
+//	Thermal expansion: 2.3e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Al
 func HoneycombAluminum() material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{

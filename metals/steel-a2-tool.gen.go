@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// SteelA2Tool returns a material.Create for A2 tool steel (air-hardening).
+//
+// Properties:
+//
+//	Density: 7.86 g/cm³
+//	Melting point: 1425 °C
+//	Thermal conductivity: 26 W/(m·K)
+//	Electrical conductivity: 2.5e+06 S/m
+//	Tensile strength: 1860 MPa
+//	Yield strength: 1500 MPa
+//	Young's modulus: 203000 MPa
+//	Elongation at break: 5 %
+//	Hardness: 60
+//	Electrical resistivity: 4e-07 Ω·m
+//	Specific heat capacity: 460 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Cr, Mo, V, Mn
 func SteelA2Tool() material.Create {
 	color := material.Color([]int{60, 60, 65})
 	card := map[string]any{

@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// BronzePhosphor returns a material.Create for Phosphor bronze (springs, contacts).
+//
+// Properties:
+//
+//	Density: 8.86 g/cm³
+//	Melting point: 1050 °C
+//	Thermal conductivity: 50 W/(m·K)
+//	Electrical conductivity: 7.5e+06 S/m
+//	Tensile strength: 455 MPa
+//	Yield strength: 275 MPa
+//	Young's modulus: 110000 MPa
+//	Elongation at break: 30 %
+//	Hardness: 90
+//	Electrical resistivity: 1.3e-07 Ω·m
+//	Specific heat capacity: 380 J/(kg·K)
+//	Thermal expansion: 1.8e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Cu, Sn, P
 func BronzePhosphor() material.Create {
 	color := material.Color([]int{205, 127, 50})
 	card := map[string]any{

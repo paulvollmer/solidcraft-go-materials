@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Molybdenum returns a material.Create for Molybdenum (high-temp structural).
+//
+// Properties:
+//
+//	Density: 10.28 g/cm³
+//	Melting point: 2623 °C
+//	Thermal conductivity: 138 W/(m·K)
+//	Electrical conductivity: 1.9e+07 S/m
+//	Tensile strength: 655 MPa
+//	Yield strength: 415 MPa
+//	Young's modulus: 329000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 230
+//	Electrical resistivity: 5.3e-08 Ω·m
+//	Specific heat capacity: 251 J/(kg·K)
+//	Thermal expansion: 4.8e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Mo
 func Molybdenum() material.Create {
 	color := material.Color([]int{120, 120, 125})
 	card := map[string]any{

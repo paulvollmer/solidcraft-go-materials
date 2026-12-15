@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// RubberFkm returns a material.Create for Fluoroelastomer FKM (Viton class).
+//
+// Properties:
+//
+//	Density: 1.8 g/cm³
+//	Thermal conductivity: 0.2 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 15 MPa
+//	Yield strength: 8 MPa
+//	Young's modulus: 10 MPa
+//	Elongation at break: 200 %
+//	Hardness: 70
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1000 J/(kg·K)
+//	Thermal expansion: 0.00016 1/°C
+//	Flammability: V-0
+//	Toxicity: moderate
+//	Elements: C, H, F
 func RubberFkm() material.Create {
 	color := material.Color([]int{50, 50, 55})
 	card := map[string]any{

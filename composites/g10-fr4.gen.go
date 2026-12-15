@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// G10Fr4 returns a material.Create for G10 / FR-4 epoxy-glass laminate.
+//
+// Properties:
+//
+//	Density: 1.85 g/cm³
+//	Thermal conductivity: 0.3 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 300 MPa
+//	Yield strength: 250 MPa
+//	Young's modulus: 20000 MPa
+//	Elongation at break: 1 %
+//	Hardness: 100
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1000 J/(kg·K)
+//	Thermal expansion: 1.4e-05 1/°C
+//	Flammability: V-0
+//	Toxicity: moderate
+//	Elements: Si, O, C, H, Br
 func G10Fr4() material.Create {
 	color := material.Color([]int{30, 90, 50})
 	card := map[string]any{

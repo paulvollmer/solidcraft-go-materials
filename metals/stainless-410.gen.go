@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Stainless410 returns a material.Create for Stainless steel 410 (martensitic).
+//
+// Properties:
+//
+//	Density: 7.75 g/cm³
+//	Melting point: 1480 °C
+//	Thermal conductivity: 24.9 W/(m·K)
+//	Electrical conductivity: 1.7e+06 S/m
+//	Tensile strength: 480 MPa
+//	Yield strength: 275 MPa
+//	Young's modulus: 200000 MPa
+//	Elongation at break: 25 %
+//	Hardness: 80
+//	Electrical resistivity: 5.7e-07 Ω·m
+//	Specific heat capacity: 460 J/(kg·K)
+//	Thermal expansion: 9.9e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, Cr, Mn, Si, C
 func Stainless410() material.Create {
 	color := material.Color([]int{200, 205, 210})
 	card := map[string]any{

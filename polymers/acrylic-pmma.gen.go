@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// AcrylicPmma returns a material.Create for Acrylic PMMA (plexiglass).
+//
+// Properties:
+//
+//	Density: 1.18 g/cm³
+//	Melting point: 160 °C
+//	Thermal conductivity: 0.19 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 70 MPa
+//	Yield strength: 65 MPa
+//	Young's modulus: 3200 MPa
+//	Elongation at break: 4 %
+//	Hardness: 90
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1470 J/(kg·K)
+//	Thermal expansion: 7e-05 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, O
 func AcrylicPmma() material.Create {
 	color := material.Color([]int{220, 230, 240})
 	card := map[string]any{

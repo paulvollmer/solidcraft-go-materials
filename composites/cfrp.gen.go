@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Cfrp returns a material.Create for Carbon-fiber reinforced polymer (CFRP).
+//
+// Properties:
+//
+//	Density: 1.55 g/cm³
+//	Thermal conductivity: 5 W/(m·K)
+//	Electrical conductivity: 1000 S/m
+//	Tensile strength: 1500 MPa
+//	Yield strength: 1200 MPa
+//	Young's modulus: 70000 MPa
+//	Elongation at break: 1.5 %
+//	Electrical resistivity: 0.001 Ω·m
+//	Specific heat capacity: 1000 J/(kg·K)
+//	Thermal expansion: 2e-06 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, epoxy
 func Cfrp() material.Create {
 	color := material.Color([]int{25, 25, 28})
 	card := map[string]any{

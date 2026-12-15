@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// SteelSpring returns a material.Create for Spring steel (e.g. 1075/1095 class).
+//
+// Properties:
+//
+//	Density: 7.85 g/cm³
+//	Melting point: 1460 °C
+//	Thermal conductivity: 50 W/(m·K)
+//	Electrical conductivity: 5e+06 S/m
+//	Tensile strength: 1200 MPa
+//	Yield strength: 1000 MPa
+//	Young's modulus: 200000 MPa
+//	Elongation at break: 8 %
+//	Hardness: 45
+//	Electrical resistivity: 2e-07 Ω·m
+//	Specific heat capacity: 475 J/(kg·K)
+//	Thermal expansion: 1.1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Mn, Si
 func SteelSpring() material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{

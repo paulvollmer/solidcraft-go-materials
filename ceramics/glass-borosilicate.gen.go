@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// GlassBorosilicate returns a material.Create for Borosilicate glass (e.g. Pyrex class).
+//
+// Properties:
+//
+//	Density: 2.23 g/cm³
+//	Melting point: 820 °C
+//	Thermal conductivity: 1.2 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 70 MPa
+//	Yield strength: 50 MPa
+//	Young's modulus: 64000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 500
+//	Dielectric strength: 1.4e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 830 J/(kg·K)
+//	Thermal expansion: 3.3e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Si, O, B, Na, Al
 func GlassBorosilicate() material.Create {
 	color := material.Color([]int{180, 210, 220})
 	card := map[string]any{

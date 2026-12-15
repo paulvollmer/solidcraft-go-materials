@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Nickel200 returns a material.Create for Commercially pure nickel 200.
+//
+// Properties:
+//
+//	Density: 8.89 g/cm³
+//	Melting point: 1455 °C
+//	Thermal conductivity: 70 W/(m·K)
+//	Electrical conductivity: 1.4e+07 S/m
+//	Tensile strength: 462 MPa
+//	Yield strength: 148 MPa
+//	Young's modulus: 204000 MPa
+//	Elongation at break: 47 %
+//	Hardness: 90
+//	Electrical resistivity: 6.8e-08 Ω·m
+//	Specific heat capacity: 456 J/(kg·K)
+//	Thermal expansion: 1.3e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Ni, C, Mn, Fe, Si, Cu
 func Nickel200() material.Create {
 	color := material.Color([]int{170, 175, 180})
 	card := map[string]any{

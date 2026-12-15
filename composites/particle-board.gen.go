@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// ParticleBoard returns a material.Create for Particle board.
+//
+// Properties:
+//
+//	Density: 0.7 g/cm³
+//	Thermal conductivity: 0.12 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 15 MPa
+//	Yield strength: 12 MPa
+//	Young's modulus: 2500 MPa
+//	Elongation at break: 1 %
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1700 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: combustible
+//	Toxicity: moderate
+//	Elements: C, H, O
 func ParticleBoard() material.Create {
 	color := material.Color([]int{190, 160, 110})
 	card := map[string]any{

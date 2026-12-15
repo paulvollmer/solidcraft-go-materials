@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// PaperPhenolic returns a material.Create for Paper-phenolic laminate.
+//
+// Properties:
+//
+//	Density: 1.35 g/cm³
+//	Thermal conductivity: 0.25 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 80 MPa
+//	Yield strength: 60 MPa
+//	Young's modulus: 8000 MPa
+//	Elongation at break: 1 %
+//	Hardness: 100
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1400 J/(kg·K)
+//	Thermal expansion: 2e-05 1/°C
+//	Flammability: HB
+//	Toxicity: moderate
+//	Elements: C, H, O
 func PaperPhenolic() material.Create {
 	color := material.Color([]int{180, 140, 80})
 	card := map[string]any{

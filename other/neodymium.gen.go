@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Neodymium returns a material.Create for Neodymium magnet alloy (NdFeB class).
+//
+// Properties:
+//
+//	Density: 7.5 g/cm³
+//	Thermal conductivity: 9 W/(m·K)
+//	Electrical conductivity: 700000 S/m
+//	Tensile strength: 80 MPa
+//	Yield strength: 50 MPa
+//	Young's modulus: 150000 MPa
+//	Elongation at break: 0 %
+//	Electrical resistivity: 1.4e-06 Ω·m
+//	Specific heat capacity: 450 J/(kg·K)
+//	Thermal expansion: 5e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: moderate
+//	Elements: Nd, Fe, B, Dy
 func Neodymium() material.Create {
 	color := material.Color([]int{80, 80, 90})
 	card := map[string]any{

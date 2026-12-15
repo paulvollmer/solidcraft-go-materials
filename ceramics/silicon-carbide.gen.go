@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// SiliconCarbide returns a material.Create for Silicon carbide (SiC).
+//
+// Properties:
+//
+//	Density: 3.21 g/cm³
+//	Melting point: 2730 °C
+//	Thermal conductivity: 120 W/(m·K)
+//	Electrical conductivity: 100 S/m
+//	Tensile strength: 400 MPa
+//	Yield strength: 350 MPa
+//	Young's modulus: 410000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 2500
+//	Electrical resistivity: 0.001 Ω·m
+//	Specific heat capacity: 750 J/(kg·K)
+//	Thermal expansion: 4e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Si, C
 func SiliconCarbide() material.Create {
 	color := material.Color([]int{50, 50, 55})
 	card := map[string]any{

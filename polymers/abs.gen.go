@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Abs returns a material.Create for ABS thermoplastic.
+//
+// Properties:
+//
+//	Density: 1.05 g/cm³
+//	Melting point: 105 °C
+//	Thermal conductivity: 0.17 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 40 MPa
+//	Yield strength: 35 MPa
+//	Young's modulus: 2300 MPa
+//	Elongation at break: 25 %
+//	Hardness: 100
+//	Dielectric strength: 1.5e+07 V/m
+//	Electrical resistivity: 1e+15 Ω·m
+//	Specific heat capacity: 1400 J/(kg·K)
+//	Thermal expansion: 9e-05 1/°C
+//	Flammability: HB
+//	Toxicity: moderate
+//	Elements: C, H, N
 func Abs() material.Create {
 	color := material.Color([]int{240, 240, 245})
 	card := map[string]any{

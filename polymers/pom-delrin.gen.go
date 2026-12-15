@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// PomDelrin returns a material.Create for Acetal POM (Delrin).
+//
+// Properties:
+//
+//	Density: 1.41 g/cm³
+//	Melting point: 175 °C
+//	Thermal conductivity: 0.31 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 70 MPa
+//	Yield strength: 65 MPa
+//	Young's modulus: 3100 MPa
+//	Elongation at break: 40 %
+//	Hardness: 80
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1500 J/(kg·K)
+//	Thermal expansion: 0.00011 1/°C
+//	Flammability: HB
+//	Toxicity: moderate
+//	Elements: C, H, O
 func PomDelrin() material.Create {
 	color := material.Color([]int{240, 240, 235})
 	card := map[string]any{

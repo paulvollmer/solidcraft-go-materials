@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Stainless316 returns a material.Create for Stainless steel 316 / 316L (marine).
+//
+// Properties:
+//
+//	Density: 8 g/cm³
+//	Melting point: 1400 °C
+//	Thermal conductivity: 13.4 W/(m·K)
+//	Electrical conductivity: 1.3e+06 S/m
+//	Tensile strength: 515 MPa
+//	Yield strength: 205 MPa
+//	Young's modulus: 193000 MPa
+//	Elongation at break: 40 %
+//	Hardness: 79
+//	Electrical resistivity: 7.4e-07 Ω·m
+//	Specific heat capacity: 500 J/(kg·K)
+//	Thermal expansion: 1.6e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, Cr, Ni, Mo, Mn, Si
 func Stainless316() material.Create {
 	color := material.Color([]int{200, 205, 210})
 	card := map[string]any{

@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// CopperC110 returns a material.Create for Electrolytic tough pitch copper C110.
+//
+// Properties:
+//
+//	Density: 8.94 g/cm³
+//	Melting point: 1083 °C
+//	Thermal conductivity: 391 W/(m·K)
+//	Electrical conductivity: 5.8e+07 S/m
+//	Tensile strength: 220 MPa
+//	Yield strength: 70 MPa
+//	Young's modulus: 110000 MPa
+//	Elongation at break: 45 %
+//	Hardness: 45
+//	Electrical resistivity: 1.7e-08 Ω·m
+//	Specific heat capacity: 385 J/(kg·K)
+//	Thermal expansion: 1.7e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Cu, O
 func CopperC110() material.Create {
 	color := material.Color([]int{184, 115, 51})
 	card := map[string]any{

@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Invar36 returns a material.Create for Invar 36 (low thermal expansion).
+//
+// Properties:
+//
+//	Density: 8.05 g/cm³
+//	Melting point: 1427 °C
+//	Thermal conductivity: 10.5 W/(m·K)
+//	Electrical conductivity: 1.2e+06 S/m
+//	Tensile strength: 450 MPa
+//	Yield strength: 240 MPa
+//	Young's modulus: 141000 MPa
+//	Elongation at break: 35 %
+//	Hardness: 140
+//	Electrical resistivity: 8.2e-07 Ω·m
+//	Specific heat capacity: 515 J/(kg·K)
+//	Thermal expansion: 1.2e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, Ni, Mn, Si, C
 func Invar36() material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{

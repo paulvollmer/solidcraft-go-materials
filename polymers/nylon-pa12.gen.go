@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// NylonPa12 returns a material.Create for Polyamide PA12 (nylon 12).
+//
+// Properties:
+//
+//	Density: 1.01 g/cm³
+//	Melting point: 180 °C
+//	Thermal conductivity: 0.23 W/(m·K)
+//	Electrical conductivity: 1e-13 S/m
+//	Tensile strength: 50 MPa
+//	Yield strength: 40 MPa
+//	Young's modulus: 1600 MPa
+//	Elongation at break: 200 %
+//	Hardness: 75
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1200 J/(kg·K)
+//	Thermal expansion: 0.00011 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, N, O
 func NylonPa12() material.Create {
 	color := material.Color([]int{230, 230, 220})
 	card := map[string]any{

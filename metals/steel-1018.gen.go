@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Steel1018 returns a material.Create for Cold-drawn low-carbon steel 1018.
+//
+// Properties:
+//
+//	Density: 7.87 g/cm³
+//	Melting point: 1480 °C
+//	Thermal conductivity: 51.9 W/(m·K)
+//	Electrical conductivity: 5.9e+06 S/m
+//	Tensile strength: 440 MPa
+//	Yield strength: 370 MPa
+//	Young's modulus: 205000 MPa
+//	Elongation at break: 15 %
+//	Hardness: 126
+//	Electrical resistivity: 1.7e-07 Ω·m
+//	Specific heat capacity: 486 J/(kg·K)
+//	Thermal expansion: 1.15e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Mn, P, S
 func Steel1018() material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{

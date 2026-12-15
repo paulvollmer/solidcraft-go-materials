@@ -6,6 +6,24 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Marble returns a material.Create for Marble (stone stock).
+//
+// Properties:
+//
+//	Density: 2.7 g/cm³
+//	Thermal conductivity: 2.5 W/(m·K)
+//	Electrical conductivity: 1e-10 S/m
+//	Tensile strength: 10 MPa
+//	Yield strength: 7 MPa
+//	Young's modulus: 50000 MPa
+//	Elongation at break: 0 %
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+10 Ω·m
+//	Specific heat capacity: 880 J/(kg·K)
+//	Thermal expansion: 7e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Ca, C, O
 func Marble() material.Create {
 	color := material.Color([]int{230, 230, 230})
 	card := map[string]any{

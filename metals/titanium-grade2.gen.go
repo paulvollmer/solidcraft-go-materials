@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// TitaniumGrade2 returns a material.Create for Commercially pure titanium Grade 2.
+//
+// Properties:
+//
+//	Density: 4.51 g/cm³
+//	Melting point: 1665 °C
+//	Thermal conductivity: 16.4 W/(m·K)
+//	Electrical conductivity: 1.8e+06 S/m
+//	Tensile strength: 345 MPa
+//	Yield strength: 275 MPa
+//	Young's modulus: 105000 MPa
+//	Elongation at break: 20 %
+//	Hardness: 80
+//	Electrical resistivity: 5.2e-07 Ω·m
+//	Specific heat capacity: 523 J/(kg·K)
+//	Thermal expansion: 8.6e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Ti, Fe, O, C, N
 func TitaniumGrade2() material.Create {
 	color := material.Color([]int{170, 170, 180})
 	card := map[string]any{

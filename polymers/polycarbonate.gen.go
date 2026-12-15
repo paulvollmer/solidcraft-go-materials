@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Polycarbonate returns a material.Create for Polycarbonate (PC).
+//
+// Properties:
+//
+//	Density: 1.2 g/cm³
+//	Melting point: 155 °C
+//	Thermal conductivity: 0.2 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 65 MPa
+//	Yield strength: 60 MPa
+//	Young's modulus: 2300 MPa
+//	Elongation at break: 110 %
+//	Hardness: 120
+//	Dielectric strength: 1.5e+07 V/m
+//	Electrical resistivity: 1e+15 Ω·m
+//	Specific heat capacity: 1200 J/(kg·K)
+//	Thermal expansion: 6.5e-05 1/°C
+//	Flammability: V-2
+//	Toxicity: low
+//	Elements: C, H, O
 func Polycarbonate() material.Create {
 	color := material.Color([]int{220, 230, 240})
 	card := map[string]any{

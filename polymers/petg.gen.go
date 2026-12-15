@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Petg returns a material.Create for PETG filament / sheet.
+//
+// Properties:
+//
+//	Density: 1.27 g/cm³
+//	Melting point: 230 °C
+//	Thermal conductivity: 0.2 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 50 MPa
+//	Yield strength: 40 MPa
+//	Young's modulus: 2100 MPa
+//	Elongation at break: 100 %
+//	Hardness: 100
+//	Dielectric strength: 1.6e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1200 J/(kg·K)
+//	Thermal expansion: 7e-05 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, O
 func Petg() material.Create {
 	color := material.Color([]int{80, 180, 120})
 	card := map[string]any{

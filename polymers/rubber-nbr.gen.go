@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// RubberNbr returns a material.Create for Nitrile rubber NBR.
+//
+// Properties:
+//
+//	Density: 1 g/cm³
+//	Thermal conductivity: 0.25 W/(m·K)
+//	Electrical conductivity: 1e-13 S/m
+//	Tensile strength: 15 MPa
+//	Yield strength: 8 MPa
+//	Young's modulus: 5 MPa
+//	Elongation at break: 400 %
+//	Hardness: 60
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+13 Ω·m
+//	Specific heat capacity: 1800 J/(kg·K)
+//	Thermal expansion: 0.0002 1/°C
+//	Flammability: HB
+//	Toxicity: moderate
+//	Elements: C, H, N
 func RubberNbr() material.Create {
 	color := material.Color([]int{40, 40, 45})
 	card := map[string]any{

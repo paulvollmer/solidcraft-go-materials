@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Aluminum2024 returns a material.Create for Aluminum 2024-T3 (aircraft structures).
+//
+// Properties:
+//
+//	Density: 2.78 g/cm³
+//	Melting point: 638 °C
+//	Thermal conductivity: 121 W/(m·K)
+//	Electrical conductivity: 1.7e+07 S/m
+//	Tensile strength: 483 MPa
+//	Yield strength: 345 MPa
+//	Young's modulus: 73100 MPa
+//	Elongation at break: 18 %
+//	Hardness: 120
+//	Electrical resistivity: 5.8e-08 Ω·m
+//	Specific heat capacity: 875 J/(kg·K)
+//	Thermal expansion: 2.3e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Al, Cu, Mg, Mn
 func Aluminum2024() material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{

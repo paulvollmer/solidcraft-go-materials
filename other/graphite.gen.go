@@ -6,6 +6,24 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Graphite returns a material.Create for Graphite (electrodes, dry lube).
+//
+// Properties:
+//
+//	Density: 2.2 g/cm³
+//	Melting point: 3650 °C
+//	Thermal conductivity: 150 W/(m·K)
+//	Electrical conductivity: 100000 S/m
+//	Tensile strength: 20 MPa
+//	Yield strength: 15 MPa
+//	Young's modulus: 10000 MPa
+//	Elongation at break: 0 %
+//	Electrical resistivity: 1e-05 Ω·m
+//	Specific heat capacity: 710 J/(kg·K)
+//	Thermal expansion: 4e-06 1/°C
+//	Flammability: combustible
+//	Toxicity: low
+//	Elements: C
 func Graphite() material.Create {
 	color := material.Color([]int{40, 40, 45})
 	card := map[string]any{

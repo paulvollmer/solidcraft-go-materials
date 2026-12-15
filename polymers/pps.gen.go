@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Pps returns a material.Create for Polyphenylene sulfide (PPS).
+//
+// Properties:
+//
+//	Density: 1.35 g/cm³
+//	Melting point: 280 °C
+//	Thermal conductivity: 0.3 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 80 MPa
+//	Yield strength: 70 MPa
+//	Young's modulus: 3800 MPa
+//	Elongation at break: 3 %
+//	Hardness: 100
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1100 J/(kg·K)
+//	Thermal expansion: 5e-05 1/°C
+//	Flammability: V-0
+//	Toxicity: low
+//	Elements: C, H, S
 func Pps() material.Create {
 	color := material.Color([]int{90, 90, 95})
 	card := map[string]any{
