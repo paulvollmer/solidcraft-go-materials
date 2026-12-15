@@ -1,5 +1,8 @@
 # solidcraft-go-materials
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/paulvollmer/solidcraft-go-materials.svg)](https://pkg.go.dev/github.com/paulvollmer/solidcraft-go-materials)
+[![CI](https://github.com/paulvollmer/solidcraft-go-materials/actions/workflows/ci.yaml/badge.svg)](https://github.com/paulvollmer/solidcraft-go-materials/actions/workflows/ci.yaml)
+
 Engineering materials for [`solidcraft-go`](https://github.com/paulvollmer/solidcraft-go). Each material is one function that returns [`material.Create`](https://pkg.go.dev/github.com/paulvollmer/solidcraft-go/commands/material), ready for `MaterialCreate` and `MaterialAssign`.
 
 Numbers are approximate stock values. Every physical card marks its source `illustrative`.
