@@ -1,5 +1,7 @@
 github.com/paulvollmer/solidcraft-go v0.0.0-20261213192042-0f7870467aaa h1:q1hOV76j/EIclsMuFWnULTwBpbmYIhbAJT/Ml+tDaZg=
 github.com/paulvollmer/solidcraft-go v0.0.0-20261213192042-0f7870467aaa/go.mod h1:/d0M8ofEsuIQR9uA2hgFw2Pb41fW5ylNbhNAxzet4fs=
+github.com/paulvollmer/solidcraft-go v0.0.0-20261215230025-038dcd698697 h1:pMiyOmDhxs1eksZQxxXySCMzxK4GNkaE04hBq1o8FiA=
+github.com/paulvollmer/solidcraft-go v0.0.0-20261215230025-038dcd698697/go.mod h1:Jqzh8phSYxxsHfw+SXgF5WukQ5WDGsskJypiTBsaEaI=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405 h1:yhCVgyC4o1eVCa2tZl7eS0r+SDo693bJlVdllGtEeKM=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=

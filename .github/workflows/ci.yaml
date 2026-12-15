@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: paulvollmer/solidcraft-actions@v1
+        with:
+          version: "0.65.0"
+
+      - name: Build generator
+        run: make build-internal-gen
+
+      - name: Generate materials
+        run: make gen
+
+      - name: Build showcase
+        run: make showcase

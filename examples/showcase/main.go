@@ -28,7 +28,12 @@ const (
 )
 
 func main() {
-	if err := design.Build(showcase(), "showcase.sc"); err != nil {
+	show := showcase()
+	if err := design.Build(show, "showcase.sc"); err != nil {
+		log.Fatal(err)
+	}
+
+	if err := sc.Render(show, "showcase.png", &sc.RenderOptions{Width: 1024, Height: 768}); err != nil {
 		log.Fatal(err)
 	}
 }
