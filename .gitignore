@@ -1,6 +1,11 @@
+# General files
 .DS_Store
-internal/gen/gen
-examples/showcase/showcase
 
+# SolidCraft related files
 *.sc
 *.sc.bak
+
+# Build Artifacts
+internal/gen/gen
+examples/showcase/showcase
+examples/showcase/showcase.png
