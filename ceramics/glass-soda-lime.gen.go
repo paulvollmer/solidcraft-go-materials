@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// GlassSodaLime returns a material.Create for Soda-lime glass.
+//
+// Properties:
+//
+//	Density: 2.5 g/cm³
+//	Melting point: 1000 °C
+//	Thermal conductivity: 1 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 50 MPa
+//	Yield strength: 40 MPa
+//	Young's modulus: 70000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 500
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 840 J/(kg·K)
+//	Thermal expansion: 9e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Si, O, Na, Ca, Mg
 func GlassSodaLime() material.Create {
 	color := material.Color([]int{180, 210, 220})
 	card := map[string]any{

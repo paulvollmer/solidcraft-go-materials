@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Osb returns a material.Create for Oriented strand board (OSB).
+//
+// Properties:
+//
+//	Density: 0.65 g/cm³
+//	Thermal conductivity: 0.13 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 20 MPa
+//	Yield strength: 15 MPa
+//	Young's modulus: 4000 MPa
+//	Elongation at break: 1 %
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1600 J/(kg·K)
+//	Thermal expansion: 5e-06 1/°C
+//	Flammability: combustible
+//	Toxicity: low
+//	Elements: C, H, O
 func Osb() material.Create {
 	color := material.Color([]int{170, 140, 90})
 	card := map[string]any{

@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Stainless174Ph returns a material.Create for Stainless steel 17-4PH (precipitation hardening).
+//
+// Properties:
+//
+//	Density: 7.8 g/cm³
+//	Melting point: 1440 °C
+//	Thermal conductivity: 18.3 W/(m·K)
+//	Electrical conductivity: 1.5e+06 S/m
+//	Tensile strength: 1103 MPa
+//	Yield strength: 1000 MPa
+//	Young's modulus: 197000 MPa
+//	Elongation at break: 10 %
+//	Hardness: 35
+//	Electrical resistivity: 8e-07 Ω·m
+//	Specific heat capacity: 460 J/(kg·K)
+//	Thermal expansion: 1.1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, Cr, Ni, Cu, Nb
 func Stainless174Ph() material.Create {
 	color := material.Color([]int{200, 205, 210})
 	card := map[string]any{

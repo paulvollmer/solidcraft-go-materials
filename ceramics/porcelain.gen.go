@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Porcelain returns a material.Create for Porcelain / technical ceramic.
+//
+// Properties:
+//
+//	Density: 2.4 g/cm³
+//	Melting point: 1400 °C
+//	Thermal conductivity: 1.5 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 50 MPa
+//	Yield strength: 40 MPa
+//	Young's modulus: 70000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 600
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1000 J/(kg·K)
+//	Thermal expansion: 6e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Si, O, Al, K, Na
 func Porcelain() material.Create {
 	color := material.Color([]int{245, 245, 245})
 	card := map[string]any{

@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Ptfe returns a material.Create for PTFE (Teflon).
+//
+// Properties:
+//
+//	Density: 2.2 g/cm³
+//	Melting point: 327 °C
+//	Thermal conductivity: 0.25 W/(m·K)
+//	Electrical conductivity: 1e-16 S/m
+//	Tensile strength: 25 MPa
+//	Yield strength: 15 MPa
+//	Young's modulus: 500 MPa
+//	Elongation at break: 300 %
+//	Hardness: 55
+//	Dielectric strength: 6e+07 V/m
+//	Electrical resistivity: 1e+18 Ω·m
+//	Specific heat capacity: 1000 J/(kg·K)
+//	Thermal expansion: 0.00012 1/°C
+//	Flammability: V-0
+//	Toxicity: low
+//	Elements: C, F
 func Ptfe() material.Create {
 	color := material.Color([]int{245, 245, 245})
 	card := map[string]any{

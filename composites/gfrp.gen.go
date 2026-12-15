@@ -6,6 +6,24 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Gfrp returns a material.Create for Glass-fiber reinforced polymer (GFRP).
+//
+// Properties:
+//
+//	Density: 1.8 g/cm³
+//	Thermal conductivity: 0.4 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 500 MPa
+//	Yield strength: 400 MPa
+//	Young's modulus: 20000 MPa
+//	Elongation at break: 2 %
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1000 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: Si, O, C, H
 func Gfrp() material.Create {
 	color := material.Color([]int{200, 200, 190})
 	card := map[string]any{

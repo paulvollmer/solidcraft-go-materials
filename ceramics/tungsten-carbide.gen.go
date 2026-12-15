@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// TungstenCarbide returns a material.Create for Tungsten carbide (WC cermet/tool).
+//
+// Properties:
+//
+//	Density: 15.6 g/cm³
+//	Melting point: 2870 °C
+//	Thermal conductivity: 110 W/(m·K)
+//	Electrical conductivity: 5e+06 S/m
+//	Tensile strength: 2000 MPa
+//	Yield strength: 1500 MPa
+//	Young's modulus: 550000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 1600
+//	Electrical resistivity: 2e-07 Ω·m
+//	Specific heat capacity: 200 J/(kg·K)
+//	Thermal expansion: 5e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: W, C, Co
 func TungstenCarbide() material.Create {
 	color := material.Color([]int{40, 40, 45})
 	card := map[string]any{

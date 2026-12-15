@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Gold returns a material.Create for Gold (contacts, plating reference).
+//
+// Properties:
+//
+//	Density: 19.3 g/cm³
+//	Melting point: 1064 °C
+//	Thermal conductivity: 318 W/(m·K)
+//	Electrical conductivity: 4.5e+07 S/m
+//	Tensile strength: 120 MPa
+//	Yield strength: 100 MPa
+//	Young's modulus: 79000 MPa
+//	Elongation at break: 30 %
+//	Hardness: 25
+//	Electrical resistivity: 2.2e-08 Ω·m
+//	Specific heat capacity: 129 J/(kg·K)
+//	Thermal expansion: 1.4e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Au
 func Gold() material.Create {
 	color := material.Color([]int{212, 175, 55})
 	card := map[string]any{

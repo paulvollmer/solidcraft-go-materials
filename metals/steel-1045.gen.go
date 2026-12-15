@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Steel1045 returns a material.Create for Medium-carbon steel 1045.
+//
+// Properties:
+//
+//	Density: 7.85 g/cm³
+//	Melting point: 1495 °C
+//	Thermal conductivity: 49.8 W/(m·K)
+//	Electrical conductivity: 5.5e+06 S/m
+//	Tensile strength: 585 MPa
+//	Yield strength: 450 MPa
+//	Young's modulus: 205000 MPa
+//	Elongation at break: 12 %
+//	Hardness: 170
+//	Electrical resistivity: 1.8e-07 Ω·m
+//	Specific heat capacity: 486 J/(kg·K)
+//	Thermal expansion: 1.15e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Mn
 func Steel1045() material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{

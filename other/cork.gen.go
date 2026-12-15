@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Cork returns a material.Create for Cork (gaskets, damping).
+//
+// Properties:
+//
+//	Density: 0.24 g/cm³
+//	Thermal conductivity: 0.04 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 1 MPa
+//	Yield strength: 0.5 MPa
+//	Young's modulus: 20 MPa
+//	Elongation at break: 50 %
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 2000 J/(kg·K)
+//	Thermal expansion: 0.0001 1/°C
+//	Flammability: combustible
+//	Toxicity: low
+//	Elements: C, H, O
 func Cork() material.Create {
 	color := material.Color([]int{180, 120, 60})
 	card := map[string]any{

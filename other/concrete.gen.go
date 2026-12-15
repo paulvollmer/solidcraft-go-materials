@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Concrete returns a material.Create for Concrete (structural bulk).
+//
+// Properties:
+//
+//	Density: 2.4 g/cm³
+//	Thermal conductivity: 1.4 W/(m·K)
+//	Electrical conductivity: 0.001 S/m
+//	Tensile strength: 3 MPa
+//	Yield strength: 2 MPa
+//	Young's modulus: 30000 MPa
+//	Elongation at break: 0 %
+//	Electrical resistivity: 1000 Ω·m
+//	Specific heat capacity: 880 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Ca, Si, O, Al, Fe, H
 func Concrete() material.Create {
 	color := material.Color([]int{150, 150, 150})
 	card := map[string]any{

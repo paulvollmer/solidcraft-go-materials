@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Peek returns a material.Create for PEEK (high-performance polymer).
+//
+// Properties:
+//
+//	Density: 1.3 g/cm³
+//	Melting point: 343 °C
+//	Thermal conductivity: 0.25 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 100 MPa
+//	Yield strength: 90 MPa
+//	Young's modulus: 3600 MPa
+//	Elongation at break: 40 %
+//	Hardness: 100
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1400 J/(kg·K)
+//	Thermal expansion: 4.7e-05 1/°C
+//	Flammability: V-0
+//	Toxicity: low
+//	Elements: C, H, O
 func Peek() material.Create {
 	color := material.Color([]int{180, 160, 100})
 	card := map[string]any{

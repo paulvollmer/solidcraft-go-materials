@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// MagnesiumAz31 returns a material.Create for Magnesium alloy AZ31B (sheet).
+//
+// Properties:
+//
+//	Density: 1.78 g/cm³
+//	Melting point: 605 °C
+//	Thermal conductivity: 96 W/(m·K)
+//	Electrical conductivity: 6.5e+06 S/m
+//	Tensile strength: 260 MPa
+//	Yield strength: 200 MPa
+//	Young's modulus: 45000 MPa
+//	Elongation at break: 15 %
+//	Hardness: 49
+//	Electrical resistivity: 9.2e-08 Ω·m
+//	Specific heat capacity: 1040 J/(kg·K)
+//	Thermal expansion: 2.6e-05 1/°C
+//	Flammability: flammable-metal
+//	Toxicity: moderate
+//	Elements: Mg, Al, Zn, Mn
 func MagnesiumAz31() material.Create {
 	color := material.Color([]int{180, 185, 180})
 	card := map[string]any{

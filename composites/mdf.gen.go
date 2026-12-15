@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Mdf returns a material.Create for Medium-density fiberboard (MDF).
+//
+// Properties:
+//
+//	Density: 0.75 g/cm³
+//	Thermal conductivity: 0.12 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 25 MPa
+//	Yield strength: 20 MPa
+//	Young's modulus: 3000 MPa
+//	Elongation at break: 1 %
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1700 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: combustible
+//	Toxicity: moderate
+//	Elements: C, H, O
 func Mdf() material.Create {
 	color := material.Color([]int{180, 150, 100})
 	card := map[string]any{

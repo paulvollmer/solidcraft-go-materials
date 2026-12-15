@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Lead returns a material.Create for Lead (ballast, radiation shielding).
+//
+// Properties:
+//
+//	Density: 11.34 g/cm³
+//	Melting point: 327 °C
+//	Thermal conductivity: 35 W/(m·K)
+//	Electrical conductivity: 4.8e+06 S/m
+//	Tensile strength: 18 MPa
+//	Yield strength: 9 MPa
+//	Young's modulus: 16000 MPa
+//	Elongation at break: 50 %
+//	Hardness: 5
+//	Electrical resistivity: 2.1e-07 Ω·m
+//	Specific heat capacity: 129 J/(kg·K)
+//	Thermal expansion: 2.9e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: high
+//	Elements: Pb
 func Lead() material.Create {
 	color := material.Color([]int{105, 105, 110})
 	card := map[string]any{

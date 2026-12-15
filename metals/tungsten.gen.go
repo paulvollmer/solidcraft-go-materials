@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Tungsten returns a material.Create for Tungsten (high density, high melt).
+//
+// Properties:
+//
+//	Density: 19.25 g/cm³
+//	Melting point: 3422 °C
+//	Thermal conductivity: 174 W/(m·K)
+//	Electrical conductivity: 1.8e+07 S/m
+//	Tensile strength: 980 MPa
+//	Yield strength: 750 MPa
+//	Young's modulus: 411000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 400
+//	Electrical resistivity: 5.6e-08 Ω·m
+//	Specific heat capacity: 132 J/(kg·K)
+//	Thermal expansion: 4.5e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: W
 func Tungsten() material.Create {
 	color := material.Color([]int{100, 100, 105})
 	card := map[string]any{

@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// PeLdpe returns a material.Create for Low-density polyethylene (LDPE).
+//
+// Properties:
+//
+//	Density: 0.92 g/cm³
+//	Melting point: 110 °C
+//	Thermal conductivity: 0.33 W/(m·K)
+//	Electrical conductivity: 1e-16 S/m
+//	Tensile strength: 10 MPa
+//	Yield strength: 8 MPa
+//	Young's modulus: 300 MPa
+//	Elongation at break: 600 %
+//	Hardness: 45
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+16 Ω·m
+//	Specific heat capacity: 2300 J/(kg·K)
+//	Thermal expansion: 0.0002 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H
 func PeLdpe() material.Create {
 	color := material.Color([]int{230, 230, 230})
 	card := map[string]any{

@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// BronzeBearing returns a material.Create for Bearing bronze (e.g. C932 / SAE 660).
+//
+// Properties:
+//
+//	Density: 8.91 g/cm³
+//	Melting point: 977 °C
+//	Thermal conductivity: 59 W/(m·K)
+//	Electrical conductivity: 7e+06 S/m
+//	Tensile strength: 240 MPa
+//	Yield strength: 125 MPa
+//	Young's modulus: 100000 MPa
+//	Elongation at break: 20 %
+//	Hardness: 65
+//	Electrical resistivity: 1.4e-07 Ω·m
+//	Specific heat capacity: 377 J/(kg·K)
+//	Thermal expansion: 1.8e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: moderate
+//	Elements: Cu, Sn, Pb, Zn
 func BronzeBearing() material.Create {
 	color := material.Color([]int{205, 127, 50})
 	card := map[string]any{

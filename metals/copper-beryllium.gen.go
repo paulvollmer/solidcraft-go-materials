@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// CopperBeryllium returns a material.Create for Beryllium copper (high strength springs).
+//
+// Properties:
+//
+//	Density: 8.25 g/cm³
+//	Melting point: 870 °C
+//	Thermal conductivity: 105 W/(m·K)
+//	Electrical conductivity: 1.5e+07 S/m
+//	Tensile strength: 1280 MPa
+//	Yield strength: 1100 MPa
+//	Young's modulus: 128000 MPa
+//	Elongation at break: 2 %
+//	Hardness: 38
+//	Electrical resistivity: 6.5e-08 Ω·m
+//	Specific heat capacity: 420 J/(kg·K)
+//	Thermal expansion: 1.7e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: high
+//	Elements: Cu, Be, Co, Ni
 func CopperBeryllium() material.Create {
 	color := material.Color([]int{200, 160, 90})
 	card := map[string]any{

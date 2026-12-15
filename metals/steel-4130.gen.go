@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Steel4130 returns a material.Create for Chromoly steel 4130 (normalized/HT).
+//
+// Properties:
+//
+//	Density: 7.85 g/cm³
+//	Melting point: 1432 °C
+//	Thermal conductivity: 42.7 W/(m·K)
+//	Electrical conductivity: 4.5e+06 S/m
+//	Tensile strength: 670 MPa
+//	Yield strength: 435 MPa
+//	Young's modulus: 205000 MPa
+//	Elongation at break: 25 %
+//	Hardness: 197
+//	Electrical resistivity: 2.2e-07 Ω·m
+//	Specific heat capacity: 477 J/(kg·K)
+//	Thermal expansion: 1.2e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Cr, Mo, Mn, Si
 func Steel4130() material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{

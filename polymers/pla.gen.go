@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Pla returns a material.Create for PLA thermoplastic for FDM.
+//
+// Properties:
+//
+//	Density: 1.24 g/cm³
+//	Melting point: 170 °C
+//	Thermal conductivity: 0.13 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 60 MPa
+//	Yield strength: 50 MPa
+//	Young's modulus: 3500 MPa
+//	Elongation at break: 6 %
+//	Hardness: 85
+//	Dielectric strength: 1.5e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1800 J/(kg·K)
+//	Thermal expansion: 7e-05 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, O
 func Pla() material.Create {
 	color := material.Color([]int{255, 220, 80})
 	card := map[string]any{

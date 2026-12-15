@@ -6,6 +6,24 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// KevlarEpoxy returns a material.Create for Aramid (Kevlar) epoxy composite.
+//
+// Properties:
+//
+//	Density: 1.4 g/cm³
+//	Thermal conductivity: 0.2 W/(m·K)
+//	Electrical conductivity: 1e-13 S/m
+//	Tensile strength: 1400 MPa
+//	Yield strength: 1000 MPa
+//	Young's modulus: 70000 MPa
+//	Elongation at break: 2 %
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+13 Ω·m
+//	Specific heat capacity: 1200 J/(kg·K)
+//	Thermal expansion: 2e-06 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, N, O
 func KevlarEpoxy() material.Create {
 	color := material.Color([]int{200, 180, 80})
 	card := map[string]any{

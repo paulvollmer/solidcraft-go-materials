@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Epoxy returns a material.Create for Epoxy resin (cast/adhesive matrix).
+//
+// Properties:
+//
+//	Density: 1.15 g/cm³
+//	Thermal conductivity: 0.2 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 60 MPa
+//	Yield strength: 50 MPa
+//	Young's modulus: 3000 MPa
+//	Elongation at break: 4 %
+//	Hardness: 85
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1100 J/(kg·K)
+//	Thermal expansion: 5e-05 1/°C
+//	Flammability: HB
+//	Toxicity: moderate
+//	Elements: C, H, O, N
 func Epoxy() material.Create {
 	color := material.Color([]int{180, 160, 100})
 	card := map[string]any{

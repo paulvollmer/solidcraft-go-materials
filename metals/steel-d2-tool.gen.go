@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// SteelD2Tool returns a material.Create for D2 tool steel (high wear resistance).
+//
+// Properties:
+//
+//	Density: 7.7 g/cm³
+//	Melting point: 1421 °C
+//	Thermal conductivity: 20 W/(m·K)
+//	Electrical conductivity: 1.8e+06 S/m
+//	Tensile strength: 2000 MPa
+//	Yield strength: 1650 MPa
+//	Young's modulus: 210000 MPa
+//	Elongation at break: 3 %
+//	Hardness: 62
+//	Electrical resistivity: 5.5e-07 Ω·m
+//	Specific heat capacity: 460 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Cr, Mo, V
 func SteelD2Tool() material.Create {
 	color := material.Color([]int{60, 60, 65})
 	card := map[string]any{

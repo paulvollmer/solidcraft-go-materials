@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Pbt returns a material.Create for Polybutylene terephthalate (PBT).
+//
+// Properties:
+//
+//	Density: 1.31 g/cm³
+//	Melting point: 225 °C
+//	Thermal conductivity: 0.27 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 55 MPa
+//	Yield strength: 50 MPa
+//	Young's modulus: 2500 MPa
+//	Elongation at break: 50 %
+//	Hardness: 110
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+14 Ω·m
+//	Specific heat capacity: 1200 J/(kg·K)
+//	Thermal expansion: 8e-05 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, O
 func Pbt() material.Create {
 	color := material.Color([]int{230, 225, 210})
 	card := map[string]any{

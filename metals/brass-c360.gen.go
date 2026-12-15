@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// BrassC360 returns a material.Create for Free-cutting brass C360.
+//
+// Properties:
+//
+//	Density: 8.5 g/cm³
+//	Melting point: 900 °C
+//	Thermal conductivity: 115 W/(m·K)
+//	Electrical conductivity: 1.5e+07 S/m
+//	Tensile strength: 360 MPa
+//	Yield strength: 140 MPa
+//	Young's modulus: 97000 MPa
+//	Elongation at break: 53 %
+//	Hardness: 78
+//	Electrical resistivity: 6.6e-08 Ω·m
+//	Specific heat capacity: 380 J/(kg·K)
+//	Thermal expansion: 2e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Cu, Zn, Pb
 func BrassC360() material.Create {
 	color := material.Color([]int{181, 166, 66})
 	card := map[string]any{

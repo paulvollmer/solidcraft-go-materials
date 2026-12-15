@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Plywood returns a material.Create for Structural plywood.
+//
+// Properties:
+//
+//	Density: 0.55 g/cm³
+//	Thermal conductivity: 0.15 W/(m·K)
+//	Electrical conductivity: 1e-14 S/m
+//	Tensile strength: 40 MPa
+//	Yield strength: 30 MPa
+//	Young's modulus: 10000 MPa
+//	Elongation at break: 2 %
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1600 J/(kg·K)
+//	Thermal expansion: 5e-06 1/°C
+//	Flammability: combustible
+//	Toxicity: low
+//	Elements: C, H, O
 func Plywood() material.Create {
 	color := material.Color([]int{160, 110, 60})
 	card := map[string]any{

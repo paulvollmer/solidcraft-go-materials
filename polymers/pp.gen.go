@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Pp returns a material.Create for Polypropylene (PP).
+//
+// Properties:
+//
+//	Density: 0.9 g/cm³
+//	Melting point: 165 °C
+//	Thermal conductivity: 0.22 W/(m·K)
+//	Electrical conductivity: 1e-15 S/m
+//	Tensile strength: 35 MPa
+//	Yield strength: 30 MPa
+//	Young's modulus: 1500 MPa
+//	Elongation at break: 200 %
+//	Hardness: 90
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+15 Ω·m
+//	Specific heat capacity: 1900 J/(kg·K)
+//	Thermal expansion: 0.0001 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H
 func Pp() material.Create {
 	color := material.Color([]int{235, 235, 230})
 	card := map[string]any{

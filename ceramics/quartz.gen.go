@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Quartz returns a material.Create for Fused quartz / silica glass.
+//
+// Properties:
+//
+//	Density: 2.2 g/cm³
+//	Melting point: 1713 °C
+//	Thermal conductivity: 1.4 W/(m·K)
+//	Electrical conductivity: 1e-16 S/m
+//	Tensile strength: 50 MPa
+//	Yield strength: 40 MPa
+//	Young's modulus: 72000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 600
+//	Dielectric strength: 2.5e+07 V/m
+//	Electrical resistivity: 1e+16 Ω·m
+//	Specific heat capacity: 740 J/(kg·K)
+//	Thermal expansion: 5.5e-07 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Si, O
 func Quartz() material.Create {
 	color := material.Color([]int{240, 245, 250})
 	card := map[string]any{

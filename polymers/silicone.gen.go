@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Silicone returns a material.Create for Silicone rubber (VMQ).
+//
+// Properties:
+//
+//	Density: 1.15 g/cm³
+//	Thermal conductivity: 0.2 W/(m·K)
+//	Electrical conductivity: 1e-13 S/m
+//	Tensile strength: 8 MPa
+//	Yield strength: 4 MPa
+//	Young's modulus: 5 MPa
+//	Elongation at break: 400 %
+//	Hardness: 40
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+13 Ω·m
+//	Specific heat capacity: 1100 J/(kg·K)
+//	Thermal expansion: 0.00025 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: Si, O, C, H
 func Silicone() material.Create {
 	color := material.Color([]int{200, 200, 200})
 	card := map[string]any{

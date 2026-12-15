@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Tpu returns a material.Create for Thermoplastic polyurethane (TPU).
+//
+// Properties:
+//
+//	Density: 1.2 g/cm³
+//	Melting point: 180 °C
+//	Thermal conductivity: 0.2 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 40 MPa
+//	Yield strength: 15 MPa
+//	Young's modulus: 50 MPa
+//	Elongation at break: 500 %
+//	Hardness: 70
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 1600 J/(kg·K)
+//	Thermal expansion: 0.00015 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H, N, O
 func Tpu() material.Create {
 	color := material.Color([]int{200, 200, 210})
 	card := map[string]any{

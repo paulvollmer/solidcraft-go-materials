@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// SiliconNitride returns a material.Create for Silicon nitride (Si3N4).
+//
+// Properties:
+//
+//	Density: 3.2 g/cm³
+//	Melting point: 1900 °C
+//	Thermal conductivity: 30 W/(m·K)
+//	Electrical conductivity: 1e-11 S/m
+//	Tensile strength: 800 MPa
+//	Yield strength: 700 MPa
+//	Young's modulus: 310000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 1500
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+11 Ω·m
+//	Specific heat capacity: 700 J/(kg·K)
+//	Thermal expansion: 3e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Si, N
 func SiliconNitride() material.Create {
 	color := material.Color([]int{80, 80, 90})
 	card := map[string]any{

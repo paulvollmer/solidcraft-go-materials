@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Aluminum5052 returns a material.Create for Aluminum 5052-H32 (sheet, good formability).
+//
+// Properties:
+//
+//	Density: 2.68 g/cm³
+//	Melting point: 649 °C
+//	Thermal conductivity: 138 W/(m·K)
+//	Electrical conductivity: 2e+07 S/m
+//	Tensile strength: 228 MPa
+//	Yield strength: 193 MPa
+//	Young's modulus: 70300 MPa
+//	Elongation at break: 12 %
+//	Hardness: 60
+//	Electrical resistivity: 4.9e-08 Ω·m
+//	Specific heat capacity: 880 J/(kg·K)
+//	Thermal expansion: 2.38e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Al, Mg, Cr, Fe, Si
 func Aluminum5052() material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{

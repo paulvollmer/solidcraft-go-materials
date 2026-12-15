@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Zinc returns a material.Create for Zinc (die cast / galvanizing base).
+//
+// Properties:
+//
+//	Density: 7.14 g/cm³
+//	Melting point: 420 °C
+//	Thermal conductivity: 116 W/(m·K)
+//	Electrical conductivity: 1.7e+07 S/m
+//	Tensile strength: 150 MPa
+//	Yield strength: 100 MPa
+//	Young's modulus: 83000 MPa
+//	Elongation at break: 50 %
+//	Hardness: 30
+//	Electrical resistivity: 5.9e-08 Ω·m
+//	Specific heat capacity: 388 J/(kg·K)
+//	Thermal expansion: 3e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: moderate
+//	Elements: Zn
 func Zinc() material.Create {
 	color := material.Color([]int{170, 175, 170})
 	card := map[string]any{

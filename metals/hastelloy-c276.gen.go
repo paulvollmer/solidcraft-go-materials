@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// HastelloyC276 returns a material.Create for Hastelloy C-276 (corrosion resistant).
+//
+// Properties:
+//
+//	Density: 8.89 g/cm³
+//	Melting point: 1370 °C
+//	Thermal conductivity: 10.2 W/(m·K)
+//	Electrical conductivity: 800000 S/m
+//	Tensile strength: 790 MPa
+//	Yield strength: 355 MPa
+//	Young's modulus: 205000 MPa
+//	Elongation at break: 55 %
+//	Hardness: 90
+//	Electrical resistivity: 1.3e-06 Ω·m
+//	Specific heat capacity: 427 J/(kg·K)
+//	Thermal expansion: 1.1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Ni, Mo, Cr, Fe, W, Co
 func HastelloyC276() material.Create {
 	color := material.Color([]int{160, 165, 170})
 	card := map[string]any{

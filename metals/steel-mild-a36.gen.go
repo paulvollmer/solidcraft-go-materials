@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// SteelMildA36 returns a material.Create for Mild structural steel ASTM A36.
+//
+// Properties:
+//
+//	Density: 7.85 g/cm³
+//	Melting point: 1510 °C
+//	Thermal conductivity: 50 W/(m·K)
+//	Electrical conductivity: 6.3e+06 S/m
+//	Tensile strength: 400 MPa
+//	Yield strength: 250 MPa
+//	Young's modulus: 200000 MPa
+//	Elongation at break: 20 %
+//	Hardness: 120
+//	Electrical resistivity: 1.6e-07 Ω·m
+//	Specific heat capacity: 486 J/(kg·K)
+//	Thermal expansion: 1.2e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Mn, Si, P, S
 func SteelMildA36() material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{

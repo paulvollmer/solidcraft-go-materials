@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Polyurethane returns a material.Create for Polyurethane (cast / foam base).
+//
+// Properties:
+//
+//	Density: 1.15 g/cm³
+//	Thermal conductivity: 0.2 W/(m·K)
+//	Electrical conductivity: 1e-13 S/m
+//	Tensile strength: 40 MPa
+//	Yield strength: 25 MPa
+//	Young's modulus: 1000 MPa
+//	Elongation at break: 200 %
+//	Hardness: 70
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+13 Ω·m
+//	Specific heat capacity: 1600 J/(kg·K)
+//	Thermal expansion: 0.0001 1/°C
+//	Flammability: HB
+//	Toxicity: moderate
+//	Elements: C, H, N, O
 func Polyurethane() material.Create {
 	color := material.Color([]int{220, 200, 100})
 	card := map[string]any{

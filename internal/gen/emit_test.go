@@ -58,6 +58,13 @@ func TestEmitAluminum2024(t *testing.T) {
 	text := string(src)
 	for _, want := range []string{
 		"package metals\n",
+		"// Aluminum2024 returns a material.Create for Aluminum 2024-T3 (aircraft structures).",
+		"//\tDensity: 2.78 g/cm³",
+		"//\tMelting point: 638 °C",
+		"//\tTensile strength: 483 MPa",
+		"//\tYoung's modulus: 73100 MPa",
+		"//\tHardness: 120",
+		"//\tElements: Al, Cu, Mg, Mn",
 		"func Aluminum2024() material.Create {",
 		`"Aluminum 2024-T3"`,
 		"DensityGCm3:  2.78,",
@@ -106,6 +113,15 @@ func TestEmitPartialOpacity(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(src)
+	if !strings.Contains(text, "// Air returns a material.Create for Air (void / ambient fluid reference).") {
+		t.Fatalf("air doc comment:\n%s", text)
+	}
+	if !strings.Contains(text, "//\tElectrical conductivity: 0 S/m") || !strings.Contains(text, "//\tTensile strength: 0 MPa") {
+		t.Fatalf("air should keep recorded zeros in the doc comment:\n%s", text)
+	}
+	if strings.Contains(text, "Melting point:") || strings.Contains(text, "Thermal expansion:") || strings.Contains(text, "Hardness:") {
+		t.Fatalf("air doc should omit fields the spec does not record:\n%s", text)
+	}
 	if !strings.Contains(text, "Opacity:") {
 		t.Fatalf("air alpha 40 should set Opacity:\n%s", text)
 	}

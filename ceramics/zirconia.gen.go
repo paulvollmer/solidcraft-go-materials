@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Zirconia returns a material.Create for Zirconia ceramic (ZrO2).
+//
+// Properties:
+//
+//	Density: 6 g/cm³
+//	Melting point: 2715 °C
+//	Thermal conductivity: 2.5 W/(m·K)
+//	Electrical conductivity: 1e-10 S/m
+//	Tensile strength: 900 MPa
+//	Yield strength: 800 MPa
+//	Young's modulus: 200000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 1200
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+10 Ω·m
+//	Specific heat capacity: 450 J/(kg·K)
+//	Thermal expansion: 1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Zr, O, Y
 func Zirconia() material.Create {
 	color := material.Color([]int{250, 250, 255})
 	card := map[string]any{

@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Silver returns a material.Create for Silver (electrical contacts, thermal).
+//
+// Properties:
+//
+//	Density: 10.49 g/cm³
+//	Melting point: 962 °C
+//	Thermal conductivity: 429 W/(m·K)
+//	Electrical conductivity: 6.3e+07 S/m
+//	Tensile strength: 170 MPa
+//	Yield strength: 55 MPa
+//	Young's modulus: 83000 MPa
+//	Elongation at break: 45 %
+//	Hardness: 25
+//	Electrical resistivity: 1.6e-08 Ω·m
+//	Specific heat capacity: 235 J/(kg·K)
+//	Thermal expansion: 1.9e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Ag
 func Silver() material.Create {
 	color := material.Color([]int{192, 192, 192})
 	card := map[string]any{

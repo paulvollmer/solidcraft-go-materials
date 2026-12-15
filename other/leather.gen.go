@@ -6,6 +6,23 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Leather returns a material.Create for Leather (straps, seals class).
+//
+// Properties:
+//
+//	Density: 0.9 g/cm³
+//	Thermal conductivity: 0.15 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 20 MPa
+//	Yield strength: 10 MPa
+//	Young's modulus: 50 MPa
+//	Elongation at break: 40 %
+//	Electrical resistivity: 1e+10 Ω·m
+//	Specific heat capacity: 1500 J/(kg·K)
+//	Thermal expansion: 5e-05 1/°C
+//	Flammability: combustible
+//	Toxicity: low
+//	Elements: C, H, N, O, S
 func Leather() material.Create {
 	color := material.Color([]int{120, 70, 40})
 	card := map[string]any{

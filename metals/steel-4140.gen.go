@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Steel4140 returns a material.Create for Alloy steel 4140 (heat treatable).
+//
+// Properties:
+//
+//	Density: 7.85 g/cm³
+//	Melting point: 1416 °C
+//	Thermal conductivity: 42.6 W/(m·K)
+//	Electrical conductivity: 4.4e+06 S/m
+//	Tensile strength: 655 MPa
+//	Yield strength: 415 MPa
+//	Young's modulus: 205000 MPa
+//	Elongation at break: 25 %
+//	Hardness: 197
+//	Electrical resistivity: 2.3e-07 Ω·m
+//	Specific heat capacity: 473 J/(kg·K)
+//	Thermal expansion: 1.2e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Cr, Mo, Mn, Si
 func Steel4140() material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{

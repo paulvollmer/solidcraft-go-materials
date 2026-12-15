@@ -6,6 +6,25 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// CastIronDuctile returns a material.Create for Ductile (nodular) cast iron.
+//
+// Properties:
+//
+//	Density: 7.1 g/cm³
+//	Melting point: 1150 °C
+//	Thermal conductivity: 36 W/(m·K)
+//	Electrical conductivity: 1.5e+06 S/m
+//	Tensile strength: 450 MPa
+//	Yield strength: 310 MPa
+//	Young's modulus: 169000 MPa
+//	Elongation at break: 10 %
+//	Hardness: 170
+//	Electrical resistivity: 6e-07 Ω·m
+//	Specific heat capacity: 460 J/(kg·K)
+//	Thermal expansion: 1.1e-05 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Fe, C, Si, Mg, Mn
 func CastIronDuctile() material.Create {
 	color := material.Color([]int{65, 65, 70})
 	card := map[string]any{

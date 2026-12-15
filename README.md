@@ -56,6 +56,8 @@ The function name is the YAML file stem with each `-` segment exported: `aluminu
 
 ## What a function returns
 
+Each generated function has a doc comment. The first line is the spec `description`, use note included. The comment then lists every property the spec records, in spec units. A missing field is omitted. A recorded zero is kept. Young's modulus is listed there and is still left off the physical card.
+
 `material.Create` is filled as follows.
 
 | Field | Source |
@@ -97,7 +99,7 @@ The function name is the YAML file stem with each `-` segment exported: `aluminu
 
 ## Spec fields kept in YAML
 
-These fields are in the YAML files, with the units below. The generator does not load them into `material.Create` or the physical card.
+These fields are in the YAML files, with the units below. The generator lists them in the function comment. It does not load them into `material.Create` or the physical card.
 
 | Block | Fields | Units |
 |-------|--------|-------|

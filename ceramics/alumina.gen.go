@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// Alumina returns a material.Create for Alumina ceramic (Al2O3).
+//
+// Properties:
+//
+//	Density: 3.9 g/cm³
+//	Melting point: 2072 °C
+//	Thermal conductivity: 30 W/(m·K)
+//	Electrical conductivity: 1e-12 S/m
+//	Tensile strength: 300 MPa
+//	Yield strength: 250 MPa
+//	Young's modulus: 300000 MPa
+//	Elongation at break: 0 %
+//	Hardness: 1500
+//	Dielectric strength: 1e+07 V/m
+//	Electrical resistivity: 1e+12 Ω·m
+//	Specific heat capacity: 880 J/(kg·K)
+//	Thermal expansion: 8e-06 1/°C
+//	Flammability: non-flammable
+//	Toxicity: low
+//	Elements: Al, O
 func Alumina() material.Create {
 	color := material.Color([]int{240, 235, 230})
 	card := map[string]any{

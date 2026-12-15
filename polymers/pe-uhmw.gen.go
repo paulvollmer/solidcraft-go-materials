@@ -6,6 +6,26 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
+// PeUhmw returns a material.Create for UHMW polyethylene.
+//
+// Properties:
+//
+//	Density: 0.93 g/cm³
+//	Melting point: 135 °C
+//	Thermal conductivity: 0.41 W/(m·K)
+//	Electrical conductivity: 1e-16 S/m
+//	Tensile strength: 40 MPa
+//	Yield strength: 20 MPa
+//	Young's modulus: 700 MPa
+//	Elongation at break: 300 %
+//	Hardness: 60
+//	Dielectric strength: 2e+07 V/m
+//	Electrical resistivity: 1e+16 Ω·m
+//	Specific heat capacity: 1900 J/(kg·K)
+//	Thermal expansion: 0.0002 1/°C
+//	Flammability: HB
+//	Toxicity: low
+//	Elements: C, H
 func PeUhmw() material.Create {
 	color := material.Color([]int{225, 225, 225})
 	card := map[string]any{
