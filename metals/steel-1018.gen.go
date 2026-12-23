@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Steel1018 returns a material.Create for Cold-drawn low-carbon steel 1018.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Mn, P, S
-func Steel1018() material.Create {
+func Steel1018(opts ...option.Option) material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Steel1018() material.Create {
 		Metallic:      1,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Cold-drawn low-carbon steel 1018",
 		DensityGCm3:  7.87,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

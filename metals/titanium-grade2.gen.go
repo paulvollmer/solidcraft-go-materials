@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // TitaniumGrade2 returns a material.Create for Commercially pure titanium Grade 2.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Ti, Fe, O, C, N
-func TitaniumGrade2() material.Create {
+func TitaniumGrade2(opts ...option.Option) material.Create {
 	color := material.Color([]int{170, 170, 180})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func TitaniumGrade2() material.Create {
 		Metallic:      1,
 		Roughness:     0.48,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Commercially pure titanium Grade 2",
 		DensityGCm3:  4.51,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

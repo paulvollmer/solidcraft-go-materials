@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // WoodSoftwood returns a material.Create for Softwood (general structural stock).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: combustible
 //	Toxicity: low
 //	Elements: C, H, O
-func WoodSoftwood() material.Create {
+func WoodSoftwood(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 170, 120})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func WoodSoftwood() material.Create {
 		Metallic:      0,
 		Roughness:     0.68,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Softwood",
 		DensityGCm3:  0.45,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Zirconia returns a material.Create for Zirconia ceramic (ZrO2).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Zr, O, Y
-func Zirconia() material.Create {
+func Zirconia(opts ...option.Option) material.Create {
 	color := material.Color([]int{250, 250, 255})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Zirconia() material.Create {
 		Metallic:      0,
 		Roughness:     0.22,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Zirconia ceramic",
 		DensityGCm3:  6,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

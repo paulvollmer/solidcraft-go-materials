@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Macor returns a material.Create for Macor machinable glass-ceramic.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Si, O, Mg, Al, K, B, F
-func Macor() material.Create {
+func Macor(opts ...option.Option) material.Create {
 	color := material.Color([]int{245, 245, 245})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Macor() material.Create {
 		Metallic:      0,
 		Roughness:     0.45,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Macor machinable glass-ceramic",
 		DensityGCm3:  2.52,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

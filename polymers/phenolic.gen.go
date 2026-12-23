@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Phenolic returns a material.Create for Phenolic resin (Bakelite class).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: HB
 //	Toxicity: moderate
 //	Elements: C, H, O
-func Phenolic() material.Create {
+func Phenolic(opts ...option.Option) material.Create {
 	color := material.Color([]int{90, 60, 40})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Phenolic() material.Create {
 		Metallic:      0,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Phenolic resin",
 		DensityGCm3:  1.35,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Stainless410 returns a material.Create for Stainless steel 410 (martensitic).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, Cr, Mn, Si, C
-func Stainless410() material.Create {
+func Stainless410(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 205, 210})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Stainless410() material.Create {
 		Metallic:      1,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Stainless steel 410",
 		DensityGCm3:  7.75,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

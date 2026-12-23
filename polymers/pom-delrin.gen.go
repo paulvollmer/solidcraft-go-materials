@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // PomDelrin returns a material.Create for Acetal POM (Delrin).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: moderate
 //	Elements: C, H, O
-func PomDelrin() material.Create {
+func PomDelrin(opts ...option.Option) material.Create {
 	color := material.Color([]int{240, 240, 235})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func PomDelrin() material.Create {
 		Metallic:      0,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Acetal POM",
 		DensityGCm3:  1.41,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // HastelloyC276 returns a material.Create for Hastelloy C-276 (corrosion resistant).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Ni, Mo, Cr, Fe, W, Co
-func HastelloyC276() material.Create {
+func HastelloyC276(opts ...option.Option) material.Create {
 	color := material.Color([]int{160, 165, 170})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func HastelloyC276() material.Create {
 		Metallic:      1,
 		Roughness:     0.38,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Hastelloy C-276",
 		DensityGCm3:  8.89,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

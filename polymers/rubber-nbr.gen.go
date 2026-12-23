@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // RubberNbr returns a material.Create for Nitrile rubber NBR.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: HB
 //	Toxicity: moderate
 //	Elements: C, H, N
-func RubberNbr() material.Create {
+func RubberNbr(opts ...option.Option) material.Create {
 	color := material.Color([]int{40, 40, 45})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func RubberNbr() material.Create {
 		Metallic:      0,
 		Roughness:     0.7,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Nitrile rubber NBR",
 		DensityGCm3:  1,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

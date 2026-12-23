@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Quartz returns a material.Create for Fused quartz / silica glass.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Si, O
-func Quartz() material.Create {
+func Quartz(opts ...option.Option) material.Create {
 	color := material.Color([]int{240, 245, 250})
 	card := map[string]any{
 		"schema_version": 1,
@@ -86,11 +89,15 @@ func Quartz() material.Create {
 			},
 		},
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Fused quartz / silica glass",
 		DensityGCm3:  2.2,
 		Color:        &color,
 		Opacity:      0.47058823529411764,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

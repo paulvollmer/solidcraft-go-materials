@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Pp returns a material.Create for Polypropylene (PP).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H
-func Pp() material.Create {
+func Pp(opts ...option.Option) material.Create {
 	color := material.Color([]int{235, 235, 230})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Pp() material.Create {
 		Metallic:      0,
 		Roughness:     0.45,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Polypropylene",
 		DensityGCm3:  0.9,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

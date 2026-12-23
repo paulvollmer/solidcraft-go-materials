@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // RubberEpdm returns a material.Create for EPDM rubber.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H
-func RubberEpdm() material.Create {
+func RubberEpdm(opts ...option.Option) material.Create {
 	color := material.Color([]int{35, 35, 40})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func RubberEpdm() material.Create {
 		Metallic:      0,
 		Roughness:     0.72,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "EPDM rubber",
 		DensityGCm3:  0.9,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

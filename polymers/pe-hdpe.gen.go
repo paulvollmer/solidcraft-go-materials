@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // PeHdpe returns a material.Create for High-density polyethylene (HDPE).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H
-func PeHdpe() material.Create {
+func PeHdpe(opts ...option.Option) material.Create {
 	color := material.Color([]int{220, 220, 220})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func PeHdpe() material.Create {
 		Metallic:      0,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "High-density polyethylene",
 		DensityGCm3:  0.95,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

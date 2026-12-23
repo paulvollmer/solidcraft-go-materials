@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // CarbonPeek returns a material.Create for Carbon-fiber PEEK composite.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -24,7 +27,7 @@ import (
 //	Flammability: V-0
 //	Toxicity: low
 //	Elements: C, H, O
-func CarbonPeek() material.Create {
+func CarbonPeek(opts ...option.Option) material.Create {
 	color := material.Color([]int{50, 50, 55})
 	card := map[string]any{
 		"schema_version": 1,
@@ -89,11 +92,15 @@ func CarbonPeek() material.Create {
 		Metallic:      0.05,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Carbon-fiber PEEK composite",
 		DensityGCm3:  1.45,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

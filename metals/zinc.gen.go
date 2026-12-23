@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Zinc returns a material.Create for Zinc (die cast / galvanizing base).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: moderate
 //	Elements: Zn
-func Zinc() material.Create {
+func Zinc(opts ...option.Option) material.Create {
 	color := material.Color([]int{170, 175, 170})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Zinc() material.Create {
 		Metallic:      1,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Zinc",
 		DensityGCm3:  7.14,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

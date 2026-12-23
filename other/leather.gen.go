@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Leather returns a material.Create for Leather (straps, seals class).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: combustible
 //	Toxicity: low
 //	Elements: C, H, N, O, S
-func Leather() material.Create {
+func Leather(opts ...option.Option) material.Create {
 	color := material.Color([]int{120, 70, 40})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func Leather() material.Create {
 		Metallic:      0,
 		Roughness:     0.6,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Leather",
 		DensityGCm3:  0.9,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

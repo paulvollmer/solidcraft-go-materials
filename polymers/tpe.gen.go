@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Tpe returns a material.Create for Thermoplastic elastomer (TPE).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H, O
-func Tpe() material.Create {
+func Tpe(opts ...option.Option) material.Create {
 	color := material.Color([]int{210, 210, 215})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Tpe() material.Create {
 		Metallic:      0,
 		Roughness:     0.6,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Thermoplastic elastomer",
 		DensityGCm3:  0.95,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

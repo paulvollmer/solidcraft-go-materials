@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Neodymium returns a material.Create for Neodymium magnet alloy (NdFeB class).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: moderate
 //	Elements: Nd, Fe, B, Dy
-func Neodymium() material.Create {
+func Neodymium(opts ...option.Option) material.Create {
 	color := material.Color([]int{80, 80, 90})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func Neodymium() material.Create {
 		Metallic:      0.95,
 		Roughness:     0.3,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Neodymium magnet alloy",
 		DensityGCm3:  7.5,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

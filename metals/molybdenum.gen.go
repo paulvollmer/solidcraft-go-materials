@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Molybdenum returns a material.Create for Molybdenum (high-temp structural).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Mo
-func Molybdenum() material.Create {
+func Molybdenum(opts ...option.Option) material.Create {
 	color := material.Color([]int{120, 120, 125})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Molybdenum() material.Create {
 		Metallic:      1,
 		Roughness:     0.38,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Molybdenum",
 		DensityGCm3:  10.28,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

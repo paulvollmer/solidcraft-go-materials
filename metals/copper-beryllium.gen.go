@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // CopperBeryllium returns a material.Create for Beryllium copper (high strength springs).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: high
 //	Elements: Cu, Be, Co, Ni
-func CopperBeryllium() material.Create {
+func CopperBeryllium(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 160, 90})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func CopperBeryllium() material.Create {
 		Metallic:      1,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Beryllium copper",
 		DensityGCm3:  8.25,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

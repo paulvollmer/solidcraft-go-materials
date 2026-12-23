@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Cfrp returns a material.Create for Carbon-fiber reinforced polymer (CFRP).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, epoxy
-func Cfrp() material.Create {
+func Cfrp(opts ...option.Option) material.Create {
 	color := material.Color([]int{25, 25, 28})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func Cfrp() material.Create {
 		Metallic:      0.05,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Carbon-fiber reinforced polymer",
 		DensityGCm3:  1.55,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // NylonPa12 returns a material.Create for Polyamide PA12 (nylon 12).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H, N, O
-func NylonPa12() material.Create {
+func NylonPa12(opts ...option.Option) material.Create {
 	color := material.Color([]int{230, 230, 220})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func NylonPa12() material.Create {
 		Metallic:      0,
 		Roughness:     0.42,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Polyamide PA12",
 		DensityGCm3:  1.01,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

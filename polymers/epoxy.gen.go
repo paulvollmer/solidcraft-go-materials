@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Epoxy returns a material.Create for Epoxy resin (cast/adhesive matrix).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: HB
 //	Toxicity: moderate
 //	Elements: C, H, O, N
-func Epoxy() material.Create {
+func Epoxy(opts ...option.Option) material.Create {
 	color := material.Color([]int{180, 160, 100})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Epoxy() material.Create {
 		Metallic:      0,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Epoxy resin",
 		DensityGCm3:  1.15,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // SteelS275 returns a material.Create for Structural steel S275JR (EN 10025-2, thickness at most 16 mm).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -20,7 +23,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Mn, Si
-func SteelS275() material.Create {
+func SteelS275(opts ...option.Option) material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{
 		"schema_version": 1,
@@ -85,11 +88,15 @@ func SteelS275() material.Create {
 		Metallic:      1,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Structural steel S275JR",
 		DensityGCm3:  7.85,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

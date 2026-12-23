@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // CastIronGjs40015 returns a material.Create for Ductile cast iron EN-GJS-400-15 (spheroidal graphite).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -19,7 +22,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Si, Mg
-func CastIronGjs40015() material.Create {
+func CastIronGjs40015(opts ...option.Option) material.Create {
 	color := material.Color([]int{65, 65, 70})
 	card := map[string]any{
 		"schema_version": 1,
@@ -76,11 +79,15 @@ func CastIronGjs40015() material.Create {
 		Metallic:      0.8,
 		Roughness:     0.7,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Ductile cast iron EN-GJS-400-15",
 		DensityGCm3:  7.1,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

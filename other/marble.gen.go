@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Marble returns a material.Create for Marble (stone stock).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -24,7 +27,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Ca, C, O
-func Marble() material.Create {
+func Marble(opts ...option.Option) material.Create {
 	color := material.Color([]int{230, 230, 230})
 	card := map[string]any{
 		"schema_version": 1,
@@ -89,11 +92,15 @@ func Marble() material.Create {
 		Metallic:      0,
 		Roughness:     0.22,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Marble",
 		DensityGCm3:  2.7,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

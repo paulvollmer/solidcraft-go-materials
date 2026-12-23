@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // SiliconNitride returns a material.Create for Silicon nitride (Si3N4).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Si, N
-func SiliconNitride() material.Create {
+func SiliconNitride(opts ...option.Option) material.Create {
 	color := material.Color([]int{80, 80, 90})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func SiliconNitride() material.Create {
 		Metallic:      0,
 		Roughness:     0.3,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Silicon nitride",
 		DensityGCm3:  3.2,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

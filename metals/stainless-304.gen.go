@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Stainless304 returns a material.Create for Stainless steel 304 / 304L (austenitic).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, Cr, Ni, Mn, Si, C
-func Stainless304() material.Create {
+func Stainless304(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 205, 210})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Stainless304() material.Create {
 		Metallic:      1,
 		Roughness:     0.32,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Stainless steel 304 / 304L",
 		DensityGCm3:  8,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

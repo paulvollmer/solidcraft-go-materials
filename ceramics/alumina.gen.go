@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Alumina returns a material.Create for Alumina ceramic (Al2O3).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Al, O
-func Alumina() material.Create {
+func Alumina(opts ...option.Option) material.Create {
 	color := material.Color([]int{240, 235, 230})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Alumina() material.Create {
 		Metallic:      0,
 		Roughness:     0.28,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Alumina ceramic",
 		DensityGCm3:  3.9,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

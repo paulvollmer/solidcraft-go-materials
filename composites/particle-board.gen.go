@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // ParticleBoard returns a material.Create for Particle board.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: combustible
 //	Toxicity: moderate
 //	Elements: C, H, O
-func ParticleBoard() material.Create {
+func ParticleBoard(opts ...option.Option) material.Create {
 	color := material.Color([]int{190, 160, 110})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func ParticleBoard() material.Create {
 		Metallic:      0,
 		Roughness:     0.82,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Particle board",
 		DensityGCm3:  0.7,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

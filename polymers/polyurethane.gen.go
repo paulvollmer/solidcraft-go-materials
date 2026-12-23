@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Polyurethane returns a material.Create for Polyurethane (cast / foam base).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: HB
 //	Toxicity: moderate
 //	Elements: C, H, N, O
-func Polyurethane() material.Create {
+func Polyurethane(opts ...option.Option) material.Create {
 	color := material.Color([]int{220, 200, 100})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Polyurethane() material.Create {
 		Metallic:      0,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Polyurethane",
 		DensityGCm3:  1.15,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

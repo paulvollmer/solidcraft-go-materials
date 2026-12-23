@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Graphite returns a material.Create for Graphite (electrodes, dry lube).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -24,7 +27,7 @@ import (
 //	Flammability: combustible
 //	Toxicity: low
 //	Elements: C
-func Graphite() material.Create {
+func Graphite(opts ...option.Option) material.Create {
 	color := material.Color([]int{40, 40, 45})
 	card := map[string]any{
 		"schema_version": 1,
@@ -89,11 +92,15 @@ func Graphite() material.Create {
 		Metallic:      0.55,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Graphite",
 		DensityGCm3:  2.2,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

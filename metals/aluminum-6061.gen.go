@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Aluminum6061 returns a material.Create for Aluminum 6061-T6 (general structural).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Al, Mg, Si, Fe, Cu, Cr, Zn
-func Aluminum6061() material.Create {
+func Aluminum6061(opts ...option.Option) material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Aluminum6061() material.Create {
 		Metallic:      1,
 		Roughness:     0.45,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Aluminum 6061-T6",
 		DensityGCm3:  2.7,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

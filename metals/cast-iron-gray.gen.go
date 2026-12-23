@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // CastIronGray returns a material.Create for Gray cast iron (general machine bases).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Si, Mn, P, S
-func CastIronGray() material.Create {
+func CastIronGray(opts ...option.Option) material.Create {
 	color := material.Color([]int{70, 70, 75})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func CastIronGray() material.Create {
 		Metallic:      0.75,
 		Roughness:     0.82,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Gray cast iron",
 		DensityGCm3:  7.2,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

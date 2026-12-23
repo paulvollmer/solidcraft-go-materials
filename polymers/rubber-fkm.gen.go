@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // RubberFkm returns a material.Create for Fluoroelastomer FKM (Viton class).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: V-0
 //	Toxicity: moderate
 //	Elements: C, H, F
-func RubberFkm() material.Create {
+func RubberFkm(opts ...option.Option) material.Create {
 	color := material.Color([]int{50, 50, 55})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func RubberFkm() material.Create {
 		Metallic:      0,
 		Roughness:     0.65,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Fluoroelastomer FKM",
 		DensityGCm3:  1.8,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

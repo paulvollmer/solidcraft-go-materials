@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // SiliconCarbide returns a material.Create for Silicon carbide (SiC).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Si, C
-func SiliconCarbide() material.Create {
+func SiliconCarbide(opts ...option.Option) material.Create {
 	color := material.Color([]int{50, 50, 55})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func SiliconCarbide() material.Create {
 		Metallic:      0.15,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Silicon carbide",
 		DensityGCm3:  3.21,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

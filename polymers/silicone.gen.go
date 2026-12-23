@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Silicone returns a material.Create for Silicone rubber (VMQ).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: Si, O, C, H
-func Silicone() material.Create {
+func Silicone(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 200, 200})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Silicone() material.Create {
 		Metallic:      0,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Silicone rubber",
 		DensityGCm3:  1.15,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

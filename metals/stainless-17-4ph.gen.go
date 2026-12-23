@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Stainless174Ph returns a material.Create for Stainless steel 17-4PH (precipitation hardening).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, Cr, Ni, Cu, Nb
-func Stainless174Ph() material.Create {
+func Stainless174Ph(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 205, 210})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Stainless174Ph() material.Create {
 		Metallic:      1,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Stainless steel 17-4PH",
 		DensityGCm3:  7.8,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

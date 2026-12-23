@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Cork returns a material.Create for Cork (gaskets, damping).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: combustible
 //	Toxicity: low
 //	Elements: C, H, O
-func Cork() material.Create {
+func Cork(opts ...option.Option) material.Create {
 	color := material.Color([]int{180, 120, 60})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func Cork() material.Create {
 		Metallic:      0,
 		Roughness:     0.9,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Cork",
 		DensityGCm3:  0.24,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }
