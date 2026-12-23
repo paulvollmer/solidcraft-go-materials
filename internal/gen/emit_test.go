@@ -181,8 +181,8 @@ func TestGenerateWritesCategoryFiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n != 101 {
-		t.Fatalf("generated %d materials, want 101", n)
+	if n != 119 {
+		t.Fatalf("generated %d materials, want 119", n)
 	}
 	for _, rel := range []string{
 		"metals/aluminum-2024.gen.go",
