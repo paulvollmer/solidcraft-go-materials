@@ -1,0 +1,29 @@
+# Room-temperature values from tangency-labs/fieldcraft materials.json.
+# Poisson's ratio is 0.30. The spec schema has no field for it, so Young's modulus stays off the physical card.
+# Fieldcraft id AA6082-T6. Specific heat is not in the source.
+metadata:
+  name: aluminum-6082
+description: Aluminum 6082-T6 (extruded, section 5 to 20 mm)
+descriptiveProperties:
+  color:
+    red: 196
+    green: 199
+    blue: 204
+    alpha: 255
+physicalProperties:
+  density: 2.7  # g/cm³
+  thermalConductivity: 172  # W/(m·K)
+mechanicalProperties:
+  tensileStrength: 310  # MPa
+  yieldStrength: 260  # MPa
+  youngsModulus: 70000  # MPa
+thermalProperties:
+  thermalExpansionCoefficient: 2.300e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al", "Si", "Mg", "Mn"]
+pbrMaterial:
+  dielectricIor: 1.5  # refractive index, 1–3
+  metallic: 1  # 0–1
+  roughness: 0.45  # 0.045–1

@@ -1,0 +1,31 @@
+# Room-temperature values from tangency-labs/fieldcraft materials.json (EN1561-GJL-250).
+# Young's modulus is the lower end of the published 103–118 GPa range. Yield is omitted: the source lists Rp0.1, not Rp0.2.
+# Thermal conductivity is the 100 °C curve value, which the source holds below 100 °C.
+# Specific heat and expansion are means from 20 °C to 200 °C.
+# Poisson's ratio is 0.26. The spec schema has no field for it, so Young's modulus stays off the physical card.
+metadata:
+  name: cast-iron-gjl-250
+description: Gray cast iron EN-GJL-250 (lamellar graphite)
+descriptiveProperties:
+  color:
+    red: 70
+    green: 70
+    blue: 75
+    alpha: 255
+physicalProperties:
+  density: 7.2  # g/cm³
+  thermalConductivity: 48.5  # W/(m·K)
+mechanicalProperties:
+  tensileStrength: 250  # MPa
+  youngsModulus: 103000  # MPa
+thermalProperties:
+  specificHeatCapacity: 460  # J/(kg·K)
+  thermalExpansionCoefficient: 1.170e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Si", "Mn"]
+pbrMaterial:
+  dielectricIor: 1.5  # refractive index, 1–3
+  metallic: 0.75  # 0–1
+  roughness: 0.82  # 0.045–1

@@ -1,0 +1,31 @@
+# Room-temperature values from tangency-labs/fieldcraft materials.json.
+# Thermal conductivity and specific heat are the 20 °C points of the EN 1993-1-2 curves.
+# Poisson's ratio is 0.30. The spec schema has no field for it, so Young's modulus stays off the physical card.
+# Fieldcraft id EN10025-S275. Tensile minimum applies up to 25.4 mm.
+metadata:
+  name: steel-s275
+description: Structural steel S275JR (EN 10025-2, thickness at most 16 mm)
+descriptiveProperties:
+  color:
+    red: 140
+    green: 145
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 7.85  # g/cm³
+  thermalConductivity: 53.334  # W/(m·K)
+mechanicalProperties:
+  tensileStrength: 410  # MPa
+  yieldStrength: 275  # MPa
+  youngsModulus: 210000  # MPa
+thermalProperties:
+  specificHeatCapacity: 439.8  # J/(kg·K)
+  thermalExpansionCoefficient: 1.200e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Mn", "Si"]
+pbrMaterial:
+  dielectricIor: 1.5  # refractive index, 1–3
+  metallic: 1  # 0–1
+  roughness: 0.55  # 0.045–1

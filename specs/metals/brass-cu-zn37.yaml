@@ -1,0 +1,30 @@
+# Room-temperature values from tangency-labs/fieldcraft materials.json (CuZn37-R350).
+# Thermal expansion is the mean from 0 °C to 300 °C.
+# Poisson's ratio is 0.34. The spec schema has no field for it, so Young's modulus stays off the physical card.
+metadata:
+  name: brass-cu-zn37
+description: Brass CuZn37 R350 (rolled strip)
+descriptiveProperties:
+  color:
+    red: 181
+    green: 166
+    blue: 66
+    alpha: 255
+physicalProperties:
+  density: 8.44  # g/cm³
+  thermalConductivity: 120  # W/(m·K)
+mechanicalProperties:
+  tensileStrength: 350  # MPa
+  yieldStrength: 170  # MPa
+  youngsModulus: 105000  # MPa
+thermalProperties:
+  specificHeatCapacity: 377  # J/(kg·K)
+  thermalExpansionCoefficient: 2.020e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Cu", "Zn"]
+pbrMaterial:
+  dielectricIor: 1.5  # refractive index, 1–3
+  metallic: 1  # 0–1
+  roughness: 0.35  # 0.045–1

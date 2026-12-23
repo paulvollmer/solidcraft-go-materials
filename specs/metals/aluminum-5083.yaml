@@ -1,0 +1,30 @@
+# Room-temperature values from tangency-labs/fieldcraft materials.json.
+# Poisson's ratio is 0.30. The spec schema has no field for it, so Young's modulus stays off the physical card.
+# Fieldcraft id AA5083-H111.
+metadata:
+  name: aluminum-5083
+description: Aluminum 5083-H111 (rolled sheet 3.0 to 6.3 mm)
+descriptiveProperties:
+  color:
+    red: 196
+    green: 199
+    blue: 204
+    alpha: 255
+physicalProperties:
+  density: 2.7  # g/cm³
+  thermalConductivity: 120  # W/(m·K)
+mechanicalProperties:
+  tensileStrength: 275  # MPa
+  yieldStrength: 125  # MPa
+  youngsModulus: 70000  # MPa
+thermalProperties:
+  specificHeatCapacity: 1030  # J/(kg·K)
+  thermalExpansionCoefficient: 2.300e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Al", "Mg", "Mn"]
+pbrMaterial:
+  dielectricIor: 1.5  # refractive index, 1–3
+  metallic: 1  # 0–1
+  roughness: 0.5  # 0.045–1

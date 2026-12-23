@@ -150,7 +150,7 @@ Requires Go 1.27. Generator tests: `go test ./internal/gen`. `TestPhysicalCardsV
 
 ## Inventory
 
-### metals/ (39)
+### metals/ (57)
 
 | Name | Description |
 |------|-------------|
@@ -159,6 +159,9 @@ Requires Go 1.27. Generator tests: `go test ./internal/gen`. `TestPhysicalCardsV
 | `aluminum-5052` | Aluminum 5052-H32 (sheet, good formability) |
 | `aluminum-2024` | Aluminum 2024-T3 (aircraft structures) |
 | `aluminum-cast-a356` | Cast aluminum A356-T6 |
+| `aluminum-5083` | Aluminum 5083-H111 (rolled sheet 3.0 to 6.3 mm) |
+| `aluminum-6063` | Aluminum 6063-T6 (extruded profile, wall at most 10 mm) |
+| `aluminum-6082` | Aluminum 6082-T6 (extruded, section 5 to 20 mm) |
 | `steel-mild-a36` | Mild structural steel ASTM A36 |
 | `steel-1018` | Cold-drawn low-carbon steel 1018 |
 | `steel-1045` | Medium-carbon steel 1045 |
@@ -167,6 +170,18 @@ Requires Go 1.27. Generator tests: `go test ./internal/gen`. `TestPhysicalCardsV
 | `steel-a2-tool` | A2 tool steel (air-hardening) |
 | `steel-d2-tool` | D2 tool steel (high wear resistance) |
 | `steel-spring` | Spring steel (e.g. 1075/1095 class) |
+| `steel-s235` | Structural steel S235 (EN 10025-2, thickness at most 40 mm) |
+| `steel-s275` | Structural steel S275JR (EN 10025-2, thickness at most 16 mm) |
+| `steel-s355` | Structural steel S355 (EN 10025-2, thickness at most 40 mm) |
+| `steel-s460-n` | Structural steel S460N (EN 10025-3, thickness 3 to 16 mm) |
+| `steel-c45-qt` | Engineering steel C45+QT (EN 10083-2, diameter at most 16 mm) |
+| `steel-42crmo4-qt` | Engineering steel 42CrMo4+QT (EN 10083-3, diameter at most 16 mm) |
+| `steel-sa106-b` | Carbon steel pipe SA-106 Grade B (seamless, high-temperature service) |
+| `steel-sa516-gr70` | Pressure-vessel steel SA-516 Grade 70 |
+| `steel-api-5l-x52` | Line pipe steel API 5L X52 (PSL 2) |
+| `steel-api-5l-x65` | Line pipe steel API 5L X65 (PSL 2) |
+| `steel-sa387-gr11-cl2` | Cr-Mo steel SA-387 Grade 11 Class 2 (1.25Cr-0.5Mo) |
+| `steel-sa387-gr22-cl2` | Cr-Mo steel SA-387 Grade 22 Class 2 (2.25Cr-1Mo) |
 | `stainless-303` | Stainless steel 303 (free-machining) |
 | `stainless-304` | Stainless steel 304 / 304L (austenitic) |
 | `stainless-316` | Stainless steel 316 / 316L (marine) |
@@ -174,7 +189,10 @@ Requires Go 1.27. Generator tests: `go test ./internal/gen`. `TestPhysicalCardsV
 | `stainless-17-4ph` | Stainless steel 17-4PH (precipitation hardening) |
 | `cast-iron-gray` | Gray cast iron (general machine bases) |
 | `cast-iron-ductile` | Ductile (nodular) cast iron |
+| `cast-iron-gjl-250` | Gray cast iron EN-GJL-250 (lamellar graphite) |
+| `cast-iron-gjs-400-15` | Ductile cast iron EN-GJS-400-15 (spheroidal graphite) |
 | `brass-c360` | Free-cutting brass C360 |
+| `brass-cu-zn37` | Brass CuZn37 R350 (rolled strip) |
 | `bronze-bearing` | Bearing bronze (e.g. C932 / SAE 660) |
 | `bronze-phosphor` | Phosphor bronze (springs, contacts) |
 | `copper-c110` | Electrolytic tough pitch copper C110 |
@@ -276,4 +294,4 @@ Requires Go 1.27. Generator tests: `go test ./internal/gen`. `TestPhysicalCardsV
 | `marble` | Marble (stone stock) |
 | `air` | Air (void / ambient fluid reference) |
 
-**Total: 101 materials** with descriptive/physical/mechanical/electrical/thermal/element data where applicable.
+**Total: 119 materials** with descriptive/physical/mechanical/electrical/thermal/element data where applicable.

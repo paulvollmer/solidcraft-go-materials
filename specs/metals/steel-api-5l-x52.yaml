@@ -1,0 +1,28 @@
+# Room-temperature values from tangency-labs/fieldcraft materials.json.
+# Poisson's ratio is 0.30. The spec schema has no field for it, so Young's modulus stays off the physical card.
+# Fieldcraft id API5L-X52.
+metadata:
+  name: steel-api-5l-x52
+description: Line pipe steel API 5L X52 (PSL 2)
+descriptiveProperties:
+  color:
+    red: 140
+    green: 145
+    blue: 150
+    alpha: 255
+physicalProperties:
+  density: 7.75  # g/cm³
+mechanicalProperties:
+  tensileStrength: 460  # MPa
+  yieldStrength: 360  # MPa
+  youngsModulus: 202000  # MPa
+thermalProperties:
+  thermalExpansionCoefficient: 1.150e-5  # 1/°C
+componentElementsProperties:
+  flammabilityRating: "non-flammable"
+  toxicityLevel: "low"
+  elements: ["Fe", "C", "Mn"]
+pbrMaterial:
+  dielectricIor: 1.5  # refractive index, 1–3
+  metallic: 1  # 0–1
+  roughness: 0.5  # 0.045–1
