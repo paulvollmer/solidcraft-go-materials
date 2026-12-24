@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-25
+
 ### Added
 
 - Material functions for metals, polymers, ceramics, composites, and other.
@@ -37,4 +39,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Require `github.com/paulvollmer/solidcraft-go` `v0.0.0-20261217182415-baea6f487b83`.
 - Bump `actions/checkout` from 4 to 7 and `actions/setup-go` from 5 to 7.
 
-[unreleased]: https://github.com/paulvollmer/solidcraft-go-materials/commits/main
+[unreleased]: https://github.com/paulvollmer/solidcraft-go-materials/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/paulvollmer/solidcraft-go-materials/releases/tag/v0.1.0
