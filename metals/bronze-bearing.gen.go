@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // BronzeBearing returns a material.Create for Bearing bronze (e.g. C932 / SAE 660).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: moderate
 //	Elements: Cu, Sn, Pb, Zn
-func BronzeBearing() material.Create {
+func BronzeBearing(opts ...option.Option) material.Create {
 	color := material.Color([]int{205, 127, 50})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func BronzeBearing() material.Create {
 		Metallic:      1,
 		Roughness:     0.45,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Bearing bronze",
 		DensityGCm3:  8.91,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

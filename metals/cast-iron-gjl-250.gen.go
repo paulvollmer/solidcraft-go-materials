@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // CastIronGjl250 returns a material.Create for Gray cast iron EN-GJL-250 (lamellar graphite).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -19,7 +22,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Si, Mn
-func CastIronGjl250() material.Create {
+func CastIronGjl250(opts ...option.Option) material.Create {
 	color := material.Color([]int{70, 70, 75})
 	card := map[string]any{
 		"schema_version": 1,
@@ -77,11 +80,15 @@ func CastIronGjl250() material.Create {
 		Metallic:      0.75,
 		Roughness:     0.82,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Gray cast iron EN-GJL-250",
 		DensityGCm3:  7.2,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // SteelS460N returns a material.Create for Structural steel S460N (EN 10025-3, thickness 3 to 16 mm).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -20,7 +23,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Mn, Si, Nb
-func SteelS460N() material.Create {
+func SteelS460N(opts ...option.Option) material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{
 		"schema_version": 1,
@@ -85,11 +88,15 @@ func SteelS460N() material.Create {
 		Metallic:      1,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Structural steel S460N",
 		DensityGCm3:  7.85,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

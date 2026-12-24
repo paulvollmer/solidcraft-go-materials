@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // HoneycombAluminum returns a material.Create for Aluminum honeycomb core sandwich.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -24,7 +27,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Al
-func HoneycombAluminum() material.Create {
+func HoneycombAluminum(opts ...option.Option) material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{
 		"schema_version": 1,
@@ -89,11 +92,15 @@ func HoneycombAluminum() material.Create {
 		Metallic:      0.9,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Aluminum honeycomb core sandwich",
 		DensityGCm3:  0.05,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Peek returns a material.Create for PEEK (high-performance polymer).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: V-0
 //	Toxicity: low
 //	Elements: C, H, O
-func Peek() material.Create {
+func Peek(opts ...option.Option) material.Create {
 	color := material.Color([]int{180, 160, 100})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Peek() material.Create {
 		Metallic:      0,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "PEEK",
 		DensityGCm3:  1.3,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Osb returns a material.Create for Oriented strand board (OSB).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: combustible
 //	Toxicity: low
 //	Elements: C, H, O
-func Osb() material.Create {
+func Osb(opts ...option.Option) material.Create {
 	color := material.Color([]int{170, 140, 90})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func Osb() material.Create {
 		Metallic:      0,
 		Roughness:     0.85,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Oriented strand board",
 		DensityGCm3:  0.65,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

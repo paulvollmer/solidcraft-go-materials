@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // SteelSa387Gr22Cl2 returns a material.Create for Cr-Mo steel SA-387 Grade 22 Class 2 (2.25Cr-1Mo).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -18,7 +21,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, Cr, Mo, C, Mn
-func SteelSa387Gr22Cl2() material.Create {
+func SteelSa387Gr22Cl2(opts ...option.Option) material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{
 		"schema_version": 1,
@@ -68,11 +71,15 @@ func SteelSa387Gr22Cl2() material.Create {
 		Metallic:      1,
 		Roughness:     0.45,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Cr-Mo steel SA-387 Grade 22 Class 2",
 		DensityGCm3:  7.75,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Inconel718 returns a material.Create for Inconel 718 (high-temp nickel alloy).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Ni, Cr, Fe, Nb, Mo, Ti, Al
-func Inconel718() material.Create {
+func Inconel718(opts ...option.Option) material.Create {
 	color := material.Color([]int{165, 170, 175})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Inconel718() material.Create {
 		Metallic:      1,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Inconel 718",
 		DensityGCm3:  8.19,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

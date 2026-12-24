@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Gfrp returns a material.Create for Glass-fiber reinforced polymer (GFRP).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -24,7 +27,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: Si, O, C, H
-func Gfrp() material.Create {
+func Gfrp(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 200, 190})
 	card := map[string]any{
 		"schema_version": 1,
@@ -89,11 +92,15 @@ func Gfrp() material.Create {
 		Metallic:      0,
 		Roughness:     0.45,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Glass-fiber reinforced polymer",
 		DensityGCm3:  1.8,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

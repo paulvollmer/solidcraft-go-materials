@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // PeiUltem returns a material.Create for PEI Ultem.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: V-0
 //	Toxicity: low
 //	Elements: C, H, N, O
-func PeiUltem() material.Create {
+func PeiUltem(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 160, 80})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func PeiUltem() material.Create {
 		Metallic:      0,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "PEI Ultem",
 		DensityGCm3:  1.27,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

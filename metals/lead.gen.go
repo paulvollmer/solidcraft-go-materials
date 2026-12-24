@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Lead returns a material.Create for Lead (ballast, radiation shielding).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: high
 //	Elements: Pb
-func Lead() material.Create {
+func Lead(opts ...option.Option) material.Create {
 	color := material.Color([]int{105, 105, 110})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Lead() material.Create {
 		Metallic:      0.95,
 		Roughness:     0.65,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Lead",
 		DensityGCm3:  11.34,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Porcelain returns a material.Create for Porcelain / technical ceramic.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Si, O, Al, K, Na
-func Porcelain() material.Create {
+func Porcelain(opts ...option.Option) material.Create {
 	color := material.Color([]int{245, 245, 245})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Porcelain() material.Create {
 		Metallic:      0,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Porcelain / technical ceramic",
 		DensityGCm3:  2.4,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

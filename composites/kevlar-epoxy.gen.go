@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // KevlarEpoxy returns a material.Create for Aramid (Kevlar) epoxy composite.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -24,7 +27,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H, N, O
-func KevlarEpoxy() material.Create {
+func KevlarEpoxy(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 180, 80})
 	card := map[string]any{
 		"schema_version": 1,
@@ -89,11 +92,15 @@ func KevlarEpoxy() material.Create {
 		Metallic:      0,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Aramid (Kevlar) epoxy composite",
 		DensityGCm3:  1.4,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

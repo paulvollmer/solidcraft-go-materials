@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // CastIronDuctile returns a material.Create for Ductile (nodular) cast iron.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Si, Mg, Mn
-func CastIronDuctile() material.Create {
+func CastIronDuctile(opts ...option.Option) material.Create {
 	color := material.Color([]int{65, 65, 70})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func CastIronDuctile() material.Create {
 		Metallic:      0.8,
 		Roughness:     0.7,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Ductile (nodular) cast iron",
 		DensityGCm3:  7.1,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

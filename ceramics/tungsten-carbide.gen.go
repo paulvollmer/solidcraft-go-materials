@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // TungstenCarbide returns a material.Create for Tungsten carbide (WC cermet/tool).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: W, C, Co
-func TungstenCarbide() material.Create {
+func TungstenCarbide(opts ...option.Option) material.Create {
 	color := material.Color([]int{40, 40, 45})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func TungstenCarbide() material.Create {
 		Metallic:      0.85,
 		Roughness:     0.25,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Tungsten carbide",
 		DensityGCm3:  15.6,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

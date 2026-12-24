@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Granite returns a material.Create for Granite (machine bases, metrology).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -24,7 +27,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Si, O, Al, K, Na, Fe
-func Granite() material.Create {
+func Granite(opts ...option.Option) material.Create {
 	color := material.Color([]int{100, 100, 105})
 	card := map[string]any{
 		"schema_version": 1,
@@ -89,11 +92,15 @@ func Granite() material.Create {
 		Metallic:      0,
 		Roughness:     0.28,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Granite",
 		DensityGCm3:  2.7,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

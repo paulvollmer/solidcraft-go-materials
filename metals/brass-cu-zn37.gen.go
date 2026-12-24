@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // BrassCuZn37 returns a material.Create for Brass CuZn37 R350 (rolled strip).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -20,7 +23,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Cu, Zn
-func BrassCuZn37() material.Create {
+func BrassCuZn37(opts ...option.Option) material.Create {
 	color := material.Color([]int{181, 166, 66})
 	card := map[string]any{
 		"schema_version": 1,
@@ -85,11 +88,15 @@ func BrassCuZn37() material.Create {
 		Metallic:      1,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Brass CuZn37 R350",
 		DensityGCm3:  8.44,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

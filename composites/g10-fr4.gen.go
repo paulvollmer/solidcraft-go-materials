@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // G10Fr4 returns a material.Create for G10 / FR-4 epoxy-glass laminate.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: V-0
 //	Toxicity: moderate
 //	Elements: Si, O, C, H, Br
-func G10Fr4() material.Create {
+func G10Fr4(opts ...option.Option) material.Create {
 	color := material.Color([]int{30, 90, 50})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func G10Fr4() material.Create {
 		Metallic:      0,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "G10 / FR-4 epoxy-glass laminate",
 		DensityGCm3:  1.85,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Gold returns a material.Create for Gold (contacts, plating reference).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Au
-func Gold() material.Create {
+func Gold(opts ...option.Option) material.Create {
 	color := material.Color([]int{212, 175, 55})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Gold() material.Create {
 		Metallic:      1,
 		Roughness:     0.2,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Gold",
 		DensityGCm3:  19.3,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

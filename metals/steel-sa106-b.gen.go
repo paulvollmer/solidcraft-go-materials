@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // SteelSa106B returns a material.Create for Carbon steel pipe SA-106 Grade B (seamless, high-temperature service).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -18,7 +21,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Mn, Si
-func SteelSa106B() material.Create {
+func SteelSa106B(opts ...option.Option) material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{
 		"schema_version": 1,
@@ -68,11 +71,15 @@ func SteelSa106B() material.Create {
 		Metallic:      1,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Carbon steel pipe SA-106 Grade B",
 		DensityGCm3:  7.75,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

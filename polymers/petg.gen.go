@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Petg returns a material.Create for PETG filament / sheet.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H, O
-func Petg() material.Create {
+func Petg(opts ...option.Option) material.Create {
 	color := material.Color([]int{80, 180, 120})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Petg() material.Create {
 		Metallic:      0,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "PETG filament / sheet",
 		DensityGCm3:  1.27,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

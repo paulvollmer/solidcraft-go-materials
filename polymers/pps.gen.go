@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Pps returns a material.Create for Polyphenylene sulfide (PPS).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: V-0
 //	Toxicity: low
 //	Elements: C, H, S
-func Pps() material.Create {
+func Pps(opts ...option.Option) material.Create {
 	color := material.Color([]int{90, 90, 95})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Pps() material.Create {
 		Metallic:      0,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Polyphenylene sulfide",
 		DensityGCm3:  1.35,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

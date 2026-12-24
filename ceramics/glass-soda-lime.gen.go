@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // GlassSodaLime returns a material.Create for Soda-lime glass.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Si, O, Na, Ca, Mg
-func GlassSodaLime() material.Create {
+func GlassSodaLime(opts ...option.Option) material.Create {
 	color := material.Color([]int{180, 210, 220})
 	card := map[string]any{
 		"schema_version": 1,
@@ -86,11 +89,15 @@ func GlassSodaLime() material.Create {
 			},
 		},
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Soda-lime glass",
 		DensityGCm3:  2.5,
 		Color:        &color,
 		Opacity:      0.39215686274509803,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

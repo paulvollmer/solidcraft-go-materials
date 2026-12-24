@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // SteelMildA36 returns a material.Create for Mild structural steel ASTM A36.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Mn, Si, P, S
-func SteelMildA36() material.Create {
+func SteelMildA36(opts ...option.Option) material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func SteelMildA36() material.Create {
 		Metallic:      1,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Mild structural steel ASTM A36",
 		DensityGCm3:  7.85,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

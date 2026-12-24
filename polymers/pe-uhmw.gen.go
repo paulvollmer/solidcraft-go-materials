@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // PeUhmw returns a material.Create for UHMW polyethylene.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H
-func PeUhmw() material.Create {
+func PeUhmw(opts ...option.Option) material.Create {
 	color := material.Color([]int{225, 225, 225})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func PeUhmw() material.Create {
 		Metallic:      0,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "UHMW polyethylene",
 		DensityGCm3:  0.93,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

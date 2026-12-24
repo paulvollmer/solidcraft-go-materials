@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Mdf returns a material.Create for Medium-density fiberboard (MDF).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: combustible
 //	Toxicity: moderate
 //	Elements: C, H, O
-func Mdf() material.Create {
+func Mdf(opts ...option.Option) material.Create {
 	color := material.Color([]int{180, 150, 100})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func Mdf() material.Create {
 		Metallic:      0,
 		Roughness:     0.8,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Medium-density fiberboard",
 		DensityGCm3:  0.75,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

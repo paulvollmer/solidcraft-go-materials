@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // SteelD2Tool returns a material.Create for D2 tool steel (high wear resistance).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Cr, Mo, V
-func SteelD2Tool() material.Create {
+func SteelD2Tool(opts ...option.Option) material.Create {
 	color := material.Color([]int{60, 60, 65})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func SteelD2Tool() material.Create {
 		Metallic:      1,
 		Roughness:     0.32,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "D2 tool steel",
 		DensityGCm3:  7.7,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

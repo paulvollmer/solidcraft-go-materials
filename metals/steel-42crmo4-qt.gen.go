@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Steel42Crmo4Qt returns a material.Create for Engineering steel 42CrMo4+QT (EN 10083-3, diameter at most 16 mm).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -18,7 +21,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, C, Cr, Mo, Mn, Si
-func Steel42Crmo4Qt() material.Create {
+func Steel42Crmo4Qt(opts ...option.Option) material.Create {
 	color := material.Color([]int{140, 145, 150})
 	card := map[string]any{
 		"schema_version": 1,
@@ -68,11 +71,15 @@ func Steel42Crmo4Qt() material.Create {
 		Metallic:      1,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Engineering steel 42CrMo4+QT",
 		DensityGCm3:  7.8,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

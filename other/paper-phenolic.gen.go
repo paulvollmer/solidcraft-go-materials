@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // PaperPhenolic returns a material.Create for Paper-phenolic laminate.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: HB
 //	Toxicity: moderate
 //	Elements: C, H, O
-func PaperPhenolic() material.Create {
+func PaperPhenolic(opts ...option.Option) material.Create {
 	color := material.Color([]int{180, 140, 80})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func PaperPhenolic() material.Create {
 		Metallic:      0,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Paper-phenolic laminate",
 		DensityGCm3:  1.35,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package ceramics
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // GlassBorosilicate returns a material.Create for Borosilicate glass (e.g. Pyrex class).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Si, O, B, Na, Al
-func GlassBorosilicate() material.Create {
+func GlassBorosilicate(opts ...option.Option) material.Create {
 	color := material.Color([]int{180, 210, 220})
 	card := map[string]any{
 		"schema_version": 1,
@@ -86,11 +89,15 @@ func GlassBorosilicate() material.Create {
 			},
 		},
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Borosilicate glass",
 		DensityGCm3:  2.23,
 		Color:        &color,
 		Opacity:      0.39215686274509803,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

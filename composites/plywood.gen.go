@@ -3,10 +3,13 @@
 package composites
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Plywood returns a material.Create for Structural plywood.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: combustible
 //	Toxicity: low
 //	Elements: C, H, O
-func Plywood() material.Create {
+func Plywood(opts ...option.Option) material.Create {
 	color := material.Color([]int{160, 110, 60})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func Plywood() material.Create {
 		Metallic:      0,
 		Roughness:     0.65,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Structural plywood",
 		DensityGCm3:  0.55,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

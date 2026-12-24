@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Air returns a material.Create for Air (void / ambient fluid reference).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -22,7 +25,7 @@ import (
 //	Flammability: n/a
 //	Toxicity: n/a
 //	Elements: N, O, Ar
-func Air() material.Create {
+func Air(opts ...option.Option) material.Create {
 	color := material.Color([]int{230, 240, 255})
 	card := map[string]any{
 		"schema_version": 1,
@@ -60,11 +63,15 @@ func Air() material.Create {
 			},
 		},
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Air",
 		DensityGCm3:  0.0012,
 		Color:        &color,
 		Opacity:      0.1568627450980392,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

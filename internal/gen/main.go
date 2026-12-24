@@ -1,5 +1,6 @@
 // Command gen reads specs/<category>/*.yaml and writes one Go file per
 // material. Each file declares a function that returns material.Create.
+// The function accepts option.Option values. option.WithColor replaces the colour.
 //
 //	go run ./internal/gen
 //

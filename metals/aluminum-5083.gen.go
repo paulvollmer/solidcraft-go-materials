@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Aluminum5083 returns a material.Create for Aluminum 5083-H111 (rolled sheet 3.0 to 6.3 mm).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -20,7 +23,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Al, Mg, Mn
-func Aluminum5083() material.Create {
+func Aluminum5083(opts ...option.Option) material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{
 		"schema_version": 1,
@@ -85,11 +88,15 @@ func Aluminum5083() material.Create {
 		Metallic:      1,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Aluminum 5083-H111",
 		DensityGCm3:  2.7,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

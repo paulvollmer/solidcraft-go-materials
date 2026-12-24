@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // AluminumCastA356 returns a material.Create for Cast aluminum A356-T6.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Al, Si, Mg, Fe
-func AluminumCastA356() material.Create {
+func AluminumCastA356(opts ...option.Option) material.Create {
 	color := material.Color([]int{196, 199, 204})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func AluminumCastA356() material.Create {
 		Metallic:      0.95,
 		Roughness:     0.7,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Cast aluminum A356-T6",
 		DensityGCm3:  2.67,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

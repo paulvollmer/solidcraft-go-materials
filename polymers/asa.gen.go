@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Asa returns a material.Create for ASA (UV-stable ABS alternative).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: moderate
 //	Elements: C, H, N, O
-func Asa() material.Create {
+func Asa(opts ...option.Option) material.Create {
 	color := material.Color([]int{235, 235, 240})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Asa() material.Create {
 		Metallic:      0,
 		Roughness:     0.42,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "ASA",
 		DensityGCm3:  1.07,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

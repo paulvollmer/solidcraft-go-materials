@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Pla returns a material.Create for PLA thermoplastic for FDM.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H, O
-func Pla() material.Create {
+func Pla(opts ...option.Option) material.Create {
 	color := material.Color([]int{255, 220, 80})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Pla() material.Create {
 		Metallic:      0,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "PLA thermoplastic for FDM",
 		DensityGCm3:  1.24,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

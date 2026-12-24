@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // TitaniumGrade5 returns a material.Create for Titanium Ti-6Al-4V Grade 5.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Ti, Al, V, Fe, O
-func TitaniumGrade5() material.Create {
+func TitaniumGrade5(opts ...option.Option) material.Create {
 	color := material.Color([]int{170, 170, 180})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func TitaniumGrade5() material.Create {
 		Metallic:      1,
 		Roughness:     0.45,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Titanium Ti-6Al-4V Grade 5",
 		DensityGCm3:  4.43,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

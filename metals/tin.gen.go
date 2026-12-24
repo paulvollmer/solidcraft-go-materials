@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Tin returns a material.Create for Tin (solder, coatings).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Sn
-func Tin() material.Create {
+func Tin(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 200, 205})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Tin() material.Create {
 		Metallic:      1,
 		Roughness:     0.5,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Tin",
 		DensityGCm3:  7.31,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

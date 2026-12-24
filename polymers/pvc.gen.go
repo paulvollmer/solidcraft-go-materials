@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Pvc returns a material.Create for Polyvinyl chloride (PVC).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: V-0
 //	Toxicity: moderate
 //	Elements: C, H, Cl
-func Pvc() material.Create {
+func Pvc(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 200, 205})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Pvc() material.Create {
 		Metallic:      0,
 		Roughness:     0.45,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Polyvinyl chloride",
 		DensityGCm3:  1.4,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

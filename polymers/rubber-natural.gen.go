@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // RubberNatural returns a material.Create for Natural rubber (NR).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H
-func RubberNatural() material.Create {
+func RubberNatural(opts ...option.Option) material.Create {
 	color := material.Color([]int{80, 70, 50})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func RubberNatural() material.Create {
 		Metallic:      0,
 		Roughness:     0.75,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Natural rubber",
 		DensityGCm3:  0.93,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

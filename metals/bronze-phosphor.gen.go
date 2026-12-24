@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // BronzePhosphor returns a material.Create for Phosphor bronze (springs, contacts).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Cu, Sn, P
-func BronzePhosphor() material.Create {
+func BronzePhosphor(opts ...option.Option) material.Create {
 	color := material.Color([]int{205, 127, 50})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func BronzePhosphor() material.Create {
 		Metallic:      1,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Phosphor bronze",
 		DensityGCm3:  8.86,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

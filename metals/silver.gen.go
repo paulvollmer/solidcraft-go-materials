@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Silver returns a material.Create for Silver (electrical contacts, thermal).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Ag
-func Silver() material.Create {
+func Silver(opts ...option.Option) material.Create {
 	color := material.Color([]int{192, 192, 192})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Silver() material.Create {
 		Metallic:      1,
 		Roughness:     0.22,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Silver",
 		DensityGCm3:  10.49,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

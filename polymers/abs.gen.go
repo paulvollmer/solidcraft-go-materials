@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Abs returns a material.Create for ABS thermoplastic.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: moderate
 //	Elements: C, H, N
-func Abs() material.Create {
+func Abs(opts ...option.Option) material.Create {
 	color := material.Color([]int{240, 240, 245})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Abs() material.Create {
 		Metallic:      0,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "ABS thermoplastic",
 		DensityGCm3:  1.05,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

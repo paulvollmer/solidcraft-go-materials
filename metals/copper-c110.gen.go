@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // CopperC110 returns a material.Create for Electrolytic tough pitch copper C110.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Cu, O
-func CopperC110() material.Create {
+func CopperC110(opts ...option.Option) material.Create {
 	color := material.Color([]int{184, 115, 51})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func CopperC110() material.Create {
 		Metallic:      1,
 		Roughness:     0.3,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Electrolytic tough pitch copper C110",
 		DensityGCm3:  8.94,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -16,6 +16,7 @@ Numbers are approximate stock values. Every physical card marks its source `illu
 import (
 	sc "github.com/paulvollmer/solidcraft-go"
 	"github.com/paulvollmer/solidcraft-go-materials/metals"
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 	"github.com/paulvollmer/solidcraft-go/commands/solid"
 	"github.com/paulvollmer/solidcraft-go/design"
@@ -40,6 +41,12 @@ func part() *design.Design {
 }
 ```
 
+A call with no options uses the colour from the spec. `option.WithColor` replaces that colour. The value is a `material.Color`: `"#rrggbb"` or `[r, g, b]`, each channel 0–255.
+
+```go
+m := metals.Aluminum6061(option.WithColor(material.Color([]int{180, 30, 30})))
+```
+
 Import the category package you need:
 
 | Package | Path |
@@ -56,7 +63,9 @@ The function name is the YAML file stem with each `-` segment exported: `aluminu
 
 ## What a function returns
 
-Each generated function has a doc comment. The first line is the spec `description`, use note included. The comment then lists every property the spec records, in spec units. A missing field is omitted. A recorded zero is kept. Young's modulus is listed there and is still left off the physical card.
+Each generated function is `func Name(opts ...option.Option) material.Create`. Options run after the spec values are filled, so a later option wins. With no options, the result matches the spec.
+
+Each function has a doc comment. The first line is the spec `description`, use note included. The comment then lists every property the spec records, in spec units. A missing field is omitted. A recorded zero is kept. Young's modulus is listed there and is still left off the physical card.
 
 `material.Create` is filled as follows.
 
@@ -64,7 +73,7 @@ Each generated function has a doc comment. The first line is the spec `descripti
 |-------|--------|
 | `Name` | `description`, after a trailing parenthetical use note is removed. `Aluminum 2024-T3 (aircraft structures)` becomes `Aluminum 2024-T3`. A parenthetical that is not at the end stays: `Ductile (nodular) cast iron`. Length is 1 to 128 characters. |
 | `DensityGCm3` | `physicalProperties.density`, in g/cm³. It must be above 0 and at most 1000. |
-| `Color` | `descriptiveProperties.color` red, green, and blue, each 0–255. |
+| `Color` | `descriptiveProperties.color` red, green, and blue, each 0–255. `option.WithColor` replaces it. |
 | `Opacity` | `alpha / 255` when alpha is below 255. Alpha 255 leaves `Opacity` unset (fully opaque). |
 | `Pbr` | `pbrMaterial`: `dielectricIor` 1–3, `metallic` 0–1, `roughness` 0.045–1. Written when alpha is 255. SolidCraft accepts a PBR look only on an opaque material, so a see-through spec keeps the numbers in YAML and leaves `Pbr` unset. |
 | `PhysicalCard` | Schema 1 card described below. The card density does not replace `DensityGCm3`. SolidCraft keeps the assigned density and the card separate. |

@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Tungsten returns a material.Create for Tungsten (high density, high melt).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: W
-func Tungsten() material.Create {
+func Tungsten(opts ...option.Option) material.Create {
 	color := material.Color([]int{100, 100, 105})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Tungsten() material.Create {
 		Metallic:      1,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Tungsten",
 		DensityGCm3:  19.25,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

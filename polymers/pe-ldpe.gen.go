@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // PeLdpe returns a material.Create for Low-density polyethylene (LDPE).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H
-func PeLdpe() material.Create {
+func PeLdpe(opts ...option.Option) material.Create {
 	color := material.Color([]int{230, 230, 230})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func PeLdpe() material.Create {
 		Metallic:      0,
 		Roughness:     0.55,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Low-density polyethylene",
 		DensityGCm3:  0.92,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Stainless303 returns a material.Create for Stainless steel 303 (free-machining).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Fe, Cr, Ni, Mn, S, Si
-func Stainless303() material.Create {
+func Stainless303(opts ...option.Option) material.Create {
 	color := material.Color([]int{200, 205, 210})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func Stainless303() material.Create {
 		Metallic:      1,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Stainless steel 303",
 		DensityGCm3:  8.03,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

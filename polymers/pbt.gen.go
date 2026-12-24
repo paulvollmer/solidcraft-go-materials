@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Pbt returns a material.Create for Polybutylene terephthalate (PBT).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: HB
 //	Toxicity: low
 //	Elements: C, H, O
-func Pbt() material.Create {
+func Pbt(opts ...option.Option) material.Create {
 	color := material.Color([]int{230, 225, 210})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Pbt() material.Create {
 		Metallic:      0,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Polybutylene terephthalate",
 		DensityGCm3:  1.31,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

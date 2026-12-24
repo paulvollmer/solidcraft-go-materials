@@ -3,10 +3,13 @@
 package other
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Concrete returns a material.Create for Concrete (structural bulk).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -23,7 +26,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Ca, Si, O, Al, Fe, H
-func Concrete() material.Create {
+func Concrete(opts ...option.Option) material.Create {
 	color := material.Color([]int{150, 150, 150})
 	card := map[string]any{
 		"schema_version": 1,
@@ -88,11 +91,15 @@ func Concrete() material.Create {
 		Metallic:      0,
 		Roughness:     0.92,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Concrete",
 		DensityGCm3:  2.4,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

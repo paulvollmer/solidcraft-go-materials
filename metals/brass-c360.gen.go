@@ -3,10 +3,13 @@
 package metals
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // BrassC360 returns a material.Create for Free-cutting brass C360.
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -25,7 +28,7 @@ import (
 //	Flammability: non-flammable
 //	Toxicity: low
 //	Elements: Cu, Zn, Pb
-func BrassC360() material.Create {
+func BrassC360(opts ...option.Option) material.Create {
 	color := material.Color([]int{181, 166, 66})
 	card := map[string]any{
 		"schema_version": 1,
@@ -90,11 +93,15 @@ func BrassC360() material.Create {
 		Metallic:      1,
 		Roughness:     0.35,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Free-cutting brass C360",
 		DensityGCm3:  8.5,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

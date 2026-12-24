@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Ptfe returns a material.Create for PTFE (Teflon).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: V-0
 //	Toxicity: low
 //	Elements: C, F
-func Ptfe() material.Create {
+func Ptfe(opts ...option.Option) material.Create {
 	color := material.Color([]int{245, 245, 245})
 	card := map[string]any{
 		"schema_version": 1,
@@ -91,11 +94,15 @@ func Ptfe() material.Create {
 		Metallic:      0,
 		Roughness:     0.4,
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "PTFE",
 		DensityGCm3:  2.2,
 		Color:        &color,
 		Pbr:          &pbr,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }

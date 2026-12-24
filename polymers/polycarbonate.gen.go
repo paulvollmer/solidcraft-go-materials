@@ -3,10 +3,13 @@
 package polymers
 
 import (
+	"github.com/paulvollmer/solidcraft-go-materials/option"
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 )
 
 // Polycarbonate returns a material.Create for Polycarbonate (PC).
+//
+// Pass option.WithColor to replace the colour from the spec.
 //
 // Properties:
 //
@@ -26,7 +29,7 @@ import (
 //	Flammability: V-2
 //	Toxicity: low
 //	Elements: C, H, O
-func Polycarbonate() material.Create {
+func Polycarbonate(opts ...option.Option) material.Create {
 	color := material.Color([]int{220, 230, 240})
 	card := map[string]any{
 		"schema_version": 1,
@@ -86,11 +89,15 @@ func Polycarbonate() material.Create {
 			},
 		},
 	}
-	return material.Create{
+	create := material.Create{
 		Name:         "Polycarbonate",
 		DensityGCm3:  1.2,
 		Color:        &color,
 		Opacity:      0.3137254901960784,
 		PhysicalCard: &card,
 	}
+	for _, opt := range opts {
+		opt(&create)
+	}
+	return create
 }
